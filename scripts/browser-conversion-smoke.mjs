@@ -18,7 +18,21 @@ const errors = [];
 page.on('pageerror', error => errors.push(`${page.url()}: ${error.message}`));
 page.on('dialog', async dialog => { errors.push(dialog.message()); await dialog.dismiss(); });
 const documentPosts = [];
-page.on('request', request => { if (request.method() === 'POST') documentPosts.push(request.url()); });
+const performancePosts = [];
+page.on('request', request => {
+  if (request.method() !== 'POST') return;
+  // Cloudflare injects performance telemetry only on production. Classify its
+  // observed JSON schema separately; do not silently ignore arbitrary POSTs.
+  const url = new URL(request.url());
+  const allowedKeys = new Set(['startTime','pageloadId','eventType','nt','location','versions','bi','memory','firstPaint','firstContentfulPaint','timingsV2','siteToken','st','lcp','fid','cls','fcp','ttfb','inp','referrer']);
+  let telemetry;
+  try { telemetry = request.postDataJSON(); } catch { /* Not telemetry JSON. */ }
+  if (url.origin === new URL(origin).origin && url.pathname === '/cdn-cgi/rum' &&
+      request.headers()['content-type']?.includes('application/json') && telemetry &&
+      typeof telemetry.eventType === 'number' && Object.keys(telemetry).every(key => allowedKeys.has(key))) {
+    performancePosts.push({url:request.url(),keys:Object.keys(telemetry)});
+  } else documentPosts.push(request.url());
+});
 // Advertising is unrelated to document conversion and should not pollute synthetic checks.
 await page.route(/googlesyndication|doubleclick|google-analytics/, route => route.abort());
 try {
@@ -120,5 +134,5 @@ try {
   console.log(JSON.stringify({check:'ocr-initialization-failure-and-retry',expectedFailures:expectedFailures.length,remainingOcrWorkers:ocrWorkers().length}));
   await failureContext.close();
   assert.deepEqual(errors,[]);assert.deepEqual(documentPosts,[]);
-  console.log(JSON.stringify({check:'native-text-and-browser-errors',errors,documentPosts,output}));
+  console.log(JSON.stringify({check:'native-text-and-browser-errors',errors,documentPosts,performancePosts,output}));
 } finally {await browser.close();}

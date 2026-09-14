@@ -40,6 +40,15 @@ Suggested timing: request review as soon as deployment and live checks pass and 
 - https://support.google.com/adsense/answer/13554116?hl=en-GB
 - https://github.com/mozilla/pdf.js/security/advisories/GHSA-hq66-cqwq-w95j
 
+## Production release evidence — 2026-09-14
+
+- Approved application commit `92703b432ae25aa9022b1a4e3861df665ce5e7aa` pushed to `origin/main` without force. Existing Cloudflare Pages integration published the application.
+- Live main asset `/assets/index-Bj-o0Rn2.js` matches local bytes: SHA-256 `4a4ac25cc5d5faaf89384585bd141d149b8751449470a6ae6001f9b4c448863a`.
+- Live Korean/English home and OCR guides, JPG/Word tools, merge, robots, sitemap, ads.txt and OCR notices return 200; a nonexistent route returns 404.
+- Live Edge downloads: English scan text, Korean scan text, native-text DOCX, JPG compression (756,447 → 285,636 bytes), PDF→JPG ZIP with two JPEG files, and merge with four pages verified. OCR initialization failure/retry and cancellation terminate the worker. Mobile viewport checks and browser page-error assertions pass.
+- First live combined smoke failed its blanket no-POST assertion because production injects Cloudflare `/cdn-cgi/rum` performance JSON. Request inspection showed page-load/timing metadata, not document bytes. The script now reports this known endpoint and observed schema separately while retaining the assertion against other POSTs. Advertising is blocked in the synthetic browser test; this does not audit all third-party scripts or establish universal privacy/security guarantees.
+- AdSense review submission and account-side ads.txt/consent configuration were not performed. Safari/iOS and complex-layout accuracy remain unverified.
+
 ## Reproduce the browser check
 
 Build, serve `dist` at `http://127.0.0.1:4173`, then run `node scripts/browser-conversion-smoke.mjs` with `PLAYWRIGHT_MODULE` set to an installed Playwright package. Uses installed Microsoft Edge and synthetic fixtures only; output is placed in a uniquely named OS temporary directory. OCR tests download engine/language resources from jsDelivr. `SMOKE_ORIGIN` can override the local preview origin.
