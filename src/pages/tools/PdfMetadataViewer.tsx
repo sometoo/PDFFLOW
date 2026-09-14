@@ -123,12 +123,12 @@ const PdfMetadataViewer: React.FC = () => {
   ];
 
   const caveats = isEn ? [
-    'Only properties stored by the PDF itself are shown. This tool cannot recover information that was never recorded in the file.',
-    'Files exported by some applications leave most fields empty. An empty result means the property is absent, not that the tool failed.',
-    'The document is read in your browser memory only. Nothing is uploaded, so protected (password-encrypted) PDFs cannot be opened here.'
+    'This viewer reads the standard document information fields. It does not inspect all XMP records, annotations, attachments or embedded image metadata.',
+    'An empty field means no value was returned for that field, not that the entire document is free of identifying information. Dates and author names are editable and do not prove authenticity.',
+    'Inspection runs locally. This tool does not support opening encrypted PDFs; use an authorized unencrypted copy.'
   ] : [
-    '표시되는 항목은 PDF 파일 자체에 기록된 정보뿐입니다. 파일에 기록되지 않은 정보는 이 도구로도 복원할 수 없습니다.',
-    '일부 응용 프로그램이 내보낸 PDF는 대부분의 정보가 비어 있습니다. 값이 비어 있으면 해당 정보가 기록되지 않은 것이지 도구 오류가 아닙니다.',
+    '이 도구는 표준 문서 정보 항목을 읽습니다. 모든 XMP 기록, 주석, 첨부파일, 내장 이미지 메타데이터를 검사하지는 않습니다.',
+    '빈칸은 해당 항목에서 값을 읽지 못했다는 뜻이며 문서 전체에 식별 정보가 없다는 증거가 아닙니다. 날짜와 작성자 값은 수정할 수 있으므로 진위를 보증하지 않습니다.',
     '문서는 브라우저 메모리에서만 읽고 서버로 전송되지 않지만, 암호로 보호된 PDF는 이 도구에서 열 수 없습니다.'
   ];
 

@@ -272,17 +272,17 @@ const PdfToJpg: React.FC = () => {
   const caveats = isEn ? [
     'Vector text is rendered at 2.0x scale to preserve clarity. This rendering cycle may take slightly longer for larger files.',
     'Text selection and copying functions are not supported within the output JPG image files.',
-    'Protected or encrypted PDF files cannot be processed due to reading and canvas rendering restrictions.'
+    'This tool does not support password-protected or encrypted PDFs. Use an unprotected copy you are authorized to process.'
   ] : [
     '렌더링 해상도를 2배(Scale 2.0)로 선명하게 변환하므로 글씨 깨짐을 최소화합니다. 이에 따라 연산 처리 시간이 다소 걸릴 수 있습니다.',
     '변환된 결과 이미지(JPG)에서는 마우스 텍스트 드래그(글자 복사) 기능이 제한됩니다.',
-    '비밀번호가 걸려 있는 보안 문서는 이미지 렌더링을 시도할 수 없어 작동이 불가합니다.'
+    '이 도구는 암호로 보호된 PDF를 지원하지 않습니다. 처리 권한이 있는 암호 없는 사본을 사용하세요.'
   ];
 
   const faqs = isEn ? [
     {
       question: 'Will there be severe quality loss during the PDF to JPG conversion?',
-      answer: 'No. PDFFlow renders vector elements at a high 2.0x scale (approximately 150-200 DPI equivalent), ensuring that the output text remains crisp and highly legible.'
+      answer: 'Pages are rendered at 2× scale, equivalent to about 144 pixels per inch at the PDF page size, then saved as JPEG at quality 90%. JPEG is lossy; small text and low-resolution scans may look less clear. Check a sample page before converting a large document.'
     },
     {
       question: 'How are the output image filenames structured in the ZIP archive?',
@@ -295,7 +295,7 @@ const PdfToJpg: React.FC = () => {
   ] : [
     {
       question: 'PDF를 이미지로 변환할 때 화질 저하가 심한가요?',
-      answer: 'PDFFlow는 최적화된 고화질 배율(Scale 2.0, 약 150~200 DPI 수준)로 벡터 텍스트를 이미지 픽셀로 변환하기 때문에, 가시적으로 인쇄물 수준의 우수한 선명도를 지닌 JPG를 만나실 수 있습니다.'
+      answer: 'PDF 페이지 크기를 기준으로 약 144ppi에 해당하는 2배 배율로 렌더링하고 JPEG 품질 90%로 저장합니다. JPEG는 손실 압축이므로 작은 글자나 저해상도 스캔은 흐려질 수 있습니다. 많은 페이지를 변환하기 전에 한 장을 먼저 확인하세요.'
     },
     {
       question: '추출된 개별 이미지 파일들의 파일명은 어떻게 되나요?',

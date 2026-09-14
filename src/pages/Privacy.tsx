@@ -21,7 +21,7 @@ const Privacy: React.FC = () => {
     },
     {
       title: '3. Website connection and hosting data',
-      body: <>Like other websites, PDFFlow and its hosting or security providers may receive technical connection data such as IP address, request time, requested URL, browser type, and security signals. This data is used to deliver the site, prevent abuse, and diagnose availability. It is separate from the contents of files selected in the tools.</>
+      body: <>PDFFlow is hosted on Cloudflare. Hosting and security requests may include IP address, request time, requested URL, browser type and security signals. Cloudflare Web Analytics also sends page-load and performance measurements, such as page URL and loading timings, to the site&apos;s /cdn-cgi/rum endpoint. These requests are separate from document processing; the tools do not include selected file bytes or recognized text in them. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer" className="font-semibold text-violet-600 hover:underline">Cloudflare&apos;s privacy policy</a> for provider data handling.</>
     },
     {
       title: '4. Advertising, cookies, and third parties',
@@ -54,7 +54,7 @@ const Privacy: React.FC = () => {
     },
     {
       title: '3. 웹사이트 접속 및 호스팅 정보',
-      body: <>일반 웹사이트와 마찬가지로 PDFFlow와 호스팅·보안 제공업체는 사이트 제공, 악용 방지, 장애 확인을 위해 IP 주소, 요청 시각, 접속 주소, 브라우저 종류, 보안 신호 같은 기술적 접속 정보를 처리할 수 있습니다. 이 정보는 도구에서 선택한 파일의 내용과 별개입니다.</>
+      body: <>PDFFlow는 Cloudflare에서 호스팅합니다. 호스팅·보안 요청에는 IP 주소, 요청 시각, 접속 주소, 브라우저 종류, 보안 신호 등이 포함될 수 있습니다. Cloudflare Web Analytics는 페이지 주소와 로딩 시간 등의 성능 정보를 사이트의 /cdn-cgi/rum 주소로 전송합니다. 이 요청은 문서 처리와 별개이며, 도구는 선택한 파일 내용이나 인식한 글자를 이 통계에 넣지 않습니다. 제공업체의 정보 처리에 대해서는 <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer" className="font-semibold text-violet-600 hover:underline">Cloudflare 개인정보처리방침</a>을 참고하세요.</>
     },
     {
       title: '4. 광고, 쿠키 및 제3자 서비스',
@@ -87,7 +87,7 @@ const Privacy: React.FC = () => {
         {isEn ? 'Privacy Policy' : '개인정보처리방침'}
       </h1>
       <p className="mt-3 text-sm text-slate-500">
-        {isEn ? 'Last updated: September 14, 2026' : '최종 수정일: 2026년 9월 14일'}
+        {isEn ? 'Last updated: September 15, 2026' : '최종 수정일: 2026년 9월 15일'}
       </p>
 
       <div className="mt-8 rounded-xl border border-violet-100 bg-violet-50 p-5 text-sm leading-7 text-violet-950">

@@ -226,7 +226,7 @@ const JpgToPdf: React.FC = () => {
   return (
     <DocLayout
       seoTitle={isEn ? "JPG to PDF - Convert images to PDF online | PDFFlow" : "JPG PDF 변환 - 이미지를 PDF로 만들기 | PDFFlow"}
-      seoDesc={isEn ? "Convert JPG, JPEG, and PNG images into a PDF file for free. Easy ordering, local browser-based secure conversion without server uploads." : "JPG, PNG 이미지를 하나의 PDF 파일로 변환하세요. 여러 이미지를 업로드해 순서대로 PDF를 만들 수 있습니다."}
+      seoDesc={isEn ? "Combine JPG and PNG images into a PDF in your browser. Choose image order and compression quality, then check the downloaded file size." : "JPG, PNG 이미지를 하나의 PDF 파일로 변환하세요. 이미지 순서와 압축 품질을 선택하고 결과 용량을 확인할 수 있습니다."}
       title={isEn ? "JPG to PDF" : "JPG PDF 변환"}
       description={isEn ? "Convert multiple images (JPG, JPEG, PNG) into a single, clean PDF document in any order." : "여러 장의 이미지(JPG, JPEG, PNG)들을 순서대로 나열하여 정렬된 한 권의 PDF 문서로 간편 변환해보세요."}
       instructions={instructions}

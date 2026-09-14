@@ -21,7 +21,7 @@ const About: React.FC = () => {
       },
       {
         title: 'What we test and disclose',
-        body: 'Guides are reviewed against ordinary text PDFs, image-heavy scans, mixed page sizes, invalid ranges, and protected documents where relevant. Advanced PDF features—including digital signatures, forms, outlines, attachments, and uncommon encodings—may not survive every editing operation. We therefore ask users to keep the source and inspect every downloaded result.'
+        body: 'Our documented checks cover selected synthetic PDFs and images, including English and Korean OCR, image compression, page operations and protected-file rejection. They do not establish compatibility with every document or browser. Digital signatures, forms, outlines, attachments and uncommon encodings may not survive editing. Keep the source and inspect the downloaded result; the editorial policy describes the measured examples and their limits.'
       },
       {
         title: 'Who maintains PDFFlow',
@@ -29,7 +29,7 @@ const About: React.FC = () => {
       }
     ],
     principles: ['No account required', 'No document upload to a PDFFlow processing server', 'Original files remain unchanged', 'Known limitations are documented'],
-    reviewed: 'Last reviewed: July 20, 2026',
+    reviewed: 'Last reviewed: September 15, 2026',
     policyLink: 'Read our editorial policy',
     contactLink: 'Report an error or suggest an improvement'
   } : {
@@ -47,7 +47,7 @@ const About: React.FC = () => {
       },
       {
         title: '검증 범위와 공개하는 한계',
-        body: '일반 텍스트 PDF, 이미지가 많은 스캔본, 서로 다른 페이지 크기, 잘못된 범위, 보호 문서 등을 기능에 맞게 점검합니다. 전자서명, 양식, 목차, 첨부파일, 특수 인코딩 같은 고급 PDF 기능은 편집 과정에서 유지되지 않을 수 있습니다. 그래서 원본을 보관하고 다운로드 결과를 직접 확인하도록 안내합니다.'
+        body: '합성 PDF와 이미지 일부를 사용해 영어·한글 OCR, 이미지 압축, 페이지 작업, 보호 파일 거절 등을 점검했습니다. 모든 문서와 브라우저의 호환성을 확인한 것은 아닙니다. 전자서명, 양식, 목차, 첨부파일, 특수 인코딩은 편집 과정에서 유지되지 않을 수 있으므로 원본을 보관하고 결과를 확인하세요. 구체적인 측정 예시와 한계는 콘텐츠 운영 원칙에 설명합니다.'
       },
       {
         title: '운영과 책임',
@@ -55,7 +55,7 @@ const About: React.FC = () => {
       }
     ],
     principles: ['회원가입 없이 사용', 'PDFFlow 처리 서버로 문서 업로드 없음', '원본 파일을 변경하지 않음', '알려진 기능 한계를 함께 안내'],
-    reviewed: '최종 검토일: 2026년 7월 20일',
+    reviewed: '최종 검토일: 2026년 9월 15일',
     policyLink: '콘텐츠 운영 원칙 보기',
     contactLink: '오류 제보 또는 개선 의견 보내기'
   };

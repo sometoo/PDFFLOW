@@ -155,7 +155,7 @@ const RotatePdf: React.FC = () => {
     },
     {
       question: 'How do I rotate pages counter-clockwise by 90 degrees?',
-      answer: 'Choose the "90° Left" (or 270° clockwise) rotation option. It yields the exact same logical result as a 90° counter-clockwise rotation.'
+        answer: 'Choose 270° clockwise, which is the same turn as 90° counter-clockwise. Check page orientation and annotation placement in the saved copy.'
     }
   ] : [
     {
@@ -164,7 +164,7 @@ const RotatePdf: React.FC = () => {
     },
     {
       question: '회전을 여러 번 수행하면 점차 화질이 떨어지나요?',
-      answer: '그렇지 않습니다. 이미지 재인코딩 방식과 달리 단순 메타 각도 정보 변경에 국한되므로 10번 회전을 시켜도 화질 저하는 0%에 가깝습니다.'
+        answer: '페이지의 그림을 다시 압축하지 않고 회전 값을 바꿉니다. 다만 반복 편집은 문서 정보, 양식, 전자서명에 영향을 줄 수 있으므로 방향을 다시 바꿀 때는 원본에서 작업하고 결과를 확인하세요.'
     },
     {
       question: '반시계방향으로 90도 돌리려면 어떻게 지정해야 하나요?',
@@ -287,7 +287,7 @@ const RotatePdf: React.FC = () => {
                 }`}
               >
                 <span className="text-xl">↩️</span>
-                <span className="text-xs">좌측으로 90°</span>
+                <span className="text-xs">{isEn ? '90° Counter-clockwise' : '좌측으로 90°'}</span>
               </button>
             </div>
           </div>

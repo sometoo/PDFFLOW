@@ -52,3 +52,32 @@ Suggested timing: request review as soon as deployment and live checks pass and 
 ## Reproduce the browser check
 
 Build, serve `dist` at `http://127.0.0.1:4173`, then run `node scripts/browser-conversion-smoke.mjs` with `PLAYWRIGHT_MODULE` set to an installed Playwright package. Uses installed Microsoft Edge and synthetic fixtures only; output is placed in a uniquely named OS temporary directory. OCR tests download engine/language resources from jsDelivr. `SMOKE_ORIGIN` can override the local preview origin.
+
+## Full content review — 2026-09-15 (local, not deployed)
+
+User requested remediation without overoptimization. The rejection notice is a category, not a list of identified pages: the findings below are our verified deficiencies, not a claim to know Google's internal reason or guarantee its next decision.
+
+| Coverage | Review and remediation |
+| --- | --- |
+| All 14 existing articles (7 topics × 2 languages) | Replaced generic introductions where unhelpful; grounded instructions in actual ordering, duplicate/range handling, output formats and limits. Removed unsupported leakage/security claims and complete-erasure implications. Preserved every slug and original publication date; updated only materially revised articles. |
+| All 10 tool guides × 2 languages | Checked against implementation. Clarified PDF/ZIP output choices, fixed rendering settings, mixed-page OCR, metadata field scope, generated dates and document-feature preservation limits. |
+| All 10 tool pages × 2 languages | Corrected English/Korean mismatches about links, offline availability, image clarity, extraction, metadata and OCR reading order. No conversion algorithm changes. |
+| Home and shared navigation | Replaced mouse-only quick cards with links; keyboard-openable menus, Escape close, accurate pressed/expanded states and one untranslated rotation label fixed. |
+| About, editorial, privacy, terms, contact, list pages | Removed blanket testing/unlimited-processing implications. Published actual dated synthetic test examples and scope, disclosed AI assistance and observed Cloudflare performance requests. Contact already provides a real address and document-free reporting instructions; no padding added. |
+| Search and advertising markup | Preserved 48 indexed routes and language counterparts. No keyword tags, invented reviews/ratings, new doorway pages, word-count targets, hidden content, bulk new posts or policy-page noindex changes. The global AdSense tag is distinct from the disabled unused AdSlot component. |
+
+Fresh local verification: 31 unit/regression tests, ESLint and production build passed. `scripts/site-quality-smoke.mjs` visited all 48 built routes and checked status, unique titles, H1, language, canonical/alternate targets, internal page links, absence of manufactured ratings and browser errors. Desktop keyboard menus and five mobile viewport pages passed. Production-build compression, English/Korean OCR, native DOCX, cancellation and initialization failure/retry checks passed again. Main bundle size warning remains; this is not a full Core Web Vitals or all-device audit.
+
+Publication of this second content pass still needs approval. Previous deployment evidence above is for September 14, not these local edits. Review submission was not made. Search Console indexing, all ad placements after approval, physical mobile/Safari compatibility and large-document/complex-layout performance are not certified by this review.
+
+Policy sources used for this review: https://support.google.com/adsense/answer/7299563?hl=en and https://developers.google.com/search/docs/fundamentals/creating-helpful-content . These prioritize useful, original, clear content; they do not provide an automatic approval checklist or a required word count.
+
+### Account-side consent message — published 2026-09-15
+
+The user authorized handling the unfamiliar CMP setup. In the AdSense UI, the existing `European regulations message - pdfflow.xyz` was already published (original modification July 8). Its privacy policy URL incorrectly pointed to `http://pdfflow.xyz`. Changed only this site's URL to `https://www.pdfflow.xyz/en/privacy`, enabled the first-screen Do not consent option for all listed European target regions, and disabled this message's revenue-driven consent optimization. English default and the existing additional languages were preserved. Other sites and account-wide vendor settings were not modified.
+
+Published using the Google message builder. The returned list shows this message as Published with modification date September 15, 2026. UI states propagation can take up to one hour; actual geographically targeted visitor delivery is not verified. This account change is separate from the unshipped local site edits above and does not mean AdSense approval or complete legal compliance. No review request was submitted.
+
+### Second release authorization — 2026-09-15
+
+User approved publishing the full content pass ("ㅇㅇ 배포"). The local-only descriptions above record the pre-release state. Deploy the exact verified content via the existing main-branch Pages integration, with `99f4e34` as the prior source rollback baseline. Live route and conversion verification must follow publication; authorization or a Git push alone is not proof of successful production deployment. AdSense review submission remains separate and was not authorized by this deployment request.

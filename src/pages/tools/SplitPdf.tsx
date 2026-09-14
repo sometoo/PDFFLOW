@@ -253,7 +253,7 @@ const SplitPdf: React.FC = () => {
   const faqs = isEn ? [
     {
       question: 'Will hyperlinks or text annotations remain active after splitting?',
-      answer: 'Yes. Splitting preserves all internal properties, embedded fonts, hyperlinks, and vector layout on each page. The content of each page is copied exactly as-is into the split documents.'
+        answer: 'Ordinary text and vector graphics are copied with the pages without intentionally rasterizing them. Bookmarks, form fields, digital signatures and links to other pages may not survive. Open each output and test the features you need.'
     },
     {
       question: 'What happens if I enter overlapping page ranges, like 1-5 and 3-7?',
@@ -289,7 +289,7 @@ const SplitPdf: React.FC = () => {
   return (
     <DocLayout
       seoTitle={isEn ? "Split PDF - Split PDF pages online for free | PDFFlow" : "PDF 분할 - 원하는 페이지 범위로 PDF 나누기 | PDFFlow"}
-      seoDesc={isEn ? "Split your PDF document into separate page ranges or individual pages locally. Private, secure, and fast with no server uploads." : "PDF 파일을 원하는 페이지 범위로 나누고 필요한 부분만 새 파일로 저장하세요. 모든 작업은 브라우저 내부에서 처리됩니다."}
+      seoDesc={isEn ? "Split a PDF into page ranges or individual pages in your browser. Download one PDF for a single range, or a ZIP for multiple outputs." : "PDF 파일을 원하는 페이지 범위로 나누고 필요한 부분만 새 파일로 저장하세요. 모든 작업은 브라우저 내부에서 처리됩니다."}
       title={isEn ? "Split PDF" : "PDF 분할"}
       description={isEn ? "Break down a multi-page PDF document into separate files by page ranges or pages." : "다중 페이지로 구성된 단일 PDF 파일을 여러 개의 문서로 조각내어 깔끔하게 관리해보세요."}
       instructions={instructions}

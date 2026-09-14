@@ -45,7 +45,7 @@ const Header: React.FC = () => {
             onMouseEnter={() => setToolsOpen(true)}
             onMouseLeave={() => setToolsOpen(false)}
           >
-            <button className="flex items-center gap-1 py-2 text-sm font-medium text-slate-700 hover:text-violet-600 transition">
+            <button onClick={(event) => setToolsOpen(event.detail === 0 ? !toolsOpen : true)} onKeyDown={(event) => { if (event.key === 'Escape') closeMenu(); }} aria-expanded={toolsOpen} aria-controls="desktop-tools" className="flex items-center gap-1 py-2 text-sm font-medium text-slate-700 hover:text-violet-600 transition">
               {isEn ? 'Tools' : '도구'}
               <svg className={`h-4 w-4 transition-transform ${toolsOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -53,7 +53,7 @@ const Header: React.FC = () => {
             </button>
             
             {toolsOpen && (
-              <div className="absolute left-0 mt-0 w-48 rounded-md border border-slate-100 bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5">
+              <div id="desktop-tools" onKeyDown={(event) => { if (event.key === 'Escape') { event.currentTarget.parentElement?.querySelector('button')?.focus(); closeMenu(); } }} className="absolute left-0 mt-0 w-48 rounded-md border border-slate-100 bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5">
                 <Link to={isEn ? "/en/pdf-merge" : "/pdf-merge"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'Merge PDF' : 'PDF 합치기'}
                 </Link>
@@ -79,7 +79,7 @@ const Header: React.FC = () => {
             onMouseEnter={() => setConvertOpen(true)}
             onMouseLeave={() => setConvertOpen(false)}
           >
-            <button className="flex items-center gap-1 py-2 text-sm font-medium text-slate-700 hover:text-violet-600 transition">
+            <button onClick={(event) => setConvertOpen(event.detail === 0 ? !convertOpen : true)} onKeyDown={(event) => { if (event.key === 'Escape') closeMenu(); }} aria-expanded={convertOpen} aria-controls="desktop-convert" className="flex items-center gap-1 py-2 text-sm font-medium text-slate-700 hover:text-violet-600 transition">
               {isEn ? 'Convert' : '변환'}
               <svg className={`h-4 w-4 transition-transform ${convertOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -87,7 +87,7 @@ const Header: React.FC = () => {
             </button>
             
             {convertOpen && (
-              <div className="absolute left-0 mt-0 w-48 rounded-md border border-slate-100 bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5">
+              <div id="desktop-convert" onKeyDown={(event) => { if (event.key === 'Escape') { event.currentTarget.parentElement?.querySelector('button')?.focus(); closeMenu(); } }} className="absolute left-0 mt-0 w-48 rounded-md border border-slate-100 bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5">
                 <Link to={isEn ? "/en/jpg-to-pdf" : "/jpg-to-pdf"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'JPG to PDF' : 'JPG PDF 변환'}
                 </Link>
@@ -107,7 +107,7 @@ const Header: React.FC = () => {
             onMouseEnter={() => setPrivacyOpen(true)}
             onMouseLeave={() => setPrivacyOpen(false)}
           >
-            <button className="flex items-center gap-1 py-2 text-sm font-medium text-slate-700 hover:text-violet-600 transition">
+            <button onClick={(event) => setPrivacyOpen(event.detail === 0 ? !privacyOpen : true)} onKeyDown={(event) => { if (event.key === 'Escape') closeMenu(); }} aria-expanded={privacyOpen} aria-controls="desktop-privacy" className="flex items-center gap-1 py-2 text-sm font-medium text-slate-700 hover:text-violet-600 transition">
               {isEn ? 'Privacy' : '개인정보'}
               <svg className={`h-4 w-4 transition-transform ${privacyOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -115,7 +115,7 @@ const Header: React.FC = () => {
             </button>
 
             {privacyOpen && (
-              <div className="absolute left-0 mt-0 w-48 rounded-md border border-slate-100 bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5">
+              <div id="desktop-privacy" onKeyDown={(event) => { if (event.key === 'Escape') { event.currentTarget.parentElement?.querySelector('button')?.focus(); closeMenu(); } }} className="absolute left-0 mt-0 w-48 rounded-md border border-slate-100 bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5">
                 <Link to={isEn ? "/en/pdf-metadata-viewer" : "/pdf-metadata-viewer"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'PDF Metadata Viewer' : 'PDF 메타데이터 확인'}
                 </Link>
@@ -148,6 +148,8 @@ const Header: React.FC = () => {
             className="flex md:hidden rounded-md p-2 text-slate-600 hover:bg-slate-50 focus:outline-none"
             onClick={toggleMobileMenu}
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
             {mobileMenuOpen ? (
               <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -164,7 +166,7 @@ const Header: React.FC = () => {
 
       {/* Mobile Menu Panel */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-100 bg-white px-4 py-3 shadow-inner">
+        <div id="mobile-navigation" className="md:hidden border-t border-slate-100 bg-white px-4 py-3 shadow-inner">
           <div className="flex flex-col gap-3">
             
             {/* Tools Section */}

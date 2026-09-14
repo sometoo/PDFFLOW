@@ -21,7 +21,7 @@ export const toolGuides: Record<string, LocalizedGuide> = {
       heading: 'PDF 병합 방식과 결과 확인',
       overview: [
         '이 도구는 각 원본 PDF의 페이지를 사용자가 정한 순서대로 새 문서에 복사합니다. 페이지를 이미지로 다시 찍는 방식이 아니므로 일반적인 텍스트·벡터 문서는 선명도를 유지하고, 원본 파일은 변경하지 않습니다.',
-        '다만 문서 전체에 연결된 목차, 전자서명, 양식, 첨부파일 같은 고급 기능은 병합 과정에서 유지되지 않거나 서명이 무효가 될 수 있습니다. 제출용 문서는 다운로드 후 페이지 순서와 링크를 다시 확인하세요.'
+        '목록에서 파일 순서를 바꾸면 각 파일의 모든 페이지가 그 순서대로 이어집니다. 파일 안의 일부 페이지만 필요하면 먼저 추출하세요. 목차, 전자서명, 양식, 첨부파일은 그대로 유지되지 않을 수 있습니다.'
       ],
       facts: [
         { label: '입력', value: '2개 이상의 PDF' },
@@ -31,13 +31,13 @@ export const toolGuides: Record<string, LocalizedGuide> = {
       bestForTitle: '이럴 때 적합합니다',
       bestFor: ['증빙서류를 한 파일로 제출할 때', '부서별 보고서를 정해진 순서로 묶을 때', '표지와 본문, 부록을 하나의 문서로 구성할 때'],
       verifyTitle: '다운로드 후 확인할 항목',
-      verify: ['첫 페이지부터 마지막 페이지까지 순서 확인', '목차·내부 링크와 양식 필드 작동 여부 확인', '전자서명 문서는 새로 서명해야 하는지 확인']
+      verify: ['파일이 이어지는 경계의 페이지와 전체 페이지 수 확인', '내부 링크와 양식 필드 작동 여부 확인', '제출처의 파일 용량 제한 확인']
     },
     en: {
       heading: 'How PDF merging works and what to verify',
       overview: [
         'This tool copies pages from each source PDF into a new document in the order you choose. It does not take screenshots of the pages, so ordinary text and vector documents retain their visual clarity while the source files remain unchanged.',
-        'Document-level features such as outlines, digital signatures, forms, and embedded attachments may not survive a merge, and existing signatures can become invalid. Review page order and interactive elements before submitting the result.'
+        'Reordering the file list moves whole documents, not individual pages. Extract a selection first if you only need part of a file. Document-level outlines, digital signatures, forms, and attachments may not survive the merge.'
       ],
       facts: [
         { label: 'Input', value: 'Two or more PDFs' },
@@ -47,14 +47,14 @@ export const toolGuides: Record<string, LocalizedGuide> = {
       bestForTitle: 'Good use cases',
       bestFor: ['Combining evidence into one upload', 'Collecting departmental reports in order', 'Joining a cover, main document, and appendices'],
       verifyTitle: 'Checks after download',
-      verify: ['Review the first-to-last page order', 'Test outlines, internal links, and form fields', 'Confirm whether a signed document must be signed again']
+      verify: ['Check the joins between documents and the total page count', 'Test internal links and form fields', 'Check the receiving service’s file-size limit']
     }
   },
   '/pdf-split': {
     ko: {
       heading: 'PDF 분할 범위와 결과 파일 이해하기',
       overview: [
-        'PDF 분할은 한 문서에서 여러 페이지 범위를 각각 별도 PDF로 복사하는 작업입니다. 예를 들어 1-3, 8-10을 입력하면 두 개의 결과 문서가 만들어지며, 여러 결과는 ZIP으로 묶어 내려받습니다.',
+        '범위 지정 모드에서 1-3, 8-10을 입력하면 두 구간을 각각 PDF로 만들어 ZIP으로 내려받습니다. 범위 하나만 입력하면 PDF 하나가 나오며, 모든 페이지 분할 모드는 한 페이지씩 나눈 PDF를 ZIP으로 묶습니다.',
         '화면에 인쇄된 쪽 번호와 PDF 뷰어가 표시하는 실제 페이지 번호가 다를 수 있습니다. 표지와 로마 숫자 목차가 있는 문서는 입력 전에 브라우저 또는 PDF 뷰어의 페이지 카운터를 기준으로 범위를 확인하세요.'
       ],
       facts: [
@@ -70,7 +70,7 @@ export const toolGuides: Record<string, LocalizedGuide> = {
     en: {
       heading: 'Understanding ranges and split outputs',
       overview: [
-        'PDF splitting copies multiple page ranges from one document into separate PDFs. Entering 1-3 and 8-10 produces two output documents; when there is more than one result, they are downloaded together as a ZIP archive.',
+        'In range mode, entering 1-3, 8-10 creates two PDFs in a ZIP. A single range downloads as one PDF. The all-pages mode creates one PDF per page and downloads them together as a ZIP.',
         'Printed page numbers can differ from the page counter shown by a PDF viewer. For documents with covers or Roman-numeral front matter, confirm ranges against the viewer counter before processing.'
       ],
       facts: [
@@ -97,9 +97,9 @@ export const toolGuides: Record<string, LocalizedGuide> = {
         { label: '페이지 순서', value: '입력한 순서 유지' }
       ],
       bestForTitle: '이럴 때 적합합니다',
-      bestFor: ['견적서에서 서명 페이지와 조건만 모을 때', '논문에서 필요한 표와 부록만 저장할 때', '개인정보가 있는 나머지 페이지를 공유하지 않을 때'],
+      bestFor: ['견적서에서 서명 페이지와 조건만 모을 때', '논문에서 필요한 표와 부록만 저장할 때', '원하는 순서로 발췌본을 만들 때'],
       verifyTitle: '다운로드 후 확인할 항목',
-      verify: ['누락하거나 중복한 페이지가 없는지 확인', '민감한 정보가 결과에 남아 있지 않은지 확인', '문서 전체 목차가 필요한 파일인지 확인']
+      verify: ['누락하거나 중복한 페이지가 없는지 확인', '인쇄된 쪽 번호가 아닌 PDF 페이지 번호로 선택했는지 확인', '선택 페이지에 딸린 주석과 링크도 확인']
     },
     en: {
       heading: 'Page extraction compared with splitting',
@@ -113,17 +113,17 @@ export const toolGuides: Record<string, LocalizedGuide> = {
         { label: 'Page order', value: 'Follows the entered order' }
       ],
       bestForTitle: 'Good use cases',
-      bestFor: ['Collecting signature and terms pages', 'Saving selected tables and appendices', 'Avoiding disclosure of unrelated pages'],
+      bestFor: ['Collecting signature and terms pages', 'Saving selected tables and appendices', 'Making an excerpt in a custom page order'],
       verifyTitle: 'Checks after download',
-      verify: ['Look for missing or repeated pages', 'Confirm no sensitive content remains', 'Decide whether document-level outlines are required']
+      verify: ['Look for missing or repeated pages', 'Use PDF page positions rather than printed page labels', 'Review annotations and links attached to the selected pages']
     }
   },
   '/pdf-delete-pages': {
     ko: {
       heading: '삭제 작업 전에 알아둘 점',
       overview: [
-        '이 도구는 삭제할 페이지를 제외한 나머지 페이지를 새 PDF로 복사합니다. 원본에서 실제로 지우는 방식이 아니므로 원본 파일은 그대로 남지만, 결과 파일에서는 제거한 페이지를 되돌릴 수 없습니다.',
-        '페이지를 삭제해도 문서 속성이나 공유 리소스가 남아 파일 크기가 기대만큼 줄지 않을 수 있습니다. 또한 목차, 페이지 참조, 전자서명은 페이지 구조 변경의 영향을 받을 수 있습니다.'
+        '선택한 페이지를 문서의 페이지 목록에서 빼고 별도 PDF로 저장합니다. 남은 페이지 순서는 바뀌지 않으며 최소 한 페이지는 남겨야 합니다. 예를 들어 2, 2, 5를 입력해도 2페이지는 한 번만 제외합니다.',
+        '이 기능은 보안 삭제나 개인정보 가림 처리가 아닙니다. 사용하지 않는 내부 데이터나 문서 속성이 결과에 남을 수 있어 용량 감소나 복구 불가능한 삭제를 보장하지 않습니다. 목차와 본문의 페이지 참조도 자동으로 고쳐지지 않습니다.'
       ],
       facts: [
         { label: '입력 형식', value: '3, 6, 8-12' },
@@ -133,13 +133,13 @@ export const toolGuides: Record<string, LocalizedGuide> = {
       bestForTitle: '이럴 때 적합합니다',
       bestFor: ['스캔본의 빈 페이지를 제거할 때', '배포본에서 내부 검토 페이지를 뺄 때', '잘못 삽입된 중복 페이지를 정리할 때'],
       verifyTitle: '다운로드 후 확인할 항목',
-      verify: ['원본 백업을 보관했는지 확인', '앞뒤 문맥과 페이지 참조가 자연스러운지 확인', '삭제 대상에 개인정보가 실제로 빠졌는지 확인']
+      verify: ['뷰어에서 제외한 페이지가 보이지 않는지 확인', '앞뒤 문맥과 페이지 참조가 자연스러운지 확인', '민감한 정보 제거가 목적이면 별도의 검증된 가림 처리 사용']
     },
     en: {
       heading: 'What to know before deleting pages',
       overview: [
-        'The tool creates a new PDF by copying every page except the ones selected for deletion. The source file remains intact, but removed pages cannot be restored from the downloaded result.',
-        'File size may not fall as much as expected because PDFs can retain shared resources. Outlines, page references, and digital signatures can also be affected by a changed page structure.'
+        'Selected pages are removed from the document’s page list and the result is saved as a separate PDF. Remaining pages keep their order, and at least one page must remain. Entering 2, 2, 5 excludes page 2 only once.',
+        'This is page removal, not secure erasure or redaction. Unused internal data and document properties may remain, so the tool does not guarantee a smaller file or unrecoverable deletion. Outlines and printed page references are not automatically rewritten.'
       ],
       facts: [
         { label: 'Selection format', value: '3, 6, 8-12' },
@@ -149,15 +149,15 @@ export const toolGuides: Record<string, LocalizedGuide> = {
       bestForTitle: 'Good use cases',
       bestFor: ['Removing blank scan pages', 'Excluding internal review pages', 'Cleaning up duplicated pages'],
       verifyTitle: 'Checks after download',
-      verify: ['Keep a backup of the source', 'Review surrounding text and page references', 'Confirm sensitive pages are truly absent']
+      verify: ['Confirm excluded pages no longer appear in the viewer', 'Review surrounding text and page references', 'Use a separately verified redaction process to remove sensitive information']
     }
   },
   '/pdf-rotate': {
     ko: {
       heading: 'PDF 회전은 화질을 다시 압축하지 않습니다',
       overview: [
-        'PDF 회전은 페이지 내용을 이미지로 변환하지 않고 페이지의 회전 값을 바꿔 새 문서로 저장합니다. 따라서 일반적인 텍스트와 선은 다시 압축되지 않으며, 원본 페이지의 가로·세로 크기도 유지됩니다.',
-        '현재 도구는 문서 전체 페이지에 같은 각도를 적용합니다. 일부 페이지만 방향이 잘못된 문서라면 먼저 해당 페이지만 추출해 회전한 뒤 다시 합치는 순서가 더 안전합니다.'
+        '선택한 시계 방향 각도를 각 페이지의 현재 방향에 더합니다. 예를 들어 이미 90° 회전된 페이지에 90°를 적용하면 180°가 됩니다. 페이지를 이미지로 다시 만들지 않으므로 텍스트와 이미지는 재압축하지 않습니다.',
+        '모든 페이지에 같은 각도를 더하므로 가로·세로가 섞인 문서의 방향을 자동으로 통일하지는 않습니다. 일부 페이지만 고치려면 문서를 앞부분·수정할 구간·뒷부분으로 나누고 해당 구간을 회전한 뒤 순서대로 합치세요.'
       ],
       facts: [
         { label: '각도', value: '90°, 180°, 270°' },
@@ -165,15 +165,15 @@ export const toolGuides: Record<string, LocalizedGuide> = {
         { label: '재압축', value: '하지 않음' }
       ],
       bestForTitle: '이럴 때 적합합니다',
-      bestFor: ['휴대폰 스캔본이 옆으로 누웠을 때', '가로 문서 전체의 방향을 바로잡을 때', '인쇄 전 모든 페이지 방향을 통일할 때'],
+      bestFor: ['모든 페이지가 옆으로 누운 스캔본을 바로잡을 때', '문서 전체가 거꾸로 표시될 때', '인쇄 전 문서 전체에 같은 회전이 필요할 때'],
       verifyTitle: '다운로드 후 확인할 항목',
       verify: ['세로·가로가 섞인 문서인지 먼저 확인', '주석과 양식 위치가 정상인지 확인', '서명된 PDF라면 서명 유효성 확인']
     },
     en: {
       heading: 'Rotation does not re-compress page graphics',
       overview: [
-        'PDF rotation changes the page rotation value and saves a new document instead of converting pages to images. Normal text and line art are not re-compressed, and the original page dimensions remain intact.',
-        'This tool applies one angle to every page. If only a few pages are sideways, extract those pages, rotate them, and merge them back into the document.'
+        'The selected clockwise angle is added to each page’s current rotation. Adding 90° to a page already rotated 90° gives 180°. Pages are not turned into screenshots, so text and images are not re-compressed.',
+        'Every page receives the same additional rotation; mixed orientations are not automatically standardized. To correct a section, split the document into the preceding pages, that section, and the following pages, then rotate the section and merge the parts in order.'
       ],
       facts: [
         { label: 'Angles', value: '90°, 180°, 270°' },
@@ -181,7 +181,7 @@ export const toolGuides: Record<string, LocalizedGuide> = {
         { label: 'Re-compression', value: 'None' }
       ],
       bestForTitle: 'Good use cases',
-      bestFor: ['Correcting sideways phone scans', 'Fixing an entire landscape document', 'Standardizing orientation before printing'],
+      bestFor: ['Correcting scans where every page is sideways', 'Fixing an upside-down document', 'Applying the same rotation to a whole document before printing'],
       verifyTitle: 'Checks after download',
       verify: ['Check whether orientations are mixed', 'Review annotation and form placement', 'Validate signatures on signed PDFs']
     }
@@ -191,15 +191,15 @@ export const toolGuides: Record<string, LocalizedGuide> = {
       heading: '이미지 크기와 PDF 페이지가 정해지는 방식',
       overview: [
         '각 이미지의 픽셀 크기와 방향을 읽어 한 이미지당 한 PDF 페이지를 만듭니다. 사진을 임의로 자르거나 정사각형으로 늘리지 않으며, 목록에서 정한 순서가 PDF 페이지 순서가 됩니다.',
-        '사진 용량과 글자 선명도에 맞춰 압축 품질을 선택할 수 있습니다. 먼저 균형 설정으로 변환하고 결과 용량을 확인하세요. OCR에 쓸 작은 글자가 흐려지면 고화질로 다시 만드세요. 사진을 PDF로 묶는 것만으로 검색 가능한 글자가 생기지는 않습니다.'
+        '균형 설정으로 시작해 결과 용량과 글자를 확인하세요. 원본 모드는 이미지 데이터를 유지하고, 압축 모드는 큰 이미지를 줄여 JPEG로 저장하며 투명 배경을 흰색으로 바꿉니다. 작은 글자가 흐려지면 고화질이나 원본을 선택하세요. 사진을 PDF로 묶는 것만으로 검색 가능한 글자가 생기지는 않습니다.'
       ],
       facts: [
         { label: '지원 형식', value: 'JPG, JPEG, PNG' },
         { label: '페이지 구성', value: '이미지 1장당 1페이지' },
-        { label: '정렬', value: '목록 순서대로 생성' }
+        { label: '입력 한도', value: '50장 · 합계 150MB · 이미지당 40메가픽셀' }
       ],
       bestForTitle: '이럴 때 적합합니다',
-      bestFor: ['여러 영수증을 한 증빙 파일로 만들 때', '스캔 사진을 페이지 순서대로 묶을 때', '이미지만 허용된 자료를 PDF로 제출할 때'],
+      bestFor: ['여러 영수증을 한 증빙 파일로 만들 때', '스캔 사진을 페이지 순서대로 묶을 때', '사진 자료를 PDF만 받는 제출처에 보낼 때'],
       verifyTitle: '다운로드 후 확인할 항목',
       verify: ['이미지 순서와 회전 방향 확인', '작은 글자와 도장이 읽히는지 확대 확인', '투명 PNG의 배경 표현 확인']
     },
@@ -207,12 +207,12 @@ export const toolGuides: Record<string, LocalizedGuide> = {
       heading: 'How image dimensions become PDF pages',
       overview: [
         'The tool reads each image dimension and orientation, then creates one PDF page per image. It does not crop photos or stretch them into a square, and the list order becomes the PDF page order.',
-        'Choose a compression setting to balance file size and text clarity. Start with Balanced and check the downloaded size. If small letters needed for OCR become blurred, use High quality. Combining photos into a PDF alone does not create searchable text.'
+        'Start with Balanced and check file size and legibility. Original keeps the image data; compressed modes resize large images, encode them as JPEG, and turn transparency white. Use High quality or Original if small text becomes blurred. Combining photos into a PDF alone does not create searchable text.'
       ],
       facts: [
         { label: 'Formats', value: 'JPG, JPEG, PNG' },
         { label: 'Layout', value: 'One image per page' },
-        { label: 'Ordering', value: 'Follows the image list' }
+        { label: 'Input limits', value: '50 images · 150 MB total · 40 megapixels each' }
       ],
       bestForTitle: 'Good use cases',
       bestFor: ['Combining receipts into one attachment', 'Ordering scan photos as pages', 'Submitting image-only material as a PDF'],
@@ -225,7 +225,7 @@ export const toolGuides: Record<string, LocalizedGuide> = {
       heading: 'PDF를 JPG로 바꾸면 달라지는 점',
       overview: [
         'PDF 페이지를 화면에 그린 뒤 픽셀 이미지로 저장하므로 텍스트 검색, 복사, 링크, 양식 기능은 JPG에 포함되지 않습니다. 대신 PDF 뷰어가 없는 환경이나 이미지 업로드 화면에서 페이지를 바로 사용할 수 있습니다.',
-        '해상도를 높이면 작은 글자가 선명해지지만 메모리 사용량과 ZIP 용량도 크게 늘어납니다. 많은 페이지는 필요한 범위만 먼저 변환하고, 결과 이미지 한 장을 확대해 품질을 확인한 뒤 전체 작업을 진행하는 편이 안전합니다.'
+        '현재 출력 해상도는 고정되어 있으며 별도 품질 설정은 없습니다. 한 페이지를 선택하면 JPG 하나, 여러 페이지를 선택하면 ZIP을 내려받습니다. 페이지 번호는 중복을 제거하고 오름차순으로 처리하므로 5, 2, 5를 입력하면 2페이지와 5페이지가 한 번씩 나옵니다.'
       ],
       facts: [
         { label: '출력', value: '페이지별 JPG 및 ZIP' },
@@ -235,13 +235,13 @@ export const toolGuides: Record<string, LocalizedGuide> = {
       bestForTitle: '이럴 때 적합합니다',
       bestFor: ['PDF 한 페이지를 이미지 게시물로 쓸 때', 'PDF를 지원하지 않는 시스템에 올릴 때', '문서 내용을 이미지 미리보기로 공유할 때'],
       verifyTitle: '다운로드 후 확인할 항목',
-      verify: ['작은 글자와 가는 선의 선명도 확인', '선택한 페이지 범위가 맞는지 확인', '개인정보가 이미지에 그대로 노출되지 않는지 확인']
+      verify: ['먼저 한 페이지를 변환해 작은 글자와 가는 선 확인', 'ZIP 안의 JPG 개수가 선택한 페이지 수와 맞는지 확인', '공유 전 이미지에 보이는 개인정보 확인']
     },
     en: {
       heading: 'What changes when a PDF becomes JPG',
       overview: [
         'Each PDF page is drawn to a pixel image, so text search, copying, links, and form controls are not available in the JPG. The image can instead be used in services that do not accept PDF files.',
-        'Higher resolution makes small text clearer but increases memory use and ZIP size. For long documents, convert only the required range and inspect one image at full size before processing everything.'
+        'Output resolution is fixed; there is no quality selector. One selected page downloads as a JPG, while multiple pages download as a ZIP. Page numbers are deduplicated and sorted: entering 5, 2, 5 produces pages 2 and 5 once each.'
       ],
       facts: [
         { label: 'Output', value: 'JPG files and a ZIP' },
@@ -251,15 +251,15 @@ export const toolGuides: Record<string, LocalizedGuide> = {
       bestForTitle: 'Good use cases',
       bestFor: ['Using a PDF page in an image post', 'Uploading to a system without PDF support', 'Sharing document pages as previews'],
       verifyTitle: 'Checks after download',
-      verify: ['Inspect small text and thin lines', 'Confirm the selected page range', 'Check that images do not expose private information']
+      verify: ['Convert one page first to inspect small text and thin lines', 'Compare the JPG count in the ZIP with the selected page count', 'Review visible personal information before sharing images']
     }
   },
   '/pdf-metadata-viewer': {
     ko: {
       heading: 'PDF 문서 정보에는 무엇이 기록될까',
       overview: [
-        'PDF는 페이지 내용 외에 문서 정보 레코드를 함께 가질 수 있습니다. 여기에는 제목, 작성자, 주제, 키워드, 생성·수정 날짜, 작성에 쓴 응용 프로그램, 파일을 만든 변환기 정보가 들어갑니다. 워드 프로세서나 스캐너 소프트웨어는 PDF를 저장할 때 사용자 이름이나 원본 파일 경로를 자동으로 기록하기도 합니다.',
-        '이 도구는 파일을 브라우저 메모리에서 직접 읽어 기록된 정보를 표로 보여줍니다. 값이 비어 있다면 해당 항목이 파일에 기록되지 않은 것이며, 확인 결과는 어디에도 전송되지 않습니다.'
+        '제목, 작성자, 주제, 키워드, 생성·수정 날짜, 작성 응용 프로그램, PDF 생성기 등 문서 정보 항목을 읽습니다. 브라우저에서 값을 표시하는 조회 기능이며 파일을 수정하지 않습니다.',
+        '빈 값은 이 도구가 읽는 항목에 표시할 값이 없다는 뜻입니다. XMP, 주석, 첨부파일 등 PDF 내부의 모든 정보를 조사하는 기능은 아닙니다. 작성자와 날짜는 수정할 수 있는 값이므로 실제 작성자나 작성 시점을 증명하지 않습니다.'
       ],
       facts: [
         { label: '입력', value: 'PDF 1개' },
@@ -267,15 +267,15 @@ export const toolGuides: Record<string, LocalizedGuide> = {
         { label: '처리 위치', value: '현재 브라우저 메모리' }
       ],
       bestForTitle: '이럴 때 적합합니다',
-      bestFor: ['이력서나 계약서를 보내기 전에 숨은 정보를 점검할 때', '어떤 프로그램으로 만들어진 문서인지 확인할 때', '문서의 원래 작성·수정 시점을 확인할 때'],
+      bestFor: ['공유 전에 작성자 필드에 실명이 남았는지 볼 때', 'PDF에 기록된 생성 프로그램을 확인할 때', '메타데이터 정리 전후의 표시 값을 비교할 때'],
       verifyTitle: '확인 시 점검할 항목',
-      verify: ['작성자·응용 프로그램에 개인 식별 정보가 있는지 확인', '생성 날짜가 공개하기 적절한지 확인', '제거가 필요하면 메타데이터 제거 도구로 이어서 처리']
+      verify: ['작성자·제목·키워드에 공개하지 않을 내용이 있는지 확인', '날짜가 다른 뷰어 표시와 다르면 시간대도 확인', '빈 값만으로 문서에 개인정보가 없다고 판단하지 않기']
     },
     en: {
-      heading: 'What a PDF records about its own history',
+      heading: 'Which document properties this viewer reads',
       overview: [
-        'A PDF can carry a document information record next to its page content: the title, author, subject, keywords, creation and modification dates, the application that produced it, and the converter or driver that wrote the file. Word processors and scanner software often record a user name or the original file path automatically when saving.',
-        'This tool reads the file directly in browser memory and shows the recorded values in a table. An empty value means the property was never written into the file, and the inspection result is not sent anywhere.'
+        'The viewer reads the title, author, subject, keywords, creation and modification dates, creating application, and PDF producer from the document information fields. It displays these values in your browser without editing the file.',
+        'An empty field means there is no value to display in the properties this tool reads. It does not inspect every XMP record, annotation, or attachment. Author names and dates are editable metadata, not proof of authorship or a verified document history.'
       ],
       facts: [
         { label: 'Input', value: 'One PDF' },
@@ -283,77 +283,77 @@ export const toolGuides: Record<string, LocalizedGuide> = {
         { label: 'Processing', value: 'Current browser memory' }
       ],
       bestForTitle: 'Good use cases',
-      bestFor: ['Checking hidden details before sending a resume or contract', 'Identifying which tool produced a document', 'Verifying the original creation and edit dates'],
+      bestFor: ['Checking whether the author field contains a personal name', 'Reading the recorded PDF producer', 'Comparing displayed properties before and after cleanup'],
       verifyTitle: 'Checks while inspecting',
-      verify: ['Look for personal identifiers in author and application fields', 'Decide whether the creation date is safe to disclose', 'Continue with the Remove Metadata tool if cleaning is needed']
+      verify: ['Review author, title, and keywords for information you do not want to share', 'Compare time zones if another viewer shows a different date', 'Do not treat empty fields as proof that the document contains no personal information']
     }
   },
   '/pdf-remove-metadata': {
     ko: {
       heading: '메타데이터 제거는 문서를 새로 구성하는 방식입니다',
       overview: [
-        '이 도구는 원본 파일을 수정하는 대신 페이지 내용만 새 문서로 복사해 저장합니다. 새 문서에는 제목, 작성자, 주제, 키워드, 날짜, 작성 프로그램 같은 문서 정보가 담기지 않으므로, 뷰어의 문서 속성 창에서 해당 항목이 비어 있게 표시됩니다.',
-        '문서를 새로 구성하기 때문에 페이지 밖의 기능도 함께 초기화됩니다. 목차, 전자서명, 일부 양식 필드는 결과에 유지되지 않을 수 있으니, 서명·양식이 중요한 문서라면 정리 전에 원본을 보관하고 결과에서 기능이 필요한지 확인하세요. 페이지 안의 텍스트·이미지·링크는 그대로 복사됩니다.'
+        '페이지를 새 PDF에 복사하고 작성 프로그램·PDF 생성기 값을 비워 저장합니다. 원본의 제목·작성자 등 문서 정보 레코드는 복사하지 않지만, 새 파일을 저장하면서 생성·수정 날짜 같은 기술 정보가 생길 수 있습니다.',
+        '페이지의 글자나 이미지 속 개인정보를 지우는 기능은 아닙니다. 복사된 주석과 리소스에도 정보가 남을 수 있습니다. 목차·양식·전자서명은 유지되지 않을 수 있으므로 해당 기능이 필요한 문서는 결과를 따로 확인하세요.'
       ],
       facts: [
         { label: '입력', value: 'PDF 1개' },
-        { label: '출력', value: '문서 정보 없는 새 PDF' },
+        { label: '출력', value: '페이지를 복사해 재구성한 PDF' },
         { label: '재압축', value: '페이지 내용 재인코딩 없음' }
       ],
       bestForTitle: '이럴 때 적합합니다',
-      bestFor: ['재직증명서·계약서 등을 외부에 보내기 전 정리할 때', '스캔기가 남긴 작성자·프로그램 정보를 지울 때', '웹 게시용 문서를 최소 정보만 남겨 저장할 때'],
+      bestFor: ['제목·작성자 등 원본 문서 정보를 빼고 사본을 만들 때', '기록된 생성 프로그램 이름을 제거할 때', '게시용 사본의 기본 문서 속성을 정리할 때'],
       verifyTitle: '다운로드 후 확인할 항목',
-      verify: ['문서 속성 창에서 제목·작성자가 비었는지 확인', '페이지 수와 내용이 원본과 같은지 확인', '목차·양식이 필요한 문서라면 대안 검토']
+      verify: ['결과를 메타데이터 확인 도구로 다시 열어 각 항목 비교', '페이지 수와 내용·주석이 의도대로 남았는지 확인', '민감한 정보는 페이지 내용과 첨부 리소스도 별도로 점검']
     },
     en: {
       heading: 'Metadata removal rebuilds the document',
       overview: [
-        'Instead of editing the original file, this tool copies only the page contents into a new document and saves that. The result carries no title, author, subject, keywords, dates, or producer record, so those fields appear empty in a viewer\'s document properties panel.',
-        'Because the document is rebuilt, features that live outside the pages are reset too. Bookmarks, digital signatures, and some form field definitions may not survive, so keep the original and verify the result when signatures or forms matter. Text, images, and links inside the pages are copied as-is.'
+        'The tool copies pages into a new PDF and clears its creator and producer values. It does not copy the source document’s title, author, or other document information record, but saving the new file can generate technical properties such as creation and modification dates.',
+        'It does not erase personal information in page text or pictures. Copied annotations and resources can also carry information. Outlines, forms, and digital signatures may not survive rebuilding; check any features you need in the result.'
       ],
       facts: [
         { label: 'Input', value: 'One PDF' },
-        { label: 'Output', value: 'A new PDF without document info' },
+        { label: 'Output', value: 'A PDF rebuilt from copied pages' },
         { label: 'Re-compression', value: 'Page content is not re-encoded' }
       ],
       bestForTitle: 'Good use cases',
-      bestFor: ['Cleaning certificates or contracts before sending them out', 'Removing scanner-recorded author and software names', 'Publishing documents with only minimal technical values'],
+      bestFor: ['Creating a copy without the source title and author fields', 'Removing the recorded creator and producer names', 'Cleaning basic document properties on a publishing copy'],
       verifyTitle: 'Checks after download',
-      verify: ['Confirm title and author are empty in document properties', 'Compare page count and content with the original', 'Review alternatives if outlines or forms are required']
+      verify: ['Reopen the result in the metadata viewer and compare each field', 'Check page count, content, and annotations', 'Inspect page content and attached resources separately for sensitive information']
     }
   },
   '/pdf-to-word': {
     ko: {
       heading: '텍스트·스캔 PDF를 편집 가능한 Word로 변환',
       overview: [
-        '텍스트 기반 PDF는 글자가 그림이 아니라 실제 텍스트로 저장되어 있습니다. 이 도구는 브라우저에서 각 페이지의 텍스트와 좌표를 읽고, 세로 위치로 줄을 묶고, 줄 간격이 커지는 지점에서 문단을 나눕니다. 그 결과를 Word 문서(DOCX) 형식으로 조립해 내려받습니다.',
-        '텍스트가 없는 스캔 페이지는 OCR로 읽습니다. 기본은 영어이며 한글 문서는 English + Korean을 선택하세요. 결과는 글자와 문단 중심입니다. 표·다단 서식은 베타이며 원본 배치와 이미지·글꼴이 그대로 유지되지 않을 수 있습니다. 변환 후 숫자와 읽기 순서를 원본과 대조하세요.'
+        '선택 가능한 글자가 있으면 텍스트를 추출하고, 글자가 거의 없는 페이지는 OCR로 읽어 편집 가능한 문단을 만듭니다. 기본 OCR 언어는 영어이며 한글 문서는 English + Korean을 선택하세요. 기존 글자와 사진 속 글자가 섞인 문서는 모든 페이지 OCR 옵션을 사용할 수 있습니다.',
+        '표 셀, 다단 배치, 이미지 개체를 Word에 그대로 복원하는 기능은 아닙니다. OCR은 베타이며 손글씨·수식·흐린 사진은 인식이 부정확할 수 있습니다. 엔진과 언어 데이터의 첫 다운로드에는 인터넷 연결이 필요하며 문서 처리는 브라우저에서 이루어집니다.'
       ],
       facts: [
         { label: '지원 입력', value: '텍스트 PDF 및 사진·스캔 PDF' },
         { label: '출력', value: 'DOCX (Word 2007 이상)' },
-        { label: '처리 위치', value: '현재 브라우저 메모리' }
+        { label: '입력 한도', value: 'PDF 100MB · OCR 최대 30페이지' }
       ],
       bestForTitle: '이럴 때 적합합니다',
       bestFor: ['재사용 권한이 있는 문서의 내용을 편집할 때', '보고서 문단을 복사해 재구성할 때', '영어·한글 인쇄 문서의 글자를 복원할 때'],
       verifyTitle: '다운로드 후 확인할 항목',
-      verify: ['문단 나뉨과 줄바꿈이 원본과 일치하는지 확인', '표·다단 구간은 Word에서 수동 정리', '긴 문서는 일부 페이지 먼저 변환해 품질 점검']
+      verify: ['날짜·금액·이름 등 정확해야 하는 글자를 원본과 대조', '표·다단의 문단 읽기 순서와 누락 내용 확인', '텍스트를 찾지 못한 페이지 안내가 있으면 원본과 비교']
     },
     en: {
       heading: 'Convert text and scanned PDFs into editable Word text',
       overview: [
-        'In a text-based PDF the characters are stored as real text, not pictures. This tool reads each page\'s text and its coordinates in your browser, groups characters into lines by vertical position, and starts a new paragraph wherever line spacing grows. The result is assembled into a Word (DOCX) package and downloaded.',
-        'Scanned pages without text are read using OCR. English is the default; choose English + Korean for Korean documents. Output focuses on text and paragraphs. Table and column formatting is in beta: original layouts, pictures, and fonts may not be preserved. Check numbers and reading order against the source.'
+        'Pages with selectable text use text extraction; pages with little or no text use OCR to produce editable paragraphs. English is the default OCR language; choose English + Korean for Korean documents. Use OCR every page when selectable text and pictures of text share a page.',
+        'The converter does not reconstruct table cells, column layouts, or image objects in Word. OCR is beta, and handwriting, equations, and blurry scans can be misread. The first engine and language-data downloads need an internet connection; document processing runs in your browser.'
       ],
       facts: [
         { label: 'Supported input', value: 'Text PDFs and image-only scans' },
         { label: 'Output', value: 'DOCX (Word 2007 and later)' },
-        { label: 'Processing', value: 'Current browser memory' }
+        { label: 'Input limits', value: '100 MB PDF · Up to 30 OCR pages' }
       ],
       bestForTitle: 'Good use cases',
       bestFor: ['Editing document content you have permission to reuse', 'Rebuilding report paragraphs in Word', 'Recovering printed English and Korean text'],
       verifyTitle: 'Checks after download',
-      verify: ['Compare paragraph breaks with the source pages', 'Rebuild tables and column layouts manually', 'Convert a few pages first on long documents']
+      verify: ['Compare dates, amounts, and names against the source', 'Check reading order and missing content in tables and columns', 'Review original pages identified as having no recovered text']
     }
   }
 };

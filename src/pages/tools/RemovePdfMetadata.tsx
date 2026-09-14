@@ -118,49 +118,51 @@ const RemovePdfMetadata: React.FC = () => {
     'Drag and drop the PDF you want to clean into the upload zone or click to select.',
     'The tool rebuilds the document from its pages in browser memory, so recorded document properties are not carried over.',
     'Click the [Remove Metadata] button.',
-    'Download the cleaned copy and open the PDF Metadata Viewer to confirm that the properties are gone.'
+    'Download the copy and use PDF Metadata Viewer to check its document properties. New technical dates may be present.'
   ] : [
     '정리하려는 PDF 파일을 드래그 앤 드롭 영역에 놓거나 클릭하여 선택합니다.',
     '도구는 페이지 내용을 브라우저 메모리에서 새 문서로 다시 구성하므로 기록된 문서 정보가 함께 담기지 않습니다.',
     '[메타데이터 제거] 버튼을 누릅니다.',
-    '정리된 사본을 내려받은 뒤 PDF 메타데이터 확인 도구로 정보가 사라졌는지 점검합니다.'
+    '사본을 내려받은 뒤 PDF 메타데이터 확인 도구로 문서 정보를 점검합니다. 새 기술 날짜가 남을 수 있습니다.'
   ];
 
   const caveats = isEn ? [
     'The result is a rebuilt document. Document-level extras such as bookmarks, digital signatures, and some form field definitions may not survive the rebuild.',
     'The new file carries only minimal technical values, so viewers will show an empty title and author.',
-    'The page content itself is not re-compressed or altered, but always keep a backup of the original before cleaning.'
+    'Ordinary page graphics are copied without intentional re-compression. Check the output and retain the original.',
+    'This is not redaction or complete anonymization. Visible text, annotations, and information inside embedded images or page resources may remain.'
   ] : [
     '결과 파일은 문서를 새로 구성한 사본입니다. 목차, 전자서명, 일부 양식 필드 같은 문서 수준 기능은 재구성 과정에서 유지되지 않을 수 있습니다.',
     '새 파일에는 최소한의 기술 정보만 남으므로 뷰어에서 제목과 작성자가 비어 있게 표시됩니다.',
-    '페이지 내용 자체는 다시 압축되거나 변경되지 않지만, 정리 전에 원본을 반드시 백업해 두세요.'
+    '일반적인 페이지 그래픽은 의도적인 재압축 없이 복사합니다. 원본을 보관하고 결과를 확인하세요.',
+    '이 기능은 가림 처리나 완전한 익명화가 아닙니다. 본문, 주석, 포함된 이미지·페이지 리소스 안의 정보는 남을 수 있습니다.'
   ];
 
   const faqs = isEn ? [
     {
       question: 'Which properties are removed from the file?',
-      answer: 'The document information record — title, author, subject, keywords, creation and modification dates, the creating application, and the original producer string — is not carried into the result. The cleaned copy is rebuilt from the page contents, so document metadata recorded in the catalog or trailer is dropped as well.'
+      answer: 'The original title, author, subject, keywords, creator, producer and document dates are not copied. A new PDF is built from the pages, without the source document-level metadata. The library may add new creation and modification dates. This does not inspect or remove every identifying detail within page resources.'
     },
     {
       question: 'Does removing metadata change how my pages look?',
-      answer: 'No. Pages are copied as-is, so text, images, and vector graphics keep their original rendering. What changes is the hidden document-level information, plus features that live outside the pages such as bookmarks and signatures.'
+      answer: 'Ordinary text, images and vector graphics are copied without rasterizing them. Document-level features such as bookmarks, forms and signatures may change or be lost. Compare the resulting pages with the original.'
     },
     {
       question: 'Will the cleaned PDF still be searchable and selectable?',
-      answer: 'Yes. The text layer is part of the page content and is copied untouched, so searching and copying text in the cleaned file works the same as in the original.'
+      answer: 'Existing page text is copied and normally remains selectable and searchable. This tool does not add OCR to image-only pages. Check search and copying in the downloaded file.'
     }
   ] : [
     {
       question: '파일에서 어떤 정보가 제거되나요?',
-      answer: '문서 정보 레코드(제목, 작성자, 주제, 키워드, 생성·수정 날짜, 작성 응용 프로그램, 원본 생성기 정보)가 결과 파일에 담기지 않습니다. 결과 파일은 페이지 내용으로 새로 구성되므로 문서 카탈로그나 트레일러에 기록된 문서 메타데이터도 함께 사라집니다.'
+      answer: '원본 제목, 작성자, 주제, 키워드, 작성 프로그램, 생성기와 문서 날짜를 복사하지 않고 페이지로 새 PDF를 만듭니다. 원본의 문서 수준 메타데이터는 옮기지 않지만 라이브러리가 새 생성·수정 날짜를 기록할 수 있습니다. 페이지 리소스 안의 모든 식별 정보를 찾아 지우는 기능은 아닙니다.'
     },
     {
       question: '메타데이터를 지우면 페이지 모양이 달라지나요?',
-      answer: '아니요. 페이지는 그대로 복사되므로 텍스트, 이미지, 벡터 그래픽은 원본과 동일하게 렌더링됩니다. 달라지는 것은 숨겨진 문서 수준 정보와 목차·서명처럼 페이지 밖에 있는 기능입니다.'
+      answer: '일반적인 텍스트, 이미지, 벡터 그래픽은 이미지화하지 않고 복사합니다. 목차, 양식, 전자서명 같은 문서 수준 기능은 달라지거나 사라질 수 있습니다. 결과를 원본과 비교해 주세요.'
     },
     {
       question: '정리된 PDF에서도 텍스트 검색과 복사가 되나요?',
-      answer: '네. 텍스트 레이어는 페이지 콘텐츠의 일부이므로 그대로 복사되며, 정리된 파일에서도 원본과 같은 방식으로 검색과 복사가 가능합니다.'
+      answer: '기존 페이지의 텍스트는 복사되므로 보통 검색과 선택이 유지됩니다. 사진형 페이지에 OCR을 추가하는 기능은 아닙니다. 다운로드한 파일에서 검색과 복사를 확인하세요.'
     }
   ];
 

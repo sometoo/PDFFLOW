@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { blogPosts } from '../data/blogData';
 import { blogPostsEn } from '../data/blogDataEn';
 
 const Home: React.FC = () => {
-  const navigate = useNavigate();
   const location = useLocation();
   const isEn = location.pathname.startsWith('/en');
   
@@ -19,18 +18,14 @@ const Home: React.FC = () => {
     posts.find((post) => post.slug === (isEn ? 'browser-based-pdf-privacy' : 'browser-pdf-privacy')),
   ].filter((post) => post !== undefined);
 
-  const handleQuickDropZoneClick = (path: string) => {
-    navigate(path);
-  };
-
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <SEO 
         title={isEn ? "Free PDF Tools - PDFFlow" : "무료 PDF 도구 모음 - PDFFlow"} 
         description={
           isEn
-            ? "Edit your PDF files safely in your browser without uploading them to a server. Merge, split, extract, delete, rotate, convert, and inspect PDF files with simple free tools."
-            : "파일 업로드 없이 브라우저에서 안전하게 PDF를 편집하세요. PDF 합치기, 분할, 페이지 추출, 삭제, 회전, 변환, 메타데이터 관리까지 한 곳에서 처리합니다."
+            ? "Merge and edit PDF pages, convert photos, or recover text from scans. Documents are processed in your browser; each tool explains its output and limitations."
+            : "PDF 페이지 편집, 사진 변환, 스캔 문서의 글자 인식을 브라우저에서 처리하세요. 도구별 결과 형식과 주의사항을 함께 안내합니다."
         }
         structuredData={{
           '@context': 'https://schema.org',
@@ -56,11 +51,11 @@ const Home: React.FC = () => {
         </h1>
         <p className="mt-6 text-lg text-slate-600 leading-relaxed">
           {isEn ? (
-            "Edit your PDF files safely in your browser without uploading them to a server. Merge, split, extract, delete, rotate, convert, and inspect PDF files with simple free tools."
+            "Choose a tool to organize pages, convert photos, or recover text from a scan. Your document is processed in your browser. Keep the original and check the result before sharing."
           ) : (
             <>
-              파일 업로드 없이 브라우저에서 안전하게 PDF를 편집하세요. <br className="hidden sm:inline" />
-              PDF 합치기, 분할, 페이지 추출, 삭제, 회전, 변환, 메타데이터 관리까지 한 곳에서 간편하게 사용할 수 있습니다.
+              페이지를 정리하거나 사진을 변환하고 스캔 문서의 글자를 인식하세요. <br className="hidden sm:inline" />
+              문서는 브라우저에서 처리됩니다. 원본을 보관하고 공유 전에 결과를 확인하세요.
             </>
           )}
         </p>
@@ -94,6 +89,7 @@ const Home: React.FC = () => {
           <div className="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200">
             <button
               onClick={() => setActiveTab('merge')}
+              aria-pressed={activeTab === 'merge'}
               className={`rounded-md px-4 py-2 text-sm font-semibold transition ${
                 activeTab === 'merge' ? 'bg-white text-violet-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'
               }`}
@@ -102,6 +98,7 @@ const Home: React.FC = () => {
             </button>
             <button
               onClick={() => setActiveTab('split')}
+              aria-pressed={activeTab === 'split'}
               className={`rounded-md px-4 py-2 text-sm font-semibold transition ${
                 activeTab === 'split' ? 'bg-white text-violet-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'
               }`}
@@ -110,6 +107,7 @@ const Home: React.FC = () => {
             </button>
             <button
               onClick={() => setActiveTab('extract')}
+              aria-pressed={activeTab === 'extract'}
               className={`rounded-md px-4 py-2 text-sm font-semibold transition ${
                 activeTab === 'extract' ? 'bg-white text-violet-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'
               }`}
@@ -122,27 +120,27 @@ const Home: React.FC = () => {
         {/* Tab Content Boxes */}
         <div className="max-w-xl mx-auto">
           {activeTab === 'merge' && (
-            <div 
-              onClick={() => handleQuickDropZoneClick(isEn ? '/en/pdf-merge' : '/pdf-merge')}
-              className="group border-2 border-dashed border-slate-300 bg-white rounded-2xl p-10 text-center cursor-pointer hover:border-violet-500 hover:bg-slate-50 transition"
+            <Link
+              to={isEn ? '/en/pdf-merge' : '/pdf-merge'}
+              className="group block border-2 border-slate-300 bg-white rounded-2xl p-10 text-center hover:border-violet-500 hover:bg-slate-50 transition"
             >
               <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">📂</div>
               <h3 className="text-lg font-bold text-slate-900 mb-1">
                 {isEn ? "Merge PDF Start" : "PDF 합치기 시작"}
               </h3>
               <p className="text-sm text-slate-500 mb-4">
-                {isEn ? "Combine multiple PDF files into one single document." : "여러 PDF 파일들을 업로드하여 하나의 완성된 PDF 문서로 병합합니다."}
+                {isEn ? "Combine multiple PDF files into one single document." : "여러 PDF 파일을 선택해 하나의 PDF 문서로 병합합니다."}
               </p>
               <span className="inline-flex rounded-lg bg-violet-600 px-4 py-2 text-xs font-semibold text-white shadow-sm group-hover:bg-violet-700 transition">
                 {isEn ? "Open Merge Tool" : "합치기 도구 열기"}
               </span>
-            </div>
+            </Link>
           )}
 
           {activeTab === 'split' && (
-            <div 
-              onClick={() => handleQuickDropZoneClick(isEn ? '/en/pdf-split' : '/pdf-split')}
-              className="group border-2 border-dashed border-slate-300 bg-white rounded-2xl p-10 text-center cursor-pointer hover:border-violet-500 hover:bg-slate-50 transition"
+            <Link
+              to={isEn ? '/en/pdf-split' : '/pdf-split'}
+              className="group block border-2 border-slate-300 bg-white rounded-2xl p-10 text-center hover:border-violet-500 hover:bg-slate-50 transition"
             >
               <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">✂️</div>
               <h3 className="text-lg font-bold text-slate-900 mb-1">
@@ -154,13 +152,13 @@ const Home: React.FC = () => {
               <span className="inline-flex rounded-lg bg-violet-600 px-4 py-2 text-xs font-semibold text-white shadow-sm group-hover:bg-violet-700 transition">
                 {isEn ? "Open Split Tool" : "분할 도구 열기"}
               </span>
-            </div>
+            </Link>
           )}
 
           {activeTab === 'extract' && (
-            <div 
-              onClick={() => handleQuickDropZoneClick(isEn ? '/en/pdf-extract-pages' : '/pdf-extract-pages')}
-              className="group border-2 border-dashed border-slate-300 bg-white rounded-2xl p-10 text-center cursor-pointer hover:border-violet-500 hover:bg-slate-50 transition"
+            <Link
+              to={isEn ? '/en/pdf-extract-pages' : '/pdf-extract-pages'}
+              className="group block border-2 border-slate-300 bg-white rounded-2xl p-10 text-center hover:border-violet-500 hover:bg-slate-50 transition"
             >
               <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">✨</div>
               <h3 className="text-lg font-bold text-slate-900 mb-1">
@@ -172,7 +170,7 @@ const Home: React.FC = () => {
               <span className="inline-flex rounded-lg bg-violet-600 px-4 py-2 text-xs font-semibold text-white shadow-sm group-hover:bg-violet-700 transition">
                 {isEn ? "Open Extract Tool" : "추출 도구 열기"}
               </span>
-            </div>
+            </Link>
           )}
         </div>
       </section>
@@ -362,7 +360,7 @@ const Home: React.FC = () => {
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
               {isEn 
-                ? "Drag and drop your PDF or image files onto the secure interface card." 
+                ? "Open a tool, then select or drop the files it accepts."
                 : "가공이 필요한 PDF나 이미지 파일을 화면에 드래그하여 가볍게 떨어뜨립니다."}
             </p>
           </div>
@@ -384,7 +382,7 @@ const Home: React.FC = () => {
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
               {isEn 
-                ? "Click the button to instantly download the generated document to your device." 
+                ? "Run the tool, wait for processing, then open and check the downloaded file."
                 : "변환 완료 단추를 누르면 브라우저가 생성한 결과 사본을 기기에 저장합니다."}
             </p>
           </div>

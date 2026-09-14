@@ -17,7 +17,7 @@ const Terms: React.FC = () => {
 
           <h1 className="text-3xl font-extrabold text-slate-900 mb-6">Terms of Service</h1>
           
-          <p className="text-sm text-slate-500 mb-8">Last Updated: July 20, 2026</p>
+          <p className="text-sm text-slate-500 mb-8">Last Updated: September 15, 2026</p>
 
           <div className="space-y-6 text-sm text-slate-650 leading-relaxed">
             
@@ -38,7 +38,7 @@ const Terms: React.FC = () => {
             <section>
               <h2 className="text-base font-bold text-slate-900 mb-2">Section 3 (Local Client-Side Processing)</h2>
               <p>
-                The Service executes all tools entirely inside your web browser (Client-Side Rendering) and does not transmit files to any server. However, performance and success depend on your device capability and the complexity of the original PDF schema.
+                Documents selected in the tools are processed in your browser and are not uploaded to a PDFFlow document-processing server. Website, advertising, and OCR resource requests may occur separately, as explained in the Privacy Policy. Tool-specific file or page limits apply, and processing may fail depending on your device and the document.
               </p>
             </section>
 
@@ -67,7 +67,7 @@ const Terms: React.FC = () => {
 
           <h1 className="text-3xl font-extrabold text-slate-900 mb-6">이용약관</h1>
           
-          <p className="text-sm text-slate-500 mb-8">최종 수정일: 2026년 7월 20일</p>
+          <p className="text-sm text-slate-500 mb-8">최종 수정일: 2026년 9월 15일</p>
 
           <div className="space-y-6 text-sm text-slate-650 leading-relaxed">
             
@@ -86,9 +86,9 @@ const Terms: React.FC = () => {
             </section>
 
             <section>
-              <h2 className="text-base font-bold text-slate-900 mb-2">제 3 조 (제한 없는 로컬 연산 및 서비스의 성격)</h2>
+              <h2 className="text-base font-bold text-slate-900 mb-2">제 3 조 (브라우저 내 처리 및 이용 한계)</h2>
               <p>
-                서비스 도구에서 사용자가 선택한 문서는 브라우저 메모리에서 처리되며 PDFFlow의 문서 처리 서버로 전송되지 않습니다. 다만 사이트 접속 및 광고 리소스 요청은 별도로 발생할 수 있고, 기기의 연산 성능이나 원본 PDF 구조에 따라 처리가 지연되거나 실패할 수 있습니다.
+                서비스 도구에서 선택한 문서는 브라우저 메모리에서 처리되며 PDFFlow의 문서 처리 서버로 전송되지 않습니다. 사이트 접속, 광고 및 OCR 리소스 요청은 별도로 발생할 수 있으며 개인정보처리방침에 설명되어 있습니다. 도구별 파일·페이지 제한이 적용되며 기기 성능이나 문서 구조에 따라 처리가 지연되거나 실패할 수 있습니다.
               </p>
             </section>
 

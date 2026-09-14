@@ -194,17 +194,19 @@ const DeletePages: React.FC = () => {
   const caveats = isEn ? [
     'You cannot delete all pages in the PDF. At least 1 page must remain in the output document.',
     'Before starting, it is highly recommended to keep a secure backup copy of the original PDF document.',
-    'This local browser-side process does not modify or corrupt the original file on your local storage.'
+    'This process creates a new file without changing the original.',
+    'Deleting a page is not redaction of text on remaining pages. Review visible content, annotations, metadata and attachments before sharing confidential documents.'
   ] : [
     '모든 페이지를 한 번에 전부 삭제하는 명령은 유효하지 않으므로 실행이 불가능합니다. 최소 1페이지 이상은 반드시 남겨두어야 합니다.',
     '삭제가 완료된 사본을 다운로드하기 전에 미리 안전용 원본 백업본 파일이 로컬 드라이브에 준비되어 있는지 확인해 주십시오.',
-    '본 삭제 로직은 원본 문서 파일 자체의 바이트를 직접 깎는 것이 아니므로 안심하셔도 됩니다.'
+    '원본 파일을 변경하지 않고 새 파일을 만듭니다.',
+    '페이지 삭제는 남은 페이지의 글자를 가리는 기능이 아닙니다. 기밀 문서를 공유하기 전에 본문, 주석, 메타데이터와 첨부파일을 확인하세요.'
   ];
 
   const faqs = isEn ? [
     {
       question: 'Will internal table of contents or bookmarks automatically update after page deletion?',
-      answer: 'No. Due to the PDF specification limits, parent bookmark links pointing to deleted pages will not auto-adjust. Be careful when editing documents with complex bookmark indexes.'
+      answer: 'This tool does not repair document navigation after deleting pages. Bookmarks and links may be lost or point to removed pages. Check the output if navigation matters.'
     },
     {
       question: 'Why did the PDF file size not decrease much after deleting several pages?',
@@ -212,12 +214,12 @@ const DeletePages: React.FC = () => {
     },
     {
       question: 'Can I delete pages from protected or encrypted PDF documents?',
-      answer: 'No. If a document has edit restrictions or security locks, browser-side libraries cannot read or rewrite the pages. You must use an unprotected file version.'
+      answer: 'This tool does not support encrypted PDFs. Use an unprotected copy that you are authorized to edit.'
     }
   ] : [
     {
       question: '삭제 후 책갈피(북마크) 인덱스 번호가 지워진 페이지에 따라 자동으로 줄어드나요?',
-      answer: '아니요, PDF 구조 한계상 내장 북마크의 가리키는 대상 링크 번호가 자동으로 재계산되지는 않으므로, 복잡한 북마크 구조가 내장된 문서를 다룰 때는 페이지 유실 검증 시 유의가 필요합니다.'
+      answer: '이 도구는 페이지를 지운 뒤 문서 탐색 구조를 복구하지 않습니다. 책갈피나 링크가 사라지거나 삭제된 페이지를 가리킬 수 있으니 결과를 확인하세요.'
     },
     {
       question: '페이지를 여러 개 삭제했는데 최종 PDF 용량이 거의 줄어들지 않았습니다. 왜 그런가요?',
@@ -225,7 +227,7 @@ const DeletePages: React.FC = () => {
     },
     {
       question: '비밀번호 잠금이 설정된 문서에서도 삭제를 진행할 수 있나요?',
-      answer: '불가능합니다. 수정 방지 락이 걸린 PDF는 뷰어뿐 아니라 가공 도구에서도 권한을 획득하지 못해 편집이 강제 제한됩니다.'
+      answer: '이 도구는 암호로 보호된 PDF를 지원하지 않습니다. 편집 권한이 있는 암호 없는 사본을 사용하세요.'
     }
   ];
 

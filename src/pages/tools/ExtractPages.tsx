@@ -192,11 +192,11 @@ const ExtractPages: React.FC = () => {
   const caveats = isEn ? [
     'Spaces in the page entry input are automatically trimmed and ignored.',
     'Extraction does not alter the original PDF. It creates a brand-new PDF containing only the chosen pages.',
-    'For security, you can isolate only the relevant pages before sharing a confidential report.'
+    'Selecting pages is not secure redaction. Shared resources, annotations or hidden content may remain; use a dedicated redaction workflow for confidential information.'
   ] : [
     '추출할 페이지 번호 입력 시 띄어쓰기가 섞여 있어도 자동으로 필터링 및 병합 처리됩니다.',
     '추출 처리는 원본을 훼손하지 않고 새로운 단일 문서를 만드는 아카이빙 작업입니다.',
-    '기밀 문서의 경우 외부 공유 시 사전에 본 도구로 불필요한 부분을 확실하게 분리하면 기밀 유출을 피할 수 있습니다.'
+    '페이지 추출은 기밀정보를 완전히 지우는 작업이 아닙니다. 공용 리소스, 주석, 숨겨진 내용이 남을 수 있으므로 민감정보 삭제에는 전용 가림·삭제 절차를 사용하세요.'
   ];
 
   const faqs = isEn ? [
@@ -206,11 +206,11 @@ const ExtractPages: React.FC = () => {
     },
     {
       question: 'Will bookmarks or interactive form fields be kept?',
-      answer: 'Page-level annotations and hyperlinks are fully copied. However, document-level properties like parent table of contents bookmarks might be lost during individual page copying.'
+        answer: 'Some page annotations may copy, but links to omitted pages can break. Bookmarks, interactive forms and signatures may not survive. Test the features you need in the downloaded copy.'
     },
     {
       question: 'Why does extraction fail on certain secured PDFs?',
-      answer: 'PDFs that have write protection or printing restrictions cannot be read by browser-side canvas/document engines. You must use an unrestricted version of the document to perform extraction.'
+        answer: 'This tool rejects encrypted PDFs and does not offer password decryption. Ask the document owner for an authorized unencrypted copy. This is a limitation of this tool, not all browser PDF software.'
     }
   ] : [
     {
@@ -219,11 +219,11 @@ const ExtractPages: React.FC = () => {
     },
     {
       question: '책갈피(북마크)나 양식 데이터도 함께 추출되나요?',
-      answer: '단순 페이지 복사 기술 특성상, 개별 페이지에 삽입된 주석이나 링크 정보는 복사되지만 문서 전체 수준에 저장된 통합 책갈피 정보는 복사되지 않을 수 있습니다.'
+        answer: '일부 주석은 복사될 수 있지만 제외한 페이지로 향하는 링크는 끊길 수 있습니다. 책갈피, 입력 양식, 전자서명도 유지되지 않을 수 있으므로 필요한 기능을 결과 파일에서 확인하세요.'
     },
     {
       question: '특정 보안 PDF에 대해 추출이 안 되는 이유는 무엇인가요?',
-      answer: '파일 복사 방지 혹은 고도 인쇄 잠금 등이 설정된 PDF는 브라우저 엔진 상에서 안전을 보증할 수 없으므로 작업을 차단합니다. 잠금이 걸리지 않은 원본 문서를 확보한 뒤 사용하여야 합니다.'
+        answer: '이 도구는 암호화된 PDF를 거절하며 비밀번호 해제 기능을 제공하지 않습니다. 문서 소유자에게 허용된 암호화되지 않은 사본을 요청하세요. 모든 브라우저 PDF 프로그램에 해당하는 제약은 아닙니다.'
     }
   ];
 
@@ -238,7 +238,7 @@ const ExtractPages: React.FC = () => {
   return (
     <DocLayout
       seoTitle={isEn ? "Extract PDF Pages - Save selected pages to new PDF | PDFFlow" : "PDF 페이지 추출 - 원하는 페이지만 새 PDF로 저장 | PDFFlow"}
-      seoDesc={isEn ? "Extract specific pages from your PDF file and save them as a new document locally. Free, private, and secure browser-side tool." : "PDF에서 원하는 페이지만 선택해 새 PDF 파일로 저장할 수 있습니다. 파일은 서버로 전송되지 않습니다."}
+      seoDesc={isEn ? "Choose PDF pages in the order you need and save them as a new document. Processing runs in your browser without uploading the PDF." : "PDF에서 원하는 페이지만 선택해 새 PDF 파일로 저장할 수 있습니다. 파일은 서버로 전송되지 않습니다."}
       title={isEn ? "Extract PDF Pages" : "PDF 페이지 추출"}
       description={isEn ? "Isolate the exact pages you need from a PDF and save them as a new, lightweight file." : "다중 페이지 PDF 문서에서 원하는 페이지만 콕 집어내어 새로운 개별 PDF 파일로 신속하게 저장하세요."}
       instructions={instructions}

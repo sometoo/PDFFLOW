@@ -85,6 +85,9 @@ const DocLayout: React.FC<DocLayoutProps> = ({
                 : "선택한 파일은 서버로 업로드되지 않습니다. 모든 작업은 사용자의 브라우저 안에서 처리되며, 작업이 끝난 파일은 사용자의 기기에만 저장됩니다."}
             </p>
           </div>
+          <Link to={isEn ? '/en/privacy' : '/privacy'} className="mt-2 inline-block text-xs underline">
+            {isEn ? 'Website requests, OCR downloads and privacy' : '웹 접속·OCR 다운로드와 개인정보 안내'}
+          </Link>
         </div>
       </div>
 

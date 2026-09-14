@@ -194,11 +194,11 @@ const MergePdf: React.FC = () => {
     },
     {
       question: '병합한 후에 텍스트 검색이나 하이퍼링크가 그대로 작동하나요?',
-      answer: '네, 그렇습니다. 본 도구는 PDF 내부의 원본 소스 구조를 픽셀 단위로 재압축하는 것이 아니라 페이지만 그대로 복제해 이어붙이는 것이기 때문에 검색(Ctrl+F) 정보 및 포함된 모든 내부 링크가 온전히 유지됩니다.'
+      answer: '일반적인 텍스트와 벡터 페이지를 이미지로 변환하지 않고 복사하므로 텍스트 검색은 대체로 유지됩니다. 다만 목차, 양식, 전자서명, 첨부파일과 일부 내부 링크는 유지되지 않을 수 있으니 결과를 확인하세요.'
     },
     {
       question: '오프라인 상황에서도 병합이 가능한가요?',
-      answer: '그렇습니다. PDFFlow 사이트가 이미 켜진 상태라면, 인터넷 연결이 중단된 오프라인 환경에서도 브라우저 엔진이 자체 구동되므로 안전하게 병합을 마치고 다운로드받을 수 있습니다.'
+      answer: '문서 병합은 브라우저 메모리에서 실행됩니다. 필요한 리소스가 캐시되어 있으면 연결이 끊겨도 작동할 수 있지만, 모든 기기와 사용 환경에서 오프라인 동작을 보장하지는 않습니다.'
     }
   ];
 
@@ -213,7 +213,7 @@ const MergePdf: React.FC = () => {
   return (
     <DocLayout
       seoTitle={isEn ? "Merge PDF - Combine PDF files online for free | PDFFlow" : "PDF 합치기 - 여러 PDF 파일을 하나로 병합 | PDFFlow"}
-      seoDesc={isEn ? "Combine multiple PDF files into one easily. All files are processed locally in your browser for maximum security. No server uploads." : "여러 PDF 파일을 하나로 합칠 수 있는 무료 PDF 병합 도구입니다. 선택한 파일은 서버로 업로드되지 않고 브라우저에서 처리됩니다."}
+      seoDesc={isEn ? "Combine PDF files in your chosen order. Documents are processed in your browser without uploading them to a conversion server." : "여러 PDF 파일을 하나로 합칠 수 있는 무료 PDF 병합 도구입니다. 선택한 파일은 서버로 업로드되지 않고 브라우저에서 처리됩니다."}
       title={isEn ? "Merge PDF" : "PDF 합치기"}
       description={isEn ? "Combine multiple PDF files in your preferred order quickly and securely." : "여러 개의 PDF 파일을 원하는 순서대로 안전하고 간편하게 결합하여 하나의 PDF 파일로 만드세요."}
       instructions={instructions}

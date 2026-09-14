@@ -269,7 +269,7 @@ const PdfToWord: React.FC = () => {
     },
     {
       question: 'How does the converter rebuild paragraphs?',
-      answer: 'For each page, text items are grouped into lines using their vertical positions, then lines are grouped into paragraphs when the vertical spacing between them is larger than the surrounding line spacing. The result follows the reading order of the page rather than guessing at design elements.'
+      answer: 'For text PDFs, items are grouped into lines by vertical position, then into paragraphs by line spacing. This can mix columns or move captions out of order. For scanned pages, paragraphs come from OCR. Compare the reading order with the source and edit it in Word when needed.'
     },
     {
       question: 'Is the Word file generated on a server?',
@@ -282,7 +282,7 @@ const PdfToWord: React.FC = () => {
     },
     {
       question: '문단은 어떻게 다시 만들어지나요?',
-      answer: '각 페이지에서 글자 항목을 세로 좌표 기준으로 줄로 묶고, 줄 사이 간격이 주변 줄 간격보다 훨씬 크면 새 문단으로 구분합니다. 결과는 디자인 요소를 추측하지 않고 페이지의 읽기 순서를 따릅니다.'
+      answer: '텍스트 PDF는 글자의 세로 좌표로 줄을 묶고 줄 간격에 따라 문단을 나눕니다. 다단이나 그림 설명은 읽기 순서가 섞일 수 있습니다. 스캔 페이지는 OCR 결과에서 문단을 만듭니다. 원본과 비교하고 필요한 부분은 Word에서 수정하세요.'
     },
     {
       question: 'Word 파일이 서버에서 만들어지나요?',

@@ -13,7 +13,7 @@ const BlogList: React.FC = () => {
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
       <SEO 
         title={isEn ? "PDF Guides and Practical Checklists | PDFFlow" : "PDF 가이드와 실무 체크리스트 | PDFFlow"}
-        description={isEn ? "Tested instructions, limitations, and checklists for merging, splitting, extracting, and converting PDF documents in a browser." : "PDF 합치기, 분할, 추출, 변환 작업을 직접 확인할 수 있도록 사용법과 한계, 결과 검수 체크리스트를 제공합니다."}
+        description={isEn ? "Instructions, limitations, and output checklists for merging, splitting, extracting, and converting PDF documents in a browser." : "PDF 합치기, 분할, 추출, 변환 작업을 직접 확인할 수 있도록 사용법과 한계, 결과 검수 체크리스트를 제공합니다."}
       />
 
       <div className="text-center sm:text-left mb-10">
@@ -24,7 +24,7 @@ const BlogList: React.FC = () => {
           {isEn ? 'Practical instructions and limitations reviewed against the tools available on this site.' : '이 사이트에서 제공하는 도구를 기준으로 작성한 사용법, 한계, 결과 확인 방법을 안내합니다.'}
         </p>
         <p className="mt-3 text-sm text-slate-500">
-          {isEn ? 'Maintained by the PDFFlow Editorial Team · Technical review: July 20, 2026' : 'PDFFlow 편집팀 작성·관리 · 기술 검토일: 2026년 7월 20일'}
+          {isEn ? 'Maintained by PDFFlow. Each guide shows its own publication and update dates.' : 'PDFFlow에서 관리합니다. 발행일과 수정일은 각 가이드에 표시합니다.'}
         </p>
       </div>
 
