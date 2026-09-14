@@ -3,6 +3,7 @@ import { useParams, Link, Navigate, useLocation } from 'react-router-dom';
 import { blogPosts } from '../../data/blogData';
 import { blogPostsEn } from '../../data/blogDataEn';
 import SEO from '../../components/SEO';
+import { normalizePathname } from '../../lib/pathname';
 
 const BlogPost: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -26,9 +27,9 @@ const BlogPost: React.FC = () => {
           headline: post.title,
           description: post.description,
           datePublished: post.date,
-          dateModified: '2026-07-20',
+          dateModified: post.updatedDate ?? post.date,
           inLanguage: isEn ? 'en' : 'ko',
-          mainEntityOfPage: `https://www.pdfflow.xyz${location.pathname}`,
+          mainEntityOfPage: `https://www.pdfflow.xyz${normalizePathname(location.pathname)}`,
           author: {
             '@type': 'Organization',
             name: isEn ? 'PDFFlow Editorial Team' : 'PDFFlow 편집팀',
@@ -68,7 +69,7 @@ const BlogPost: React.FC = () => {
           {isEn ? 'PDFFlow Editorial Team' : 'PDFFlow 편집팀'}
         </Link>
         <span aria-hidden="true">•</span>
-        <span>{isEn ? 'Technical review: July 20, 2026' : '기술 검토일: 2026년 7월 20일'}</span>
+        <span>{isEn ? 'Updated: ' : '수정일: '}<time dateTime={post.updatedDate ?? post.date}>{post.updatedDate ?? post.date}</time></span>
       </div>
 
       <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-6">
@@ -94,7 +95,7 @@ const BlogPost: React.FC = () => {
         <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm my-8">
           <h2 className="text-base font-bold text-slate-950 mb-2 flex items-center gap-2">
             <span>💡</span>
-            {isEn ? 'Real-life Usage Example' : '실제 사용 상황 예시'}
+            {isEn ? 'Illustrative workflow' : '활용 상황 예시'}
           </h2>
           <p className="text-sm text-slate-600 leading-relaxed">
             {post.example}

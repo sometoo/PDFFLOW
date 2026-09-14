@@ -1,0 +1,10 @@
+PDFFlow OCR uses Tesseract.js 7.0.0 and Tesseract.js-core 7.0.0.
+Source: https://github.com/naptha/tesseract.js
+Source: https://github.com/naptha/tesseract.js-core
+License: Apache License 2.0 (see tesseract-apache-2.0.txt).
+The Tesseract.js worker is distributed unmodified.
+Tesseract core and English/Korean language data are downloaded by the browser from jsDelivr when OCR is requested.
+Language data source: https://github.com/naptha/tessdata
+Tesseract and trained data source: https://github.com/tesseract-ocr
+Tesseract copyright Google Inc. and the Tesseract contributors; Apache License 2.0.
+Tesseract includes Leptonica (BSD 2-Clause); upstream notices accompany its distribution.

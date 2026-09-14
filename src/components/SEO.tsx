@@ -71,7 +71,7 @@ const SEO: React.FC<SEOProps> = ({ title, description, canonical, noindex, struc
       {/* Alternate hreflang tags for SEO indexation mapping */}
       {!noindex && <link rel="alternate" hrefLang="ko" href={koUrl} />}
       {!noindex && <link rel="alternate" hrefLang="en" href={enUrl} />}
-      {!noindex && <link rel="alternate" hrefLang="x-default" href={koUrl} />}
+      {!noindex && <link rel="alternate" hrefLang="x-default" href={enUrl} />}
       </Helmet>
       {structuredData && (
         <script type="application/ld+json">

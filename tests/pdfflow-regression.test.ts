@@ -13,6 +13,8 @@ test('language switching strips trailing slashes in both directions', () => {
   assert.equal(normalizePathname('/en//pdf-split///'), '/en/pdf-split');
   assert.equal(getLanguageSwitchPath('/pdf-split/'), '/en/pdf-split');
   assert.equal(getLanguageSwitchPath('/en/pdf-split/'), '/pdf-split');
+  assert.equal(getLanguageSwitchPath('/blog/scanned-pdf-to-word-ocr/'), '/en/blog/scanned-pdf-to-word-ocr');
+  assert.equal(getLanguageSwitchPath('/en/blog/scanned-pdf-to-word-ocr/'), '/blog/scanned-pdf-to-word-ocr');
 });
 
 test('SSR keeps the detailed guide and localized link on a trailing-slash route', async () => {
@@ -47,7 +49,9 @@ test('buildDocument preserves one JSON-LD script and SEO metadata in the root co
 
   try {
     const { prerenderRoutes, render } = await vite.ssrLoadModule('/src/entry-server.tsx');
-    assert.equal(prerenderRoutes.length, 46);
+    assert.equal(prerenderRoutes.length, 48);
+    assert.ok(prerenderRoutes.includes('/en/blog/scanned-pdf-to-word-ocr'));
+    assert.ok(prerenderRoutes.includes('/blog/scanned-pdf-to-word-ocr'));
 
     for (const [route, expected] of [
       ['/pdf-split/', {

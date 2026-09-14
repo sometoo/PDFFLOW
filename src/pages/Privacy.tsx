@@ -16,6 +16,10 @@ const Privacy: React.FC = () => {
       body: <><strong>PDF and image files selected in a PDFFlow tool are processed in browser memory and are not uploaded to a PDFFlow document-processing server.</strong> Output files are created on the same device and saved only when you choose to download them. Reloading or closing the page clears the in-memory work queue. Keep your own copy of every source file.</>
     },
     {
+      title: 'OCR resources and language downloads',
+      body: <>OCR runs on your device. When you first enable OCR, your browser downloads its recognition engine and selected language models from jsDelivr. This creates ordinary network requests to that provider; your document pages and recognized text are not uploaded. Language model data may be cached in your browser for later use. Internet access is needed when required resources are not cached.</>
+    },
+    {
       title: '3. Website connection and hosting data',
       body: <>Like other websites, PDFFlow and its hosting or security providers may receive technical connection data such as IP address, request time, requested URL, browser type, and security signals. This data is used to deliver the site, prevent abuse, and diagnose availability. It is separate from the contents of files selected in the tools.</>
     },
@@ -43,6 +47,10 @@ const Privacy: React.FC = () => {
     {
       title: '2. 도구에서 선택한 파일',
       body: <><strong>PDFFlow 도구에서 선택한 PDF와 이미지는 브라우저 메모리에서 처리되며 PDFFlow의 문서 처리 서버로 업로드되지 않습니다.</strong> 결과 파일도 같은 기기에서 생성되고 사용자가 다운로드할 때만 기기에 저장됩니다. 페이지를 새로고침하거나 닫으면 메모리에 있던 작업 목록이 사라집니다. 원본 파일은 사용자가 별도로 보관해야 합니다.</>
+    },
+    {
+      title: 'OCR 엔진과 언어 데이터 다운로드',
+      body: <>OCR은 사용자의 기기에서 실행됩니다. 처음 사용할 때 브라우저가 jsDelivr에서 인식 엔진과 선택한 언어 데이터를 내려받으므로 해당 제공업체로 일반적인 접속 요청이 발생합니다. 문서 페이지와 인식한 글자는 업로드하지 않습니다. 언어 데이터는 다음 사용을 위해 브라우저에 캐시될 수 있으며 필요한 리소스가 캐시에 없으면 인터넷 연결이 필요합니다.</>
     },
     {
       title: '3. 웹사이트 접속 및 호스팅 정보',
@@ -79,7 +87,7 @@ const Privacy: React.FC = () => {
         {isEn ? 'Privacy Policy' : '개인정보처리방침'}
       </h1>
       <p className="mt-3 text-sm text-slate-500">
-        {isEn ? 'Effective and last reviewed: July 20, 2026' : '시행 및 최종 검토일: 2026년 7월 20일'}
+        {isEn ? 'Last updated: September 14, 2026' : '최종 수정일: 2026년 9월 14일'}
       </p>
 
       <div className="mt-8 rounded-xl border border-violet-100 bg-violet-50 p-5 text-sm leading-7 text-violet-950">

@@ -2,6 +2,30 @@ import type { BlogPostData } from './blogData';
 
 export const blogPostsEn: BlogPostData[] = [
   {
+    slug: 'scanned-pdf-to-word-ocr',
+    title: 'Scanned PDF to Word: OCR, Languages, and Layout Limits',
+    description: 'Convert image-only PDFs into editable Word text with English or Korean OCR. Learn what happens to tables and columns and what to check before using the result.',
+    date: '2026-09-14',
+    readTime: '6 min',
+    category: 'Conversion Guide',
+    introduction: 'If dragging across a sentence selects a whole page instead of individual words, your PDF may contain photographs rather than text. Renaming it to .docx cannot make those words editable. OCR must recognize the characters before they can become Word paragraphs. PDFFlow reads existing PDF text first and uses OCR for pages without usable text.',
+    sections: [
+      { heading: '1. Check a representative page first', content: 'Keep the original and start with a page that includes both normal text and a difficult area such as a table. A digitally created PDF can usually supply text without OCR. A document containing both scans and digital pages needs a decision for each page. An old scan may already have an inaccurate hidden text layer; extracting that layer can reproduce its mistakes. Selectable text is useful, but it is not proof that the words are correct.' },
+      { heading: '2. Choose the language in the document', content: 'English is the default OCR language. Choose English + Korean for Korean or mixed-language documents; the website language does not determine the language of your file. The first OCR run needs to download recognition software and language data. Recognition then runs in your browser. Processing time depends on page images and your device. For a long scan, extract the pages you actually need and work in smaller batches.' },
+      { heading: '3. Improve the source before conversion', content: 'Enlarging a blurred photograph cannot recover missing character strokes. If you can retake the photo, flatten the paper, hold the camera parallel to it, and avoid glare and shadows. Keep small letters legible when compressing images into a PDF. Do not assume that perspective, curved pages, or shadows are automatically corrected. Handwriting and mathematical notation also need special care and are not promised to convert accurately.' },
+      { heading: '4. Understand tables and multiple columns', content: 'The output focuses on editable text and paragraphs. Table cells, two-column reading order, pictures, and original fonts may not be reconstructed. Table and column formatting is in beta and being improved. Compare each column heading with the values below it: readable words in the wrong row can change the meaning. If a table is essential, you may need to create a new Word table and move verified values into its cells.' },
+      { heading: '5. Review the Word file against the scan', content: 'Check names, dates, totals, decimal points, minus signs, and reference numbers first. The letter O and digit 0, or lowercase l and digit 1, can be confused even in an otherwise readable sentence. Compare every source page for missing paragraphs and check whether headers or footers have entered the main text. Keep the scan alongside the corrected Word file so another person can verify uncertain passages.' }
+    ],
+    example: 'Suppose you need to edit three English notice pages and one Korean attachment. Choose English + Korean, convert the document, and edit the recovered paragraphs in Word. Compare the attachment table with the scan one row at a time. This illustrates a workflow, not a measured conversion result or a customer testimonial.',
+    caveat: 'OCR can misread or omit characters. Exact restoration of tables, columns, images, fonts, and complex layouts is not guaranteed. This tool produces DOCX; creating a searchable PDF with a hidden text layer is a different task.',
+    faqs: [
+      { question: 'Is my PDF uploaded for OCR?', answer: 'The document is processed in your browser rather than uploaded to a document-processing server. Downloads of OCR software and language data, and normal website or advertising requests, are separate from the document contents.' },
+      { question: 'Does the Word file just contain pictures of the pages?', answer: 'OCR turns recognized characters into editable paragraphs instead of simply placing a full-page image in Word. That also means the original visual layout is not preserved exactly.' },
+      { question: 'Is Korean recognition as accurate as English?', answer: 'Both are available, but equal accuracy is not guaranteed. Font, image clarity, and character size affect results. Check a representative page from your own document before processing a large batch.' }
+    ],
+    relatedTools: [{ name: 'PDF to Word with OCR', path: '/en/pdf-to-word' }, { name: 'JPG to PDF', path: '/en/jpg-to-pdf' }, { name: 'Extract selected pages', path: '/en/pdf-extract-pages' }]
+  },
+  {
     slug: 'merge-vs-split-pdf',
     title: 'When Should You Merge or Split PDF Files?',
     description: 'Explore the key use cases for merging and splitting PDF files in business and everyday life. Learn how to choose the right tool to optimize your document workflow.',
@@ -23,7 +47,7 @@ export const blogPostsEn: BlogPostData[] = [
         content: 'The most efficient workers often combine both tools. Imagine you have three separate project proposals, and you want to extract page 3 from the first, page 7 from the second, and pages 12-15 from the third, then compile them into one custom summary. First, you split or extract the specific pages from each file. Next, you load these extracted pages into the merge tool and combine them in the desired sequence. This process allows you to compile custom reports without buying expensive desktop editor software.'
       }
     ],
-    example: 'An office administrator named John received five separate quarterly financial reports from different regional branches. To present them to the board, he used the "Merge PDF" tool to join all five files together. Then, he noticed the index pages at the end were redundant, so he used the "Split PDF" tool to separate the index pages and deliver a clean, compact file.',
+    example: 'For five branch reports, check each cover and page orientation. Exclude unnecessary appendices, merge in branch order, then confirm the final page count and boundaries between reports.',
     caveat: 'Files that are locked or encrypted may not be editable directly. Please ensure you have the proper viewing rights to edit or merge the files. If you refresh your web browser during the upload process, the file queue will reset, so keep the window active until the download starts.',
     faqs: [
       {
@@ -66,7 +90,7 @@ export const blogPostsEn: BlogPostData[] = [
         content: 'Many data leaks happen because employees share entire documents instead of the specific pages required. If a contract has 20 pages, and you only need to show the signature page to a vendor, you should extract only that single page. Adopting this practice in your office routine ensures that internal pricing or secondary clauses are not shared unnecessarily.'
       }
     ],
-    example: 'A freelance designer wanted to share three specific case studies from a large 40-page portfolio. Instead of sending the heavy file, she loaded it into PDFFlow, set the page selection to "5, 12, 18-20", and downloaded a lightweight PDF containing only those relevant pages, which she sent to her client.',
+    example: 'To share selected work from a portfolio, enter "5, 12, 18-20" in the extraction tool. The result should contain five pages in that order. Check the first and last page of each case study before sending it.',
     caveat: 'Make sure your page ranges are entered correctly (e.g., separated by commas or using a dash for ranges). Entering numbers that exceed the total pages of the document will trigger a validation alert.',
     faqs: [
       {
@@ -79,7 +103,7 @@ export const blogPostsEn: BlogPostData[] = [
       },
       {
         question: 'Can I extract pages from a document that is encrypted?',
-        answer: 'No, if a PDF is encrypted or write-protected, local tools cannot read the page hierarchy without permissions. You must use an unprotected version of the document to perform extraction.'
+        answer: 'This tool does not decrypt password-protected PDFs. If a protected file is rejected, obtain an unprotected copy from its owner or use an authorized application to prepare one.'
       }
     ],
     relatedTools: [
@@ -152,7 +176,7 @@ export const blogPostsEn: BlogPostData[] = [
         content: 'After deleting pages, open the new PDF and inspect the structure. Some PDFs contain internal page links or table of contents bookmarks. If a page that was target of a bookmark is deleted, that bookmark may become inactive or redirect to the wrong page. Double-check your table of contents to verify all links function correctly.'
       }
     ],
-    example: 'Before submitting his thesis, a graduate student used the "Delete PDF Pages" tool to remove the draft notes section at page 45. By keeping a backup, he made sure that even if the page references in the appendix shifted, he could re-check the original structure and submit a clean version.',
+    example: 'If draft notes occupy page 45 of a thesis, keep the source and remove that page from a new copy. Check the pages on either side and any appendix references before submitting the result.',
     caveat: 'When entering the page numbers to delete, verify the ranges (e.g. 2, 4, 7-9). You must keep at least one page in the document, as a PDF cannot exist with zero pages.',
     faqs: [
       {
@@ -174,46 +198,65 @@ export const blogPostsEn: BlogPostData[] = [
     ]
   },
   {
-    slug: 'jpg-to-pdf-guide',
-    title: 'How to Convert JPG Images to a PDF',
-    description: 'Learn the easiest way to combine multiple JPG, JPEG, and PNG images into a single, clean PDF file directly in your web browser.',
-    date: '2026-06-08',
-    readTime: '5 min',
-    category: 'PDF Tips',
-    introduction: 'Have you ever tried to submit invoice receipts or photo identification to a website, only to find that it only accepts PDF attachments? Or perhaps you want to send ten vacation photos to a friend without cluttering their messenger feed. Combining these images into a single PDF document is the ideal solution. In this guide, we show you how to convert your images to a professional PDF file using local browser-based tools.',
-    sections: [
+    "slug": "jpg-to-pdf-guide",
+    "title": "JPG to PDF: Reduce Photo File Size Without Losing Readable Text",
+    "description": "Choose image compression for smaller PDFs, understand why photos make large files, and check small text before sharing or OCR.",
+    "date": "2026-06-08",
+    "updatedDate": "2026-09-14",
+    "readTime": "6 min",
+    "category": "PDF Tips",
+    "introduction": "A PDF is a container, not an automatic photo compressor. Several large phone photos can remain large when placed on PDF pages. Making the displayed page smaller does not necessarily remove image pixels. PDFFlow offers image quality settings during JPG-to-PDF conversion so you can balance attachment size against the detail you need.",
+    "sections": [
       {
-        heading: '1. Why You Should Convert Images to PDF',
-        content: 'Individual image files can behave differently depending on the operating system or browser used to view them. A vertical photo might appear sideways on someone else\'s device. Converting images to PDF solves this compatibility issue. A PDF displays the images exactly as you arranged them, preserving the layout, dimensions, and order across all devices.'
+        "heading": "1. Start with the submission requirement",
+        "content": "Check the receiving website for a maximum file size, page count, accepted format, and required paper size before converting. These are different requirements: a smaller file can still have the wrong page dimensions. PDFFlow creates a page for each image and preserves its proportions. It does not turn every image into an A4 or US Letter page. Keep original photos so you can retry with more detail if a receiving office rejects the result."
       },
       {
-        heading: '2. Arranging and Converting Your Photos',
-        content: 'When converting images to a PDF, the order of pages is determined by the sequence of images you upload. Using browser-based converters, you can drag and drop multiple images at once. The tool reads each image, creates a corresponding page of the exact same dimensions, and draws the image onto the page. This preserves the original aspect ratio without stretching or cropping.'
+        "heading": "2. Choose a quality setting for your document",
+        "content": "Balanced is the default for ordinary documents. Small file prioritizes attachment size; High quality keeps more detail for small print or later OCR. Original embeds image data without image compression and may produce a much larger PDF. Compressed modes reduce oversized images and encode them as JPEG. Transparent PNG regions become white in those modes, while Original preserves transparency. A diagram with fine lines may need High quality or Original even when a normal photo looks good at Balanced."
       },
       {
-        heading: '3. Balancing Resolution and Document Size',
-        content: 'High-resolution images can make the final PDF document extremely large. If you are merging twenty 5MB images, the final PDF could exceed 100MB, which is too large for email attachments. To avoid this, consider reducing the image resolution slightly before converting, or use a tool that optimizes the image assets inside the PDF structure.'
+        "heading": "3. Why there is no guaranteed compression percentage",
+        "content": "Results depend on the source. Large photos with more pixels than you need often have room for reduction. A JPEG that is already optimized may shrink little, and the PDF container adds its own overhead. Repeatedly converting PDF to JPG and back can reduce detail without a useful size saving. Work from the original images when trying another quality setting, and compare the downloaded file size rather than assuming that every conversion will be smaller."
+      },
+      {
+        "heading": "4. Check the details that matter",
+        "content": "Arrange the photos in the intended order, choose a setting, convert, and open the downloaded PDF. Compare the smallest text, stamps, dates, and receipt totals with the source. Check the page at normal reading size, then zoom in around thin strokes. If text is smeared or punctuation disappears, move to a higher-quality setting. If the file remains too large, remove unnecessary pages only when the recipient allows it, or ask whether separate attachments are accepted."
+      },
+      {
+        "heading": "5. Prepare for OCR without confusing it with compression",
+        "content": "An image-only PDF still contains pictures of words, even when those words look sharp. JPG-to-PDF conversion does not create searchable or editable text. For Word output, open the PDF in PDF to Word and choose English or English + Korean for OCR. Keep small text clear before that step; increasing the resolution of an already blurred image cannot recover missing details. Read the OCR result against the source, especially amounts and reference numbers."
+      },
+      {
+        "heading": "6. Handle browser limits",
+        "content": "The converter accepts up to 50 images, 150 MB in total, and 40 megapixels per image. These are input limits, not a promise that every device can process the maximum. Decoding an image uses more memory than its compressed file size suggests. If a mobile tab reloads or fails, use fewer images in each batch or a device with more available memory. Do not close or refresh the tab until the output is ready."
       }
     ],
-    example: 'A small business owner had to submit 15 monthly expense receipts to his accountant. Instead of attaching 15 separate JPG files, he loaded them into PDFFlow, arranged them in chronological order, and generated a single, organized PDF file in seconds.',
-    caveat: 'Make sure your images are in standard formats like JPG, JPEG, or PNG. Large transparent PNG files might render with a solid black or white background when embedded into a PDF.',
-    faqs: [
+    "example": "For a hypothetical receipt submission, start with Balanced, arrange receipts by date, and compare the exported size with the portal limit. Inspect the faintest receipt and the smallest totals. If they are difficult to read, retry from the original images at High quality. This is a suggested checking sequence, not a measured file-size saving.",
+    "caveat": "Compression can discard image detail. This tool creates a PDF from JPG, JPEG, and PNG images; it is not a general compressor for an existing PDF and does not add an OCR text layer.",
+    "faqs": [
       {
-        question: 'How many images can I convert at one time?',
-        answer: 'You can convert multiple images at once. For optimal browser performance, we recommend converting up to 50 images per batch to prevent memory lag.'
+        "question": "Can I guarantee a result below 1 MB or 5 MB?",
+        "answer": "No fixed output size is guaranteed. Image count, detail, dimensions, and chosen quality affect the result. Check the actual exported size against your destination limit."
       },
       {
-        question: 'Does this tool support PNG images as well?',
-        answer: 'Yes, PDFFlow supports standard JPG, JPEG, and PNG image files, allowing you to combine different image formats into a single PDF document.'
+        "question": "Does a smaller PDF automatically remain good for OCR?",
+        "answer": "No. OCR needs distinguishable character strokes. Use High quality for small print and compare the recognized text with the original. Good lighting and a sharp source matter as well."
       },
       {
-        question: 'Will my images be stretched to fit a standard page size?',
-        answer: 'No, the conversion engine creates custom pages that match the exact aspect ratio and dimensions of each image, ensuring your photos are not distorted.'
+        "question": "What image formats are supported?",
+        "answer": "JPG, JPEG, and PNG. Convert other formats to a supported image format first; do not rename an extension and expect the image format to change."
       }
     ],
-    relatedTools: [
-      { name: 'JPG to PDF Converter', path: '/en/jpg-to-pdf' },
-      { name: 'PDF to JPG Converter', path: '/en/pdf-to-jpg' }
+    "relatedTools": [
+      {
+        "name": "JPG to PDF with compression",
+        "path": "/en/jpg-to-pdf"
+      },
+      {
+        "name": "PDF to Word with OCR",
+        "path": "/en/pdf-to-word"
+      }
     ]
   },
   {
@@ -221,24 +264,25 @@ export const blogPostsEn: BlogPostData[] = [
     title: 'Does Converting PDF to JPG Reduce Quality?',
     description: 'Learn the technical differences between PDF and JPG formats, how rendering resolution affects quality, and tips to keep your images sharp.',
     date: '2026-06-09',
+    updatedDate: '2026-09-14',
     readTime: '6 min',
     category: 'PDF Tips',
     introduction: 'PDF is a versatile format that can contain text, vectors, and embedded images. However, if you want to share a document on social media or view it without a PDF reader, converting the pages into JPG images is a convenient solution. A common concern during this process is quality loss. Will the text become blurry or pixelated? In this article, we explain the conversion process and how you can maintain high image quality.',
     sections: [
       {
         heading: '1. Vector vs. Raster Formats',
-        content: 'PDF is a vector-based format, meaning it uses mathematical formulas to draw lines, shapes, and fonts. This allows you to zoom in indefinitely without losing sharpness. JPG, on the other hand, is a raster format made of pixels. When you convert a PDF page to a JPG, the browser has to render the vectors into a grid of pixels. This process is called rasterization, and it introduces a fixed resolution.'
+        content: 'A PDF can contain text, vector shapes, and raster images. Vector shapes and ordinary text can remain sharp as you zoom, but embedded scans already have a fixed pixel resolution. JPG stores a grid of pixels. Rendering a PDF page to JPG fixes the entire page at one resolution, so it can no longer preserve the unlimited scalability of vector content.'
       },
       {
         heading: '2. The Role of Rendering Scale (DPI)',
-        content: 'The sharpness of your output image is determined by the rendering scale or DPI (Dots Per Inch) used during conversion. Converting at a low scale (like 1.0) is fast but can make text blurry. Rendering the canvas at a higher scale (like 2.0 or 3.0) increases the pixel density. This makes the text sharp and readable, preserving details in tables and small fonts.'
+        content: 'Rendering scale controls the number of output pixels. A larger scale can preserve more detail from vector text, while using more memory. It cannot recover missing strokes from a blurred scan. PDFFlow uses its configured rendering scale rather than offering a DPI selector, so inspect the exported image at its intended display size instead of assuming that the conversion improves every source.'
       },
       {
         heading: '3. Managing File Size and Compression',
         content: 'Higher resolution means more pixels in both dimensions, so memory use and file size grow quickly. For web sharing, convert one representative page first and inspect small text at its intended display size. If the document is long, render only the pages you need before committing to a large ZIP download.'
       }
     ],
-    example: 'An illustrator wanted to post a page from her graphic novel PDF to Instagram. She used PDFFlow with a high-resolution scale of 2.0 to capture the detailed ink work and lettering, resulting in a crisp JPG image ready for social media.',
+    example: 'To prepare a PDF page for an image post, convert the required page and inspect small lettering at the intended display size. Check whether a separate crop is needed for the publishing platform.',
     caveat: 'When converting multiple pages to JPG, downloading them individually can cause browser pop-up blocks. PDFFlow solves this by packaging all pages into a single ZIP file for download.',
     faqs: [
       {

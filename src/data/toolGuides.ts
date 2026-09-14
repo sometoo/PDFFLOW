@@ -191,7 +191,7 @@ export const toolGuides: Record<string, LocalizedGuide> = {
       heading: '이미지 크기와 PDF 페이지가 정해지는 방식',
       overview: [
         '각 이미지의 픽셀 크기와 방향을 읽어 한 이미지당 한 PDF 페이지를 만듭니다. 사진을 임의로 자르거나 정사각형으로 늘리지 않으며, 목록에서 정한 순서가 PDF 페이지 순서가 됩니다.',
-        '고해상도 사진을 여러 장 넣으면 결과 파일도 커집니다. 이메일이나 제출 시스템의 용량 제한이 있다면 이미지 해상도를 먼저 줄이고, 영수증·신분증 사진은 글자가 읽히는지 확대해 확인하세요.'
+        '사진 용량과 글자 선명도에 맞춰 압축 품질을 선택할 수 있습니다. 먼저 균형 설정으로 변환하고 결과 용량을 확인하세요. OCR에 쓸 작은 글자가 흐려지면 고화질로 다시 만드세요. 사진을 PDF로 묶는 것만으로 검색 가능한 글자가 생기지는 않습니다.'
       ],
       facts: [
         { label: '지원 형식', value: 'JPG, JPEG, PNG' },
@@ -207,7 +207,7 @@ export const toolGuides: Record<string, LocalizedGuide> = {
       heading: 'How image dimensions become PDF pages',
       overview: [
         'The tool reads each image dimension and orientation, then creates one PDF page per image. It does not crop photos or stretch them into a square, and the list order becomes the PDF page order.',
-        'High-resolution photos produce a large PDF. If an email or submission portal has a size limit, reduce image resolution first and zoom in to verify that text on receipts or identity documents remains readable.'
+        'Choose a compression setting to balance file size and text clarity. Start with Balanced and check the downloaded size. If small letters needed for OCR become blurred, use High quality. Combining photos into a PDF alone does not create searchable text.'
       ],
       facts: [
         { label: 'Formats', value: 'JPG, JPEG, PNG' },
@@ -324,34 +324,34 @@ export const toolGuides: Record<string, LocalizedGuide> = {
   },
   '/pdf-to-word': {
     ko: {
-      heading: '텍스트 PDF가 편집 가능한 Word로 바뀌는 과정',
+      heading: '텍스트·스캔 PDF를 편집 가능한 Word로 변환',
       overview: [
         '텍스트 기반 PDF는 글자가 그림이 아니라 실제 텍스트로 저장되어 있습니다. 이 도구는 브라우저에서 각 페이지의 텍스트와 좌표를 읽고, 세로 위치로 줄을 묶고, 줄 간격이 커지는 지점에서 문단을 나눕니다. 그 결과를 Word 문서(DOCX) 형식으로 조립해 내려받습니다.',
-        '스캔 문서는 글자가 이미지로 저장되어 있어 추출할 텍스트가 없습니다. 도구가 텍스트가 거의 없는 파일을 감지하면 변환하지 않고 안내를 표시합니다. 또한 표·이미지·다단 레이아웃은 순차적 문단으로 단순화되므로, 복잡한 문서는 Word에서 정리가 필요합니다.'
+        '텍스트가 없는 스캔 페이지는 OCR로 읽습니다. 기본은 영어이며 한글 문서는 English + Korean을 선택하세요. 결과는 글자와 문단 중심입니다. 표·다단 서식은 베타이며 원본 배치와 이미지·글꼴이 그대로 유지되지 않을 수 있습니다. 변환 후 숫자와 읽기 순서를 원본과 대조하세요.'
       ],
       facts: [
-        { label: '지원 입력', value: '텍스트 기반 PDF' },
+        { label: '지원 입력', value: '텍스트 PDF 및 사진·스캔 PDF' },
         { label: '출력', value: 'DOCX (Word 2007 이상)' },
         { label: '처리 위치', value: '현재 브라우저 메모리' }
       ],
       bestForTitle: '이럴 때 적합합니다',
-      bestFor: ['편집 권한이 없는 문서의 내용을 재활용할 때', '보고서 문단을 복사해 재구성할 때', 'OCR 없이 텍스트 위주 계약서·공문을 수정할 때'],
+      bestFor: ['재사용 권한이 있는 문서의 내용을 편집할 때', '보고서 문단을 복사해 재구성할 때', '영어·한글 인쇄 문서의 글자를 복원할 때'],
       verifyTitle: '다운로드 후 확인할 항목',
       verify: ['문단 나뉨과 줄바꿈이 원본과 일치하는지 확인', '표·다단 구간은 Word에서 수동 정리', '긴 문서는 일부 페이지 먼저 변환해 품질 점검']
     },
     en: {
-      heading: 'How a text PDF becomes an editable Word file',
+      heading: 'Convert text and scanned PDFs into editable Word text',
       overview: [
         'In a text-based PDF the characters are stored as real text, not pictures. This tool reads each page\'s text and its coordinates in your browser, groups characters into lines by vertical position, and starts a new paragraph wherever line spacing grows. The result is assembled into a Word (DOCX) package and downloaded.',
-        'Scanned documents store letters as images, so there is no text to extract. When the tool finds almost no selectable text it refuses the conversion with a notice. Tables, images, and multi-column layouts are simplified into sequential paragraphs, so complex documents need touch-up in Word afterwards.'
+        'Scanned pages without text are read using OCR. English is the default; choose English + Korean for Korean documents. Output focuses on text and paragraphs. Table and column formatting is in beta: original layouts, pictures, and fonts may not be preserved. Check numbers and reading order against the source.'
       ],
       facts: [
-        { label: 'Supported input', value: 'Text-based PDFs' },
+        { label: 'Supported input', value: 'Text PDFs and image-only scans' },
         { label: 'Output', value: 'DOCX (Word 2007 and later)' },
         { label: 'Processing', value: 'Current browser memory' }
       ],
       bestForTitle: 'Good use cases',
-      bestFor: ['Reusing content from a document you cannot edit', 'Rebuilding report paragraphs in Word', 'Correcting text-heavy contracts without OCR'],
+      bestFor: ['Editing document content you have permission to reuse', 'Rebuilding report paragraphs in Word', 'Recovering printed English and Korean text'],
       verifyTitle: 'Checks after download',
       verify: ['Compare paragraph breaks with the source pages', 'Rebuild tables and column layouts manually', 'Convert a few pages first on long documents']
     }

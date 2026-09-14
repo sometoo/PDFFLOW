@@ -12,7 +12,12 @@ const Home: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'merge' | 'split' | 'extract'>('merge');
 
   // Select blog posts based on language
-  const recommendedPosts = isEn ? blogPostsEn.slice(0, 3) : blogPosts.slice(0, 3);
+  const posts = isEn ? blogPostsEn : blogPosts;
+  const recommendedPosts = [
+    posts.find((post) => post.slug === 'scanned-pdf-to-word-ocr'),
+    posts.find((post) => post.slug === 'jpg-to-pdf-guide'),
+    posts.find((post) => post.slug === (isEn ? 'browser-based-pdf-privacy' : 'browser-pdf-privacy')),
+  ].filter((post) => post !== undefined);
 
   const handleQuickDropZoneClick = (path: string) => {
     navigate(path);
@@ -246,8 +251,8 @@ const Home: React.FC = () => {
             </h3>
             <p className="mt-2 text-sm text-slate-600 leading-relaxed">
               {isEn 
-                ? "Convert JPG, JPEG, and PNG images into a single professional PDF document." 
-                : "JPG, PNG 등 여러 장의 영수증이나 이미지 스냅샷을 순서대로 하나의 PDF 문서로 변환합니다."}
+                ? "Combine JPG and PNG photos into one PDF with a choice of compression and clarity."
+                : "JPG·PNG 사진을 한 PDF로 묶고 용량과 선명도에 맞는 압축 품질을 선택합니다."}
             </p>
           </Link>
 
@@ -270,8 +275,8 @@ const Home: React.FC = () => {
             </h3>
             <p className="mt-2 text-sm text-slate-600 leading-relaxed">
               {isEn
-                ? "Turn a text-based PDF into an editable DOCX document rebuilt in your browser."
-                : "텍스트 기반 PDF를 브라우저에서 문단 구조를 살려 편집 가능한 DOCX 문서로 바꿉니다."}
+                ? "Convert text PDFs and scanned pages into editable Word paragraphs with English or Korean OCR. Complex layouts may need editing."
+                : "텍스트·스캔 PDF를 영어·한글 OCR로 편집 가능한 Word 문단으로 바꿉니다. 복잡한 서식은 수정이 필요할 수 있습니다."}
             </p>
           </Link>
 

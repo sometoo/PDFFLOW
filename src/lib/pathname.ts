@@ -1,4 +1,5 @@
 export const slugMap: Record<string, string> = {
+  'scanned-pdf-to-word-ocr': 'scanned-pdf-to-word-ocr',
   'pdf-merge-vs-split': 'merge-vs-split-pdf',
   'pdf-extract-pages-guide': 'extract-selected-pdf-pages',
   'browser-pdf-privacy': 'browser-based-pdf-privacy',

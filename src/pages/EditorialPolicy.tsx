@@ -39,8 +39,8 @@ const EditorialPolicy: React.FC = () => {
           <h2 className="text-xl font-bold text-slate-900">{isEn ? 'How guides are tested' : '가이드 검증 방식'}</h2>
           <p className="mt-2">
             {isEn
-              ? 'Instructions are checked against the current browser implementation using ordinary text PDFs, image-heavy scans, mixed page sizes, and invalid or protected files where relevant. We document observable output and known limitations instead of promising that every PDF feature will be preserved.'
-              : '사용 방법은 현재 배포된 브라우저 기능을 기준으로 일반 텍스트 PDF, 이미지가 많은 스캔본, 서로 다른 페이지 크기, 손상·보호 파일 등을 점검해 작성합니다. 모든 PDF 기능이 보존된다고 단정하지 않고 실제 확인 가능한 결과와 알려진 한계를 함께 기록합니다.'}
+              ? 'Guides explain the available controls, expected output and known limitations. Example workflows are illustrative, not customer testimonials. OCR can misread characters, and table cells, columns, images and exact formatting are not reliably reconstructed. Check names, numbers and reading order against the source. We do not claim every browser or document type has been tested.'
+              : '가이드는 도구의 설정, 결과 파일, 알려진 한계를 설명합니다. 활용 상황은 설명을 위한 예시이며 고객 후기가 아닙니다. OCR은 글자를 잘못 읽을 수 있고 표의 셀, 다단, 이미지, 정밀한 서식은 온전히 복원되지 않습니다. 이름·숫자·읽기 순서를 원본과 대조하세요. 모든 브라우저와 문서 형식을 검증했다고 주장하지 않습니다.'}
           </p>
         </section>
 
@@ -64,7 +64,7 @@ const EditorialPolicy: React.FC = () => {
       </div>
 
       <div className="mt-10 rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-600">
-        <p>{isEn ? 'Last reviewed: July 20, 2026' : '최종 검토일: 2026년 7월 20일'}</p>
+        <p>{isEn ? 'Last updated: September 14, 2026' : '최종 수정일: 2026년 9월 14일'}</p>
         <p className="mt-2">
           <Link to={isEn ? '/en/contact' : '/contact'} className="font-semibold text-violet-600 hover:underline">
             {isEn ? 'Send a correction or question' : '수정 요청 또는 문의하기'}
