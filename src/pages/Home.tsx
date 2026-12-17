@@ -31,7 +31,7 @@ const Home: React.FC = () => {
           '@context': 'https://schema.org',
           '@type': 'WebSite',
           name: 'PDFFlow',
-          url: `https://www.pdfflow.xyz${isEn ? '/en' : '/'}`,
+          url: `https://www.pdfflow.xyz${isEn ? '/en/' : '/'}`,
           description: isEn
             ? 'Browser-based tools for common PDF editing and conversion tasks.'
             : '일상적인 PDF 편집과 변환을 브라우저에서 처리하는 도구 모음입니다.',
@@ -121,7 +121,7 @@ const Home: React.FC = () => {
         <div className="max-w-xl mx-auto">
           {activeTab === 'merge' && (
             <Link
-              to={isEn ? '/en/pdf-merge' : '/pdf-merge'}
+              to={isEn ? '/en/pdf-merge/' : '/pdf-merge/'}
               className="group block border-2 border-slate-300 bg-white rounded-2xl p-10 text-center hover:border-violet-500 hover:bg-slate-50 transition"
             >
               <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">📂</div>
@@ -139,7 +139,7 @@ const Home: React.FC = () => {
 
           {activeTab === 'split' && (
             <Link
-              to={isEn ? '/en/pdf-split' : '/pdf-split'}
+              to={isEn ? '/en/pdf-split/' : '/pdf-split/'}
               className="group block border-2 border-slate-300 bg-white rounded-2xl p-10 text-center hover:border-violet-500 hover:bg-slate-50 transition"
             >
               <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">✂️</div>
@@ -157,7 +157,7 @@ const Home: React.FC = () => {
 
           {activeTab === 'extract' && (
             <Link
-              to={isEn ? '/en/pdf-extract-pages' : '/pdf-extract-pages'}
+              to={isEn ? '/en/pdf-extract-pages/' : '/pdf-extract-pages/'}
               className="group block border-2 border-slate-300 bg-white rounded-2xl p-10 text-center hover:border-violet-500 hover:bg-slate-50 transition"
             >
               <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">✨</div>
@@ -182,7 +182,7 @@ const Home: React.FC = () => {
         </h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           
-          <Link to={isEn ? "/en/pdf-merge" : "/pdf-merge"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
+          <Link to={isEn ? "/en/pdf-merge/" : "/pdf-merge/"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
             <div className="text-3xl mb-4">📂</div>
             <h3 className="text-lg font-bold text-slate-900 group-hover:text-violet-600 transition">
               {isEn ? "Merge PDF" : "PDF 합치기"}
@@ -194,7 +194,7 @@ const Home: React.FC = () => {
             </p>
           </Link>
 
-          <Link to={isEn ? "/en/pdf-split" : "/pdf-split"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
+          <Link to={isEn ? "/en/pdf-split/" : "/pdf-split/"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
             <div className="text-3xl mb-4">✂️</div>
             <h3 className="text-lg font-bold text-slate-900 group-hover:text-violet-600 transition">
               {isEn ? "Split PDF" : "PDF 분할"}
@@ -206,7 +206,7 @@ const Home: React.FC = () => {
             </p>
           </Link>
 
-          <Link to={isEn ? "/en/pdf-extract-pages" : "/pdf-extract-pages"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
+          <Link to={isEn ? "/en/pdf-extract-pages/" : "/pdf-extract-pages/"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
             <div className="text-3xl mb-4">✨</div>
             <h3 className="text-lg font-bold text-slate-900 group-hover:text-violet-600 transition">
               {isEn ? "Extract PDF Pages" : "PDF 페이지 추출"}
@@ -218,7 +218,7 @@ const Home: React.FC = () => {
             </p>
           </Link>
 
-          <Link to={isEn ? "/en/pdf-delete-pages" : "/pdf-delete-pages"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
+          <Link to={isEn ? "/en/pdf-delete-pages/" : "/pdf-delete-pages/"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
             <div className="text-3xl mb-4">🗑️</div>
             <h3 className="text-lg font-bold text-slate-900 group-hover:text-violet-600 transition">
               {isEn ? "Delete PDF Pages" : "PDF 페이지 삭제"}
@@ -230,7 +230,7 @@ const Home: React.FC = () => {
             </p>
           </Link>
 
-          <Link to={isEn ? "/en/pdf-rotate" : "/pdf-rotate"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
+          <Link to={isEn ? "/en/pdf-rotate/" : "/pdf-rotate/"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
             <div className="text-3xl mb-4">🔄</div>
             <h3 className="text-lg font-bold text-slate-900 group-hover:text-violet-600 transition">
               {isEn ? "Rotate PDF" : "PDF 회전"}
@@ -242,7 +242,7 @@ const Home: React.FC = () => {
             </p>
           </Link>
 
-          <Link to={isEn ? "/en/jpg-to-pdf" : "/jpg-to-pdf"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
+          <Link to={isEn ? "/en/jpg-to-pdf/" : "/jpg-to-pdf/"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
             <div className="text-3xl mb-4">🖼️</div>
             <h3 className="text-lg font-bold text-slate-900 group-hover:text-violet-600 transition">
               {isEn ? "JPG to PDF" : "JPG PDF 변환"}
@@ -254,7 +254,7 @@ const Home: React.FC = () => {
             </p>
           </Link>
 
-          <Link to={isEn ? "/en/pdf-to-jpg" : "/pdf-to-jpg"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
+          <Link to={isEn ? "/en/pdf-to-jpg/" : "/pdf-to-jpg/"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
             <div className="text-3xl mb-4">📷</div>
             <h3 className="text-lg font-bold text-slate-900 group-hover:text-violet-600 transition">
               {isEn ? "PDF to JPG" : "PDF JPG 변환"}
@@ -266,7 +266,7 @@ const Home: React.FC = () => {
             </p>
           </Link>
 
-          <Link to={isEn ? "/en/pdf-to-word" : "/pdf-to-word"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
+          <Link to={isEn ? "/en/pdf-to-word/" : "/pdf-to-word/"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
             <div className="text-3xl mb-4">📝</div>
             <h3 className="text-lg font-bold text-slate-900 group-hover:text-violet-600 transition">
               {isEn ? "PDF to Word" : "PDF Word 변환"}
@@ -278,7 +278,7 @@ const Home: React.FC = () => {
             </p>
           </Link>
 
-          <Link to={isEn ? "/en/pdf-metadata-viewer" : "/pdf-metadata-viewer"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
+          <Link to={isEn ? "/en/pdf-metadata-viewer/" : "/pdf-metadata-viewer/"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
             <div className="text-3xl mb-4">🔍</div>
             <h3 className="text-lg font-bold text-slate-900 group-hover:text-violet-600 transition">
               {isEn ? "PDF Metadata Viewer" : "PDF 메타데이터 확인"}
@@ -290,7 +290,7 @@ const Home: React.FC = () => {
             </p>
           </Link>
 
-          <Link to={isEn ? "/en/pdf-remove-metadata" : "/pdf-remove-metadata"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
+          <Link to={isEn ? "/en/pdf-remove-metadata/" : "/pdf-remove-metadata/"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
             <div className="text-3xl mb-4">🧹</div>
             <h3 className="text-lg font-bold text-slate-900 group-hover:text-violet-600 transition">
               {isEn ? "Remove PDF Metadata" : "PDF 메타데이터 제거"}
@@ -320,7 +320,7 @@ const Home: React.FC = () => {
                 "PDFFlow 도구에서 선택한 파일은 현재 브라우저 메모리에서 읽고 처리하며 PDFFlow의 문서 처리 서버로 업로드하지 않습니다. 일반적인 웹사이트 접속과 광고 요청은 문서 내용과 별개이며 개인정보처리방침에서 구분해 안내합니다."
               )}
             </p>
-            <Link to={isEn ? '/en/privacy' : '/privacy'} className="mt-4 inline-flex text-sm font-semibold text-violet-600 hover:underline">
+            <Link to={isEn ? '/en/privacy/' : '/privacy/'} className="mt-4 inline-flex text-sm font-semibold text-violet-600 hover:underline">
               {isEn ? 'Read the full privacy explanation →' : '파일·접속 정보 처리 방식 자세히 보기 →'}
             </Link>
           </div>
@@ -399,12 +399,12 @@ const Home: React.FC = () => {
             <div key={post.slug} className="flex flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-300 transition">
               <span className="text-[10px] font-bold text-violet-600 uppercase tracking-wider mb-2">{post.category}</span>
               <h3 className="text-base font-bold text-slate-950 hover:text-violet-600 transition mb-3">
-                <Link to={isEn ? `/en/blog/${post.slug}` : `/blog/${post.slug}`}>{post.title}</Link>
+                <Link to={isEn ? `/en/blog/${post.slug}/` : `/blog/${post.slug}/`}>{post.title}</Link>
               </h3>
               <p className="text-xs text-slate-600 line-clamp-2 mb-4 leading-relaxed flex-grow">
                 {post.description}
               </p>
-              <Link to={isEn ? `/en/blog/${post.slug}` : `/blog/${post.slug}`} className="text-xs font-semibold text-violet-600 hover:text-violet-850 self-start">
+              <Link to={isEn ? `/en/blog/${post.slug}/` : `/blog/${post.slug}/`} className="text-xs font-semibold text-violet-600 hover:text-violet-850 self-start">
                 {isEn ? "Read More →" : "더 보기 →"}
               </Link>
             </div>

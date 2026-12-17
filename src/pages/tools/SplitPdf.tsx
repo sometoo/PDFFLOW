@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { PDFDocument } from 'pdf-lib';
 import JSZip from 'jszip';
 import DocLayout from '../../components/DocLayout';
+import DoneNotice, { type DoneInfo } from '../../components/DoneNotice';
 import { copyPdfArrayBuffer, loadPdfForEditing, inspectPdf, ProtectedPdfError } from '../../lib/pdf';
 
 interface SplitFile {
@@ -19,6 +20,7 @@ const SplitPdf: React.FC = () => {
 
   const [file, setFile] = useState<SplitFile | null>(null);
   const [processing, setProcessing] = useState(false);
+  const [done, setDone] = useState<DoneInfo | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
   const [splitMode, setSplitMode] = useState<'all' | 'range'>('all');
   const [rangeInput, setRangeInput] = useState('');
@@ -36,6 +38,7 @@ const SplitPdf: React.FC = () => {
     }
 
     setProcessing(true);
+    setDone(null);
     try {
       const buffer = await selectedFile.arrayBuffer();
       const inspected = await inspectPdf(buffer);
@@ -87,6 +90,7 @@ const SplitPdf: React.FC = () => {
     if (!file) return;
 
     setProcessing(true);
+    setDone(null);
     try {
       const srcDoc = await loadPdfForEditing(file.buffer);
       const baseName = file.name.replace(/\.[^/.]+$/, "");
@@ -105,6 +109,7 @@ const SplitPdf: React.FC = () => {
 
         const zipBlobBytes = await zip.generateAsync({ type: 'blob' });
         downloadFile(zipBlobBytes, `${baseName}_split_pages.zip`, 'application/zip');
+        setDone((prev) => prev && { ...prev, files: file.pageCount });
       } else {
         // Range mode parsing
         const rangeStr = rangeInput.trim();
@@ -196,6 +201,7 @@ const SplitPdf: React.FC = () => {
 
           const zipBlobBytes = await zip.generateAsync({ type: 'blob' });
           downloadFile(zipBlobBytes, `${baseName}_ranges.zip`, 'application/zip');
+          setDone((prev) => prev && { ...prev, files: parsedRanges.length });
         }
       }
     } catch (err) {
@@ -208,6 +214,7 @@ const SplitPdf: React.FC = () => {
 
   const downloadFile = (data: Blob | Uint8Array, filename: string, contentType: string) => {
     const blob = data instanceof Blob ? data : new Blob([copyPdfArrayBuffer(data)], { type: contentType });
+    setDone({ fileName: filename, bytes: blob.size });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -227,27 +234,27 @@ const SplitPdf: React.FC = () => {
   };
 
   const instructions = isEn ? [
-    'Drag and drop the PDF file you want to split into the upload zone or click to select.',
-    'Select your split mode. To split every page into separate single-page files, select "Split all pages".',
-    'To extract page batches, select "Split by page ranges" and input ranges like 1-3, 5-8.',
-    'Click the [Split PDF] button.',
-    'If the process generates multiple files, they will be packed and downloaded automatically as a single ZIP archive.'
+    'Open the PDF you want to split by dropping it on the box above or selecting it.',
+    'Pick a mode: Split all pages makes one file per page, and Split by page ranges makes one file per range you enter.',
+    'For ranges, separate them with commas, for example 1-3, 5-8.',
+    'Press Split PDF.',
+    'A single range downloads as one PDF. Several ranges, or every page, arrive together in one ZIP file.'
   ] : [
-    '분할하고자 하는 단일 PDF 파일을 드래그 앤 드롭 영역에 놓거나 클릭하여 로드합니다.',
-    '분할 모드를 선택합니다. 전체 페이지를 각각 1페이지짜리로 나누려면 "모든 페이지 분할"을 선택하십시오.',
-    '원하는 페이지 묶음이 있다면 "범위 지정 분할"을 선택한 뒤 1-3, 5-8 형태로 입력합니다.',
+    '나눌 PDF를 위 상자에 끌어다 놓거나 선택해 엽니다.',
+    '방식을 고릅니다. "모든 페이지 분할"은 한 페이지마다, "범위 지정 분할"은 입력한 범위마다 파일을 하나씩 만듭니다.',
+    '범위는 쉼표로 구분해 1-3, 5-8처럼 입력합니다.',
     '[PDF 분할하기] 버튼을 누릅니다.',
-    '두 개 이상의 결과물이 나오는 경우 자동으로 하나의 압축 ZIP 파일로 패킹하여 다운로드됩니다.'
+    '범위가 하나면 PDF 한 개로, 범위가 여러 개이거나 모든 페이지를 나누면 ZIP 파일 하나로 내려받습니다.'
   ];
 
   const caveats = isEn ? [
-    'The page numbers entered must exist within the page count of the uploaded document.',
-    'When specifying multiple ranges using commas, they will be split into separate PDF documents and combined into a ZIP archive.',
-    'Please allow download permissions in your browser if prompted after completion.'
+    'Every range has to fall inside the document. A 10-page file cannot use 9-12.',
+    'Each output is named after the original file with the page or range added, such as report_pages_1-3.pdf, so the files sort in order once unzipped.',
+    'If your browser asks whether to allow the download, choose Allow. Nothing is saved until you do.'
   ] : [
-    '입력된 범위 번호는 반드시 해당 문서의 전체 페이지 범위 내에 존재해야 합니다.',
-    '쉼표(,)를 통해 다수의 구간을 정하면 각각 개별 PDF 문서로 분리되어 하나의 파일로 압축됩니다.',
-    '분할 프로세스 완료 후 브라우저 다운로드 팝업 허용 알림창이 보인다면 허용을 선택해 주십시오.'
+    '모든 범위는 문서 안에 있어야 합니다. 10페이지 문서에서 9-12는 사용할 수 없습니다.',
+    '결과 파일은 report_pages_1-3.pdf처럼 원본 이름 뒤에 페이지나 범위가 붙어 압축을 풀면 순서대로 정렬됩니다.',
+    '브라우저가 다운로드 허용 여부를 물으면 허용을 눌러야 파일이 저장됩니다.'
   ];
 
   const faqs = isEn ? [
@@ -279,11 +286,11 @@ const SplitPdf: React.FC = () => {
   ];
 
   const relatedTools = isEn ? [
-    { name: 'Extract PDF Pages', path: '/en/pdf-extract-pages', desc: 'Isolate specific pages and merge them into a new file.' },
-    { name: 'Delete PDF Pages', path: '/en/pdf-delete-pages', desc: 'Remove unwanted pages and save the remaining ones.' }
+    { name: 'Extract PDF Pages', path: '/en/pdf-extract-pages/', desc: 'Isolate specific pages and merge them into a new file.' },
+    { name: 'Delete PDF Pages', path: '/en/pdf-delete-pages/', desc: 'Remove unwanted pages and save the remaining ones.' }
   ] : [
-    { name: 'PDF 페이지 추출', path: '/pdf-extract-pages', desc: '특정 페이지만 골라 단일 PDF 파일로 합쳐 뺍니다.' },
-    { name: 'PDF 페이지 삭제', path: '/pdf-delete-pages', desc: '필요 없는 페이지만 제거하고 남은 문서를 저장합니다.' }
+    { name: 'PDF 페이지 추출', path: '/pdf-extract-pages/', desc: '특정 페이지만 골라 단일 PDF 파일로 합쳐 뺍니다.' },
+    { name: 'PDF 페이지 삭제', path: '/pdf-delete-pages/', desc: '필요 없는 페이지만 제거하고 남은 문서를 저장합니다.' }
   ];
 
   return (
@@ -427,6 +434,7 @@ const SplitPdf: React.FC = () => {
               )}
             </button>
           </div>
+          <DoneNotice info={done} isEn={isEn} />
         </div>
       )}
     </DocLayout>

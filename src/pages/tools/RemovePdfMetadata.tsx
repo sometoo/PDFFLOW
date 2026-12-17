@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import DocLayout from '../../components/DocLayout';
+import DoneNotice, { type DoneInfo } from '../../components/DoneNotice';
 import { copyPdfArrayBuffer, copyPdfData, inspectPdf, stripPdfMetadata, ProtectedPdfError } from '../../lib/pdf';
 
 interface CleanupFile {
@@ -17,6 +18,7 @@ const RemovePdfMetadata: React.FC = () => {
 
   const [file, setFile] = useState<CleanupFile | null>(null);
   const [processing, setProcessing] = useState(false);
+  const [done, setDone] = useState<DoneInfo | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -32,6 +34,7 @@ const RemovePdfMetadata: React.FC = () => {
     }
 
     setProcessing(true);
+    setDone(null);
     try {
       const buffer = await selectedFile.arrayBuffer();
       const inspected = await inspectPdf(buffer);
@@ -61,6 +64,7 @@ const RemovePdfMetadata: React.FC = () => {
     if (!file) return;
 
     setProcessing(true);
+    setDone(null);
     try {
       const cleaned = await stripPdfMetadata(copyPdfData(file.buffer));
       const baseName = file.name.replace(/\.[^/.]+$/, '');
@@ -75,6 +79,7 @@ const RemovePdfMetadata: React.FC = () => {
 
   const downloadFile = (data: Blob | Uint8Array, filename: string, contentType: string) => {
     const blob = data instanceof Blob ? data : new Blob([copyPdfArrayBuffer(data)], { type: contentType });
+    setDone({ fileName: filename, bytes: blob.size });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -115,33 +120,29 @@ const RemovePdfMetadata: React.FC = () => {
   };
 
   const instructions = isEn ? [
-    'Drag and drop the PDF you want to clean into the upload zone or click to select.',
-    'The tool rebuilds the document from its pages in browser memory, so recorded document properties are not carried over.',
-    'Click the [Remove Metadata] button.',
-    'Download the copy and use PDF Metadata Viewer to check its document properties. New technical dates may be present.'
+    'Add the PDF whose properties you want removed, by dropping it on the box above or choosing it.',
+    'Press Remove Metadata. The pages are copied into a fresh document, so the old document properties are left behind.',
+    'Save the cleaned copy, then open it in PDF Metadata Viewer to confirm what remains. New technical dates may appear.'
   ] : [
-    '정리하려는 PDF 파일을 드래그 앤 드롭 영역에 놓거나 클릭하여 선택합니다.',
-    '도구는 페이지 내용을 브라우저 메모리에서 새 문서로 다시 구성하므로 기록된 문서 정보가 함께 담기지 않습니다.',
-    '[메타데이터 제거] 버튼을 누릅니다.',
-    '사본을 내려받은 뒤 PDF 메타데이터 확인 도구로 문서 정보를 점검합니다. 새 기술 날짜가 남을 수 있습니다.'
+    '문서 정보를 지울 PDF를 위 상자에 끌어다 놓거나 선택합니다.',
+    '[메타데이터 제거] 버튼을 누릅니다. 페이지를 새 문서로 복사하므로 기존 문서 정보는 따라오지 않습니다.',
+    '정리된 사본을 저장한 뒤 PDF 메타데이터 확인 도구로 열어 남은 항목을 확인합니다. 새 기술 날짜가 생길 수 있습니다.'
   ];
 
   const caveats = isEn ? [
-    'The result is a rebuilt document. Document-level extras such as bookmarks, digital signatures, and some form field definitions may not survive the rebuild.',
-    'The new file carries only minimal technical values, so viewers will show an empty title and author.',
-    'Ordinary page graphics are copied without intentional re-compression. Check the output and retain the original.',
-    'This is not redaction or complete anonymization. Visible text, annotations, and information inside embedded images or page resources may remain.'
+    'Because the file is rebuilt, bookmarks, digital signatures and some form fields may not carry over.',
+    'Viewers will show the title and author of the new file as empty.',
+    'Page images and text are copied without deliberate re-compression, but compare the result with the original before you delete anything.'
   ] : [
-    '결과 파일은 문서를 새로 구성한 사본입니다. 목차, 전자서명, 일부 양식 필드 같은 문서 수준 기능은 재구성 과정에서 유지되지 않을 수 있습니다.',
-    '새 파일에는 최소한의 기술 정보만 남으므로 뷰어에서 제목과 작성자가 비어 있게 표시됩니다.',
-    '일반적인 페이지 그래픽은 의도적인 재압축 없이 복사합니다. 원본을 보관하고 결과를 확인하세요.',
-    '이 기능은 가림 처리나 완전한 익명화가 아닙니다. 본문, 주석, 포함된 이미지·페이지 리소스 안의 정보는 남을 수 있습니다.'
+    '파일을 새로 구성하므로 책갈피, 전자서명, 일부 양식 필드는 옮겨지지 않을 수 있습니다.',
+    '뷰어에서는 새 파일의 제목과 작성자가 비어 있게 표시됩니다.',
+    '페이지 이미지와 글자는 일부러 다시 압축하지 않고 복사하지만, 원본을 지우기 전에 결과를 비교하세요.'
   ];
 
   const faqs = isEn ? [
     {
       question: 'Which properties are removed from the file?',
-      answer: 'The original title, author, subject, keywords, creator, producer and document dates are not copied. A new PDF is built from the pages, without the source document-level metadata. The library may add new creation and modification dates. This does not inspect or remove every identifying detail within page resources.'
+      answer: 'The pages are copied into a new PDF, so the original title, author, subject, keywords, creating application, producer, dates and document-level XMP packet are left behind. In our test with a file whose author name was stored in both places, the name no longer appeared anywhere in the result. The new file gets fresh creation and modification dates. XMP attached to a single page, and EXIF data inside images, are copied as they are.'
     },
     {
       question: 'Does removing metadata change how my pages look?',
@@ -154,7 +155,7 @@ const RemovePdfMetadata: React.FC = () => {
   ] : [
     {
       question: '파일에서 어떤 정보가 제거되나요?',
-      answer: '원본 제목, 작성자, 주제, 키워드, 작성 프로그램, 생성기와 문서 날짜를 복사하지 않고 페이지로 새 PDF를 만듭니다. 원본의 문서 수준 메타데이터는 옮기지 않지만 라이브러리가 새 생성·수정 날짜를 기록할 수 있습니다. 페이지 리소스 안의 모든 식별 정보를 찾아 지우는 기능은 아닙니다.'
+      answer: '페이지만 새 PDF로 복사하므로 원본의 제목, 작성자, 주제, 키워드, 작성 프로그램, 생성기, 날짜, 문서 전체 XMP는 따라오지 않습니다. 작성자 이름이 두 곳에 모두 들어 있던 시험 파일에서는 결과 파일 어디에서도 이름이 나오지 않았습니다. 생성·수정 날짜는 새로 기록됩니다. 특정 페이지에 붙은 XMP와 이미지 속 EXIF 정보는 그대로 복사됩니다.'
     },
     {
       question: '메타데이터를 지우면 페이지 모양이 달라지나요?',
@@ -167,11 +168,11 @@ const RemovePdfMetadata: React.FC = () => {
   ];
 
   const relatedTools = isEn ? [
-    { name: 'PDF Metadata Viewer', path: '/en/pdf-metadata-viewer', desc: 'Inspect what a PDF records before and after cleaning.' },
-    { name: 'Merge PDF', path: '/en/pdf-merge', desc: 'Combine cleaned documents into a single file.' }
+    { name: 'PDF Metadata Viewer', path: '/en/pdf-metadata-viewer/', desc: 'Inspect what a PDF records before and after cleaning.' },
+    { name: 'Merge PDF', path: '/en/pdf-merge/', desc: 'Combine cleaned documents into a single file.' }
   ] : [
-    { name: 'PDF 메타데이터 확인', path: '/pdf-metadata-viewer', desc: '정리 전후에 어떤 정보가 기록됐는지 확인합니다.' },
-    { name: 'PDF 합치기', path: '/pdf-merge', desc: '정리한 문서 여러 개를 하나로 병합합니다.' }
+    { name: 'PDF 메타데이터 확인', path: '/pdf-metadata-viewer/', desc: '정리 전후에 어떤 정보가 기록됐는지 확인합니다.' },
+    { name: 'PDF 합치기', path: '/pdf-merge/', desc: '정리한 문서 여러 개를 하나로 병합합니다.' }
   ];
 
   return (
@@ -240,16 +241,16 @@ const RemovePdfMetadata: React.FC = () => {
             </h3>
             <ul className="mt-3 space-y-1.5 text-sm text-slate-600">
               {(isEn
-                ? ['Title, author, subject, and keywords', 'Creation and modification dates', 'Creating application and PDF producer record']
-                : ['제목, 작성자, 주제, 키워드', '생성 및 수정 날짜', '작성 응용 프로그램과 PDF 생성기 정보']
+                ? ['Title, author, subject and keywords', 'Original creation and modification dates', 'Creating application and PDF producer', 'Document-level XMP metadata packet']
+                : ['제목, 작성자, 주제, 키워드', '원본의 생성·수정 날짜', '작성 응용 프로그램과 PDF 생성기', '문서 전체에 붙은 XMP 메타데이터']
               ).map((item) => (
                 <li key={item} className="flex gap-2"><span className="text-violet-600">✓</span><span>{item}</span></li>
               ))}
             </ul>
             <p className="mt-3 text-xs text-slate-500">
               {isEn
-                ? 'Producer and creator metadata are removed from the PDF. Title, author, subject, keywords, creation and modification dates may be preserved depending on the source PDF. Bookmarks, digital signatures, and form fields are document-level features and may not be preserved in the rebuilt copy.'
-                : '생성자(producer) 및 제작자(creator) 메타데이터가 PDF에서 제거됩니다. 제목(title), 작성자(author), 주제(subject), 키워드(keywords), 생성·수정 날짜는 소스 PDF에 따라 보존될 수 있습니다. 목차, 전자서명, 양식 필드는 문서 수준 기능이므로 재구성된 사본에 유지되지 않을 수 있습니다.'}
+                ? 'None of these is copied into the new file. The new file records its own creation and modification dates, set to the moment you save it. XMP attached to individual pages and EXIF data inside embedded images are copied unchanged. Bookmarks, digital signatures and form fields may not carry over.'
+                : '위 항목은 새 파일로 옮기지 않습니다. 생성·수정 날짜는 새 파일을 저장한 시각으로 새로 기록됩니다. 개별 페이지에 붙은 XMP와 문서 속 이미지의 EXIF 정보는 그대로 복사됩니다. 책갈피, 전자서명, 양식 필드는 옮겨지지 않을 수 있습니다.'}
             </p>
           </div>
 
@@ -269,6 +270,7 @@ const RemovePdfMetadata: React.FC = () => {
               )}
             </button>
           </div>
+          <DoneNotice info={done} isEn={isEn} />
         </div>
       )}
     </DocLayout>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { degrees } from 'pdf-lib';
 import DocLayout from '../../components/DocLayout';
+import DoneNotice, { type DoneInfo } from '../../components/DoneNotice';
 import { copyPdfArrayBuffer, loadPdfForEditing, inspectPdf, ProtectedPdfError } from '../../lib/pdf';
 
 interface RotateFile {
@@ -18,6 +19,7 @@ const RotatePdf: React.FC = () => {
 
   const [file, setFile] = useState<RotateFile | null>(null);
   const [processing, setProcessing] = useState(false);
+  const [done, setDone] = useState<DoneInfo | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
   const [rotationAngle, setRotationAngle] = useState<90 | 180 | 270>(90);
 
@@ -34,6 +36,7 @@ const RotatePdf: React.FC = () => {
     }
 
     setProcessing(true);
+    setDone(null);
     try {
       const buffer = await selectedFile.arrayBuffer();
       const inspected = await inspectPdf(buffer);
@@ -84,6 +87,7 @@ const RotatePdf: React.FC = () => {
     if (!file) return;
 
     setProcessing(true);
+    setDone(null);
     try {
       const pdfDoc = await loadPdfForEditing(file.buffer);
       const pages = pdfDoc.getPages();
@@ -100,6 +104,7 @@ const RotatePdf: React.FC = () => {
       const link = document.createElement('a');
       link.href = url;
       link.download = 'rotated.pdf';
+      setDone({ fileName: 'rotated.pdf', bytes: blob.size, pages: pdfDoc.getPageCount() });
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -121,27 +126,27 @@ const RotatePdf: React.FC = () => {
   };
 
   const instructions = isEn ? [
-    'Drag and drop the single PDF file you want to rotate into the upload zone or click to select.',
-    'Choose your rotation angle (90° clockwise, 180°, or 90° counter-clockwise).',
-    'Review the configuration settings.',
-    'Click the [Rotate PDF] button.',
-    'The rotated PDF file copy will download automatically as rotated.pdf.'
+    'Open the PDF by dropping it on the box above or selecting it.',
+    'Choose 90° Clockwise, Flip 180° or 90° Counter-clockwise.',
+    'The turn is added to every page, including pages that already face the right way.',
+    'Press Rotate PDF.',
+    'The rotated copy downloads as rotated.pdf.'
   ] : [
-    '회전시킬 단일 PDF 파일을 드래그 앤 드롭 영역에 놓거나 클릭하여 로드합니다.',
-    '회전시킬 방향 각도를 선택합니다 (시계방향 90도, 180도, 또는 270도).',
-    '설정 내용이 맞는지 최종 대조합니다.',
-    '[PDF 회전하기] 단추를 누릅니다.',
-    '회전 적용이 완료된 결과 사본 파일이 rotated.pdf 이름으로 자동 저장됩니다.'
+    'PDF를 위 상자에 끌어다 놓거나 선택해 엽니다.',
+    '우측으로 90°, 상하반전 180°, 좌측으로 90° 중 하나를 고릅니다.',
+    '각도는 모든 페이지에 더해지므로 이미 바로 서 있는 페이지도 함께 돌아갑니다.',
+    '[PDF 회전하기] 버튼을 누릅니다.',
+    '회전된 사본이 rotated.pdf로 저장됩니다.'
   ];
 
   const caveats = isEn ? [
-    'The selected rotation is applied to all pages of the document simultaneously.',
-    'This website processes document rotation entirely inside your browser session using local CPU resources.',
-    'Documents with edit restrictions or encryption locks cannot be rotated using this local editor library.'
+    'Files with edit restrictions or encryption cannot be opened, so they cannot be rotated here.',
+    'Rotating a signed PDF changes the file, so viewers will usually report the signature as no longer valid.',
+    'Comments and form fields turn with their page, but check where they sit in the saved copy.'
   ] : [
-    '해당 회전 옵션은 특정 페이지만 회전하는 것이 아니라 문서의 전체 페이지에 일괄 적용됩니다.',
-    '본 사이트의 회전 처리는 사용자 디바이스의 CPU 자원을 기반으로 하여 완전히 local로 돌아갑니다.',
-    '암호 잠금이 걸린 문서는 수정 권한을 얻을 수 없어 회전 작업이 즉각 제한됩니다.'
+    '편집 제한이나 암호가 걸린 파일은 열 수 없어 여기서 회전할 수 없습니다.',
+    '전자서명이 있는 PDF를 회전하면 파일 내용이 바뀌므로 뷰어가 서명을 유효하지 않다고 표시하는 경우가 많습니다.',
+    '메모와 양식 필드도 페이지와 함께 돌아가지만, 저장된 사본에서 위치를 한 번 확인하세요.'
   ];
 
   const faqs = isEn ? [
@@ -155,7 +160,7 @@ const RotatePdf: React.FC = () => {
     },
     {
       question: 'How do I rotate pages counter-clockwise by 90 degrees?',
-        answer: 'Choose 270° clockwise, which is the same turn as 90° counter-clockwise. Check page orientation and annotation placement in the saved copy.'
+        answer: 'Choose 90° Counter-clockwise. It gives the same result as turning the pages 270° clockwise. Check the page orientation and where comments sit in the saved copy.'
     }
   ] : [
     {
@@ -168,16 +173,16 @@ const RotatePdf: React.FC = () => {
     },
     {
       question: '반시계방향으로 90도 돌리려면 어떻게 지정해야 하나요?',
-      answer: '시계방향 270도 회전은 방향상 반시계방향 90도 회전과 같습니다. 저장 후 페이지 방향과 주석 위치를 확인하세요.'
+      answer: '"좌측으로 90°"를 고르면 됩니다. 시계방향으로 270도 돌린 것과 같은 결과입니다. 저장한 사본에서 페이지 방향과 메모 위치를 확인하세요.'
     }
   ];
 
   const relatedTools = isEn ? [
-    { name: 'Merge PDF', path: '/en/pdf-merge', desc: 'Combine multiple PDF files into one.' },
-    { name: 'Split PDF', path: '/en/pdf-split', desc: 'Split a PDF document into separate page ranges.' }
+    { name: 'Merge PDF', path: '/en/pdf-merge/', desc: 'Combine multiple PDF files into one.' },
+    { name: 'Split PDF', path: '/en/pdf-split/', desc: 'Split a PDF document into separate page ranges.' }
   ] : [
-    { name: 'PDF 합치기', path: '/pdf-merge', desc: '여러 개의 보고서 파일을 하나로 묶습니다.' },
-    { name: 'PDF 분할', path: '/pdf-split', desc: '페이지 구간별로 다수 파일로 잘라 냅니다.' }
+    { name: 'PDF 합치기', path: '/pdf-merge/', desc: '여러 개의 보고서 파일을 하나로 묶습니다.' },
+    { name: 'PDF 분할', path: '/pdf-split/', desc: '페이지 구간별로 다수 파일로 잘라 냅니다.' }
   ];
 
   return (
@@ -308,6 +313,7 @@ const RotatePdf: React.FC = () => {
               )}
             </button>
           </div>
+          <DoneNotice info={done} isEn={isEn} />
         </div>
       )}
     </DocLayout>

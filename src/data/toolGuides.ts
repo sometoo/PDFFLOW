@@ -21,7 +21,7 @@ export const toolGuides: Record<string, LocalizedGuide> = {
       heading: 'PDF 병합 방식과 결과 확인',
       overview: [
         '이 도구는 각 원본 PDF의 페이지를 사용자가 정한 순서대로 새 문서에 복사합니다. 페이지를 이미지로 다시 찍는 방식이 아니므로 일반적인 텍스트·벡터 문서는 선명도를 유지하고, 원본 파일은 변경하지 않습니다.',
-        '목록에서 파일 순서를 바꾸면 각 파일의 모든 페이지가 그 순서대로 이어집니다. 파일 안의 일부 페이지만 필요하면 먼저 추출하세요. 목차, 전자서명, 양식, 첨부파일은 그대로 유지되지 않을 수 있습니다.'
+        '목록에서 파일 순서를 바꾸면 각 파일의 모든 페이지가 그 순서대로 이어집니다. 파일 안의 일부 페이지만 필요하면 먼저 추출하세요. 책갈피와 입력 가능한 양식 칸은 옮겨지지 않으며, 전자서명과 첨부파일도 사라질 수 있습니다.'
       ],
       facts: [
         { label: '입력', value: '2개 이상의 PDF' },
@@ -37,7 +37,7 @@ export const toolGuides: Record<string, LocalizedGuide> = {
       heading: 'How PDF merging works and what to verify',
       overview: [
         'This tool copies pages from each source PDF into a new document in the order you choose. It does not take screenshots of the pages, so ordinary text and vector documents retain their visual clarity while the source files remain unchanged.',
-        'Reordering the file list moves whole documents, not individual pages. Extract a selection first if you only need part of a file. Document-level outlines, digital signatures, forms, and attachments may not survive the merge.'
+        'Reordering the file list moves whole documents, not individual pages. Extract a selection first if you only need part of a file. Bookmarks and fillable form fields are not carried over, and digital signatures and attachments can be lost too.'
       ],
       facts: [
         { label: 'Input', value: 'Two or more PDFs' },
@@ -292,7 +292,7 @@ export const toolGuides: Record<string, LocalizedGuide> = {
     ko: {
       heading: '메타데이터 제거는 문서를 새로 구성하는 방식입니다',
       overview: [
-        '페이지를 새 PDF에 복사하고 작성 프로그램·PDF 생성기 값을 비워 저장합니다. 원본의 제목·작성자 등 문서 정보 레코드는 복사하지 않지만, 새 파일을 저장하면서 생성·수정 날짜 같은 기술 정보가 생길 수 있습니다.',
+        '페이지를 새 PDF에 복사하고 작성 프로그램·PDF 생성기 값을 비워 저장합니다. 원본의 제목·작성자 등 문서 정보와 문서 전체에 붙은 XMP는 옮기지 않습니다. 생성·수정 날짜는 저장한 시각으로 새로 기록되고, 개별 페이지에 붙은 XMP와 이미지 속 EXIF는 그대로 남습니다.',
         '페이지의 글자나 이미지 속 개인정보를 지우는 기능은 아닙니다. 복사된 주석과 리소스에도 정보가 남을 수 있습니다. 목차·양식·전자서명은 유지되지 않을 수 있으므로 해당 기능이 필요한 문서는 결과를 따로 확인하세요.'
       ],
       facts: [
@@ -308,7 +308,7 @@ export const toolGuides: Record<string, LocalizedGuide> = {
     en: {
       heading: 'Metadata removal rebuilds the document',
       overview: [
-        'The tool copies pages into a new PDF and clears its creator and producer values. It does not copy the source document’s title, author, or other document information record, but saving the new file can generate technical properties such as creation and modification dates.',
+        'The tool copies pages into a new PDF and clears its creator and producer values. The source’s title, author and other document information, and its document-level XMP packet, are not copied. The new file records its own creation and modification dates, and XMP attached to individual pages, along with EXIF inside images, is left as it was.',
         'It does not erase personal information in page text or pictures. Copied annotations and resources can also carry information. Outlines, forms, and digital signatures may not survive rebuilding; check any features you need in the result.'
       ],
       facts: [

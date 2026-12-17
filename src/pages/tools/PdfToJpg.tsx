@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import JSZip from 'jszip';
 import DocLayout from '../../components/DocLayout';
+import DoneNotice, { type DoneInfo } from '../../components/DoneNotice';
 import type { PDFDocumentProxy } from 'pdfjs-dist/types/src/display/api';
 import { loadPdfJs } from '../../lib/pdfjs';
 import { copyPdfArrayBuffer, copyPdfData } from '../../lib/pdf';
@@ -20,6 +21,7 @@ const PdfToJpg: React.FC = () => {
 
   const [file, setFile] = useState<PdfFile | null>(null);
   const [processing, setProcessing] = useState(false);
+  const [done, setDone] = useState<DoneInfo | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
   const [convertMode, setConvertMode] = useState<'all' | 'range'>('all');
   const [rangeInput, setRangeInput] = useState('');
@@ -38,6 +40,7 @@ const PdfToJpg: React.FC = () => {
     }
 
     setProcessing(true);
+    setDone(null);
     setProgressText(isEn ? 'Analyzing file...' : '파일 분석 중...');
     try {
       const buffer = await selectedFile.arrayBuffer();
@@ -95,6 +98,7 @@ const PdfToJpg: React.FC = () => {
     if (!file) return;
 
     setProcessing(true);
+    setDone(null);
     try {
       const pdfjsLib = await loadPdfJs();
       const loadingTask = pdfjsLib.getDocument({ data: copyPdfData(file.buffer) });
@@ -194,9 +198,9 @@ const PdfToJpg: React.FC = () => {
         setProgressText(isEn ? 'Creating ZIP archive...' : '압축 파일 생성 중...');
         const zipBlob = await zip.generateAsync({ type: 'blob' });
         downloadFile(zipBlob, `${baseName}_images.zip`);
+        setDone((prev) => prev && { ...prev, files: pagesToRender.length });
       }
 
-      alert(isEn ? 'Successfully converted!' : '성공적으로 변환되었습니다!');
     } catch (err) {
       console.error(err);
       alert(isEn ? 'An error occurred during PDF conversion.' : 'PDF 변환 도중 에러가 발생했습니다.');
@@ -237,6 +241,7 @@ const PdfToJpg: React.FC = () => {
   };
 
   const downloadFile = (data: Blob, filename: string) => {
+    setDone({ fileName: filename, bytes: data.size });
     const url = URL.createObjectURL(data);
     const link = document.createElement('a');
     link.href = url;
@@ -256,27 +261,25 @@ const PdfToJpg: React.FC = () => {
   };
 
   const instructions = isEn ? [
-    'Drag and drop the single PDF file you want to convert into the upload zone or click to select.',
-    'Select your conversion mode. Choose "Convert all pages" to extract every page as a JPG.',
-    'To convert specific pages, choose "Convert specific pages" and type page numbers. (e.g. 1, 3, 5)',
-    'Click the [Convert to JPG] button.',
-    'Single page conversions download directly as a JPG file, while multiple pages download packaged in a ZIP archive.'
+    'Choose the PDF you want as images, either by dropping it on the box above or by tapping the box.',
+    'Choose Convert all pages, or choose Convert specific pages and type the page numbers, for example 1, 3, 5.',
+    'Press Convert to JPG.',
+    'A single page downloads as a JPG named after your file. Several pages arrive together in a ZIP.'
   ] : [
-    '이미지(JPG)로 변환할 단일 PDF 파일을 드래그 앤 드롭 영역에 놓거나 클릭하여 추가합니다.',
-    '변환 모드를 선택합니다. 전체 페이지를 추출하려면 "모든 페이지 변환"을 고릅니다.',
-    '특정 부분만 이미지화하려면 "특정 페이지 지정"을 켜고 페이지 번호를 씁니다. (예: 1, 3, 5)',
-    '[JPG로 변환하기] 단추를 누릅니다.',
-    '단일 페이지 결과는 직접 JPG로 떨어지며, 여러 장인 경우 압축 ZIP 파일로 포장되어 다운로드됩니다.'
+    '이미지로 바꿀 PDF를 위 상자에 놓거나 상자를 눌러 고릅니다.',
+    '"모든 페이지 변환"을 고르거나, "특정 페이지 지정"을 고른 뒤 1, 3, 5처럼 번호를 입력합니다.',
+    '[JPG로 변환하기] 버튼을 누릅니다.',
+    '한 페이지는 원본 이름이 붙은 JPG 하나로, 여러 페이지는 ZIP 파일 하나로 내려받습니다.'
   ];
 
   const caveats = isEn ? [
-    'Vector text is rendered at 2.0x scale to preserve clarity. This rendering cycle may take slightly longer for larger files.',
-    'Text selection and copying functions are not supported within the output JPG image files.',
-    'This tool does not support password-protected or encrypted PDFs. Use an unprotected copy you are authorized to process.'
+    'Pages are drawn at twice their normal size before saving. Text stays sharp, but long documents take longer.',
+    'A JPG is a picture of the page, so its text cannot be selected, copied or searched.',
+    'Password-protected or encrypted PDFs cannot be opened. Use an unprotected copy you are allowed to convert.'
   ] : [
-    '렌더링 해상도를 2배(Scale 2.0)로 선명하게 변환하므로 글씨 깨짐을 최소화합니다. 이에 따라 연산 처리 시간이 다소 걸릴 수 있습니다.',
-    '변환된 결과 이미지(JPG)에서는 마우스 텍스트 드래그(글자 복사) 기능이 제한됩니다.',
-    '이 도구는 암호로 보호된 PDF를 지원하지 않습니다. 처리 권한이 있는 암호 없는 사본을 사용하세요.'
+    '저장하기 전에 페이지를 원래 크기의 2배로 그립니다. 글씨는 선명해지지만 긴 문서는 시간이 더 걸립니다.',
+    'JPG는 페이지를 찍은 그림이라 글자를 선택하거나 복사하거나 검색할 수 없습니다.',
+    '암호가 걸리거나 암호화된 PDF는 열 수 없습니다. 변환 권한이 있는 보호 해제 사본을 사용하세요.'
   ];
 
   const faqs = isEn ? [
@@ -286,11 +289,11 @@ const PdfToJpg: React.FC = () => {
     },
     {
       question: 'How are the output image filenames structured in the ZIP archive?',
-      answer: 'When multiple pages are exported, they are sequential inside the ZIP archive with filenames like "page-1.jpg", "page-2.jpg", etc., making them easy to sort.'
+      answer: 'Inside the ZIP, each image is named after its page number, such as page-1.jpg and page-2.jpg. A single converted page is named after your PDF instead, for example report_page-3.jpg.'
     },
     {
-      question: 'Can I convert a PDF containing hundreds of pages locally?',
-      answer: 'Yes. However, because processing runs entirely inside your browser session, extremely large page counts may slow down or heat up your device. We recommend rendering in batches of 30 pages for optimal performance.'
+      question: 'Can I convert a PDF with hundreds of pages?',
+      answer: 'Yes, but every page is drawn by your own device, so hundreds of pages can take a long time and may run out of memory on a phone. Converting about 30 pages at a time with the specific pages option is more reliable.'
     }
   ] : [
     {
@@ -299,20 +302,20 @@ const PdfToJpg: React.FC = () => {
     },
     {
       question: '추출된 개별 이미지 파일들의 파일명은 어떻게 되나요?',
-      answer: '여러 페이지를 일괄 변환하여 압축 다운로드할 시, 파일들은 ZIP 내부에서 "page-1.jpg", "page-2.jpg" 와 같이 숫자가 순서대로 적혀 저장되므로 파악하기 매우 용이합니다.'
+      answer: 'ZIP 안의 이미지는 page-1.jpg, page-2.jpg처럼 페이지 번호로 이름이 붙습니다. 한 페이지만 변환하면 report_page-3.jpg처럼 PDF 이름을 딴 파일 하나가 저장됩니다.'
     },
     {
       question: '한 번에 수백 장의 PDF를 변환하는 것도 기기 내에서 처리되나요?',
-      answer: '그렇습니다. 외부 서버를 거치지 않고 사용자 디바이스 성능만을 사용하기 때문에, 극도로 많은 페이지를 변환할 때는 CPU가 가열되어 다소 시간이 지연될 수 있습니다. 30장 단위로 분할 렌더링하는 것을 권장합니다.'
+      answer: '네. 다만 모든 페이지를 사용자의 기기가 직접 그리므로 수백 페이지는 오래 걸리고 휴대폰에서는 메모리가 부족할 수 있습니다. "특정 페이지 지정"으로 30페이지 안팎씩 나눠 변환하는 편이 안정적입니다.'
     }
   ];
 
   const relatedTools = isEn ? [
-    { name: 'JPG to PDF', path: '/en/jpg-to-pdf', desc: 'Combine multiple images into a single PDF document.' },
-    { name: 'Extract PDF Pages', path: '/en/pdf-extract-pages', desc: 'Extract specific pages and compile them into a new PDF.' }
+    { name: 'JPG to PDF', path: '/en/jpg-to-pdf/', desc: 'Combine multiple images into a single PDF document.' },
+    { name: 'Extract PDF Pages', path: '/en/pdf-extract-pages/', desc: 'Extract specific pages and compile them into a new PDF.' }
   ] : [
-    { name: 'JPG PDF 변환', path: '/jpg-to-pdf', desc: '여러 장의 촬영 이미지를 PDF 문서로 병합합니다.' },
-    { name: 'PDF 페이지 추출', path: '/pdf-extract-pages', desc: '필요한 페이지만 골라 새로운 PDF로 조립합니다.' }
+    { name: 'JPG PDF 변환', path: '/jpg-to-pdf/', desc: '여러 장의 촬영 이미지를 PDF 문서로 병합합니다.' },
+    { name: 'PDF 페이지 추출', path: '/pdf-extract-pages/', desc: '필요한 페이지만 골라 새로운 PDF로 조립합니다.' }
   ];
 
   return (
@@ -459,6 +462,7 @@ const PdfToJpg: React.FC = () => {
               )}
             </button>
           </div>
+          <DoneNotice info={done} isEn={isEn} />
         </div>
       )}
     </DocLayout>

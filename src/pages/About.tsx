@@ -1,10 +1,12 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import SEO from '../components/SEO';
+import { operatorDetails, siteOperator } from '../data/siteOperator';
 
 const About: React.FC = () => {
   const location = useLocation();
   const isEn = location.pathname.startsWith('/en');
+  const details = operatorDetails(isEn);
 
   const content = isEn ? {
     title: 'About PDFFlow',
@@ -70,7 +72,7 @@ const About: React.FC = () => {
           '@type': 'Organization',
           name: 'PDFFlow',
           url: 'https://www.pdfflow.xyz/',
-          email: 'sometoo8435@gmail.com',
+          email: siteOperator.supportEmail,
           description: content.description
         }}
       />
@@ -98,11 +100,25 @@ const About: React.FC = () => {
         ))}
       </div>
 
+      {details.length > 0 && (
+        <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 className="text-xl font-bold text-slate-900">{isEn ? 'Operator details' : '운영 정보'}</h2>
+          <dl className="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-[10rem_1fr]">
+            {details.map((item) => (
+              <React.Fragment key={item.label}>
+                <dt className="font-semibold text-slate-500">{item.label}</dt>
+                <dd className="text-slate-800">{item.value}</dd>
+              </React.Fragment>
+            ))}
+          </dl>
+        </section>
+      )}
+
       <div className="mt-10 flex flex-col gap-3 border-t border-slate-200 pt-8 text-sm sm:flex-row sm:items-center sm:justify-between">
         <p className="text-slate-500">{content.reviewed}</p>
         <div className="flex flex-wrap gap-4">
-          <Link to={isEn ? '/en/editorial-policy' : '/editorial-policy'} className="font-semibold text-violet-600 hover:underline">{content.policyLink}</Link>
-          <Link to={isEn ? '/en/contact' : '/contact'} className="font-semibold text-violet-600 hover:underline">{content.contactLink}</Link>
+          <Link to={isEn ? '/en/editorial-policy/' : '/editorial-policy/'} className="font-semibold text-violet-600 hover:underline">{content.policyLink}</Link>
+          <Link to={isEn ? '/en/contact/' : '/contact/'} className="font-semibold text-violet-600 hover:underline">{content.contactLink}</Link>
         </div>
       </div>
     </article>

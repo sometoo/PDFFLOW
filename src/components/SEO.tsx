@@ -1,7 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
-import { isEnglishPath, normalizePathname, slugMap } from '../lib/pathname';
+import { isEnglishPath, normalizePathname, slugMap, withTrailingSlash } from '../lib/pathname';
 
 interface SEOProps {
   title: string;
@@ -20,29 +20,30 @@ const SEO: React.FC<SEOProps> = ({ title, description, canonical, noindex, struc
   const pathname = normalizePathname(location.pathname);
   const isEn = isEnglishPath(pathname);
 
-  // Calculate canonical and alternate URLs
-  const canonicalUrl = canonical || `${origin}${pathname}`;
-  let koUrl: string;
-  let enUrl: string;
+  // Canonical and alternate URLs point at the trailing-slash address that
+  // returns 200, so search engines do not see a redirect or a duplicate.
+  const url = (path: string) => `${origin}${withTrailingSlash(path)}`;
+  const canonicalUrl = canonical || url(pathname);
+  let koPath: string;
+  let enPath: string;
 
   if (pathname.startsWith('/en/blog/')) {
     const enSlug = pathname.substring(9);
-    const koSlug = slugMap[enSlug] || enSlug;
-    enUrl = `${origin}/en/blog/${enSlug}`;
-    koUrl = `${origin}/blog/${koSlug}`;
+    enPath = `/en/blog/${enSlug}`;
+    koPath = `/blog/${slugMap[enSlug] || enSlug}`;
   } else if (pathname.startsWith('/blog/')) {
     const koSlug = pathname.substring(6);
-    const enSlug = slugMap[koSlug] || koSlug;
-    enUrl = `${origin}/en/blog/${enSlug}`;
-    koUrl = `${origin}/blog/${koSlug}`;
+    koPath = `/blog/${koSlug}`;
+    enPath = `/en/blog/${slugMap[koSlug] || koSlug}`;
   } else if (isEn) {
-    const cleanPath = pathname.substring(3) || '/';
-    enUrl = `${origin}${pathname}`;
-    koUrl = `${origin}${cleanPath}`;
+    enPath = pathname;
+    koPath = pathname.substring(3) || '/';
   } else {
-    enUrl = `${origin}/en${pathname === '/' ? '' : pathname}`;
-    koUrl = `${origin}${pathname}`;
+    koPath = pathname;
+    enPath = `/en${pathname === '/' ? '' : pathname}`;
   }
+  const koUrl = url(koPath);
+  const enUrl = url(enPath);
 
   return (
     <>

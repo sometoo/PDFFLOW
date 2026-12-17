@@ -3,6 +3,13 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
+// Cloudflare's Email Address Obfuscation rewrites mailto links into
+// /cdn-cgi/l/email-protection, which crawlers report as a 404 and which hides
+// the contact address from reviewers. These markers tell Cloudflare to leave
+// the prerendered page alone. They sit outside #root, so hydration is unaffected.
+const EMAIL_OFF = '<!--email_off-->';
+const EMAIL_ON = '<!--/email_off-->';
+
 export const buildDocument = (cleanTemplate, route, rendered) => {
   const metadataPattern = /<title>[\s\S]*?<\/title>|<meta\s+[^>]*\/>|<link\s+[^>]*\/>/gi;
   const renderedMetadata = [...rendered.html.matchAll(metadataPattern)].map((match) => match[0]).join('\n');
@@ -11,9 +18,33 @@ export const buildDocument = (cleanTemplate, route, rendered) => {
 
   return cleanTemplate
     .replace('<html lang="ko">', `<html lang="${route.startsWith('/en') ? 'en' : 'ko'}">`)
-    .replace('</head>', `${headHtml}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
+    .replace('</head>', `${EMAIL_OFF}${headHtml}${EMAIL_ON}\n  </head>`)
+    .replace('<div id="root"></div>', `${EMAIL_OFF}<div id="root">${bodyHtml}</div>${EMAIL_ON}`);
 };
+
+// Sitemap URLs use the trailing-slash form that Cloudflare Pages serves with
+// a 200 (the slashless form answers 308), matching canonical and hreflang.
+export const sitemapLoc = (siteOrigin, route) => `${siteOrigin}${route === '/' ? '/' : `${route.replace(/\/+$/, '')}/`}`;
+
+export const buildSitemap = (siteOrigin, routes, lastModifiedFor = () => undefined) => [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...routes.map((route) => {
+    const isToolOrHome = route === '/' || route === '/en' || /pdf|jpg/.test(route) && !route.includes('/blog/');
+    const isBlog = route === '/blog' || route === '/en/blog' || route.includes('/blog/');
+    const lastmod = lastModifiedFor(route);
+    return [
+      '  <url>',
+      `    <loc>${sitemapLoc(siteOrigin, route)}</loc>`,
+      ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []),
+      `    <changefreq>${isBlog ? 'monthly' : isToolOrHome ? 'weekly' : 'yearly'}</changefreq>`,
+      `    <priority>${route === '/' || route === '/en' ? '1.0' : isToolOrHome ? '0.9' : isBlog ? '0.7' : '0.4'}</priority>`,
+      '  </url>'
+    ].join('\n');
+  }),
+  '</urlset>',
+  ''
+].join('\n');
 
 const prerender = async () => {
   const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -26,7 +57,7 @@ const prerender = async () => {
   });
 
   try {
-    const { prerenderRoutes, render } = await vite.ssrLoadModule('/src/entry-server.tsx');
+    const { prerenderRoutes, render, lastModifiedFor } = await vite.ssrLoadModule('/src/entry-server.tsx');
     const template = await readFile(join(distDir, 'index.html'), 'utf8');
     const cleanTemplate = template
       .replace(/<title>[\s\S]*?<\/title>/i, '')
@@ -42,23 +73,7 @@ const prerender = async () => {
 
     await writeFile(join(distDir, '404.html'), buildDocument(cleanTemplate, '/404', render('/404')), 'utf8');
 
-    const sitemap = [
-      '<?xml version="1.0" encoding="UTF-8"?>',
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-      ...prerenderRoutes.map((route) => {
-        const isToolOrHome = route === '/' || route === '/en' || /pdf|jpg/.test(route) && !route.includes('/blog/');
-        const isBlog = route === '/blog' || route === '/en/blog' || route.includes('/blog/');
-        return [
-          '  <url>',
-          `    <loc>${siteOrigin}${route === '/' ? '/' : route}</loc>`,
-          `    <changefreq>${isBlog ? 'monthly' : isToolOrHome ? 'weekly' : 'yearly'}</changefreq>`,
-          `    <priority>${route === '/' || route === '/en' ? '1.0' : isToolOrHome ? '0.9' : isBlog ? '0.7' : '0.4'}</priority>`,
-          '  </url>'
-        ].join('\n');
-      }),
-      '</urlset>',
-      ''
-    ].join('\n');
+    const sitemap = buildSitemap(siteOrigin, prerenderRoutes, lastModifiedFor);
     await writeFile(join(distDir, 'sitemap.xml'), sitemap, 'utf8');
 
     console.log(`Prerendered ${prerenderRoutes.length} indexable routes plus 404.html.`);

@@ -162,29 +162,27 @@ const JpgToPdf: React.FC = () => {
   };
 
   const instructions = isEn ? [
-    'Drag and drop or browse image files (JPG, JPEG, PNG) that you want to convert.',
-    'Arrange page ordering by clicking ▲ or ▼ buttons next to each image name.',
-    'Choose Balanced for everyday documents, Small file for sharing, High quality for small text, or Original to preserve image bytes.',
-    'Click the [Convert to PDF] button.',
-    'Wait for the progress counter, then download images-to-pdf.pdf. The final PDF size is shown after conversion.'
+    'Add JPG, JPEG or PNG images by dropping them on the box above or choosing them from your device.',
+    'Put them in page order with ▲ and ▼. The top image becomes page 1.',
+    'Pick a quality setting: Balanced for most documents, Small file for email, High quality for fine print or later OCR, or Original to keep the image data untouched.',
+    'Press Convert to PDF.',
+    'When the progress counter finishes, images-to-pdf.pdf downloads and its final size is shown.'
   ] : [
-    '변환하려는 이미지 파일(JPG, JPEG, PNG)들을 선택 또는 드래그하여 업로드합니다.',
-    '이미지 파일 목록에서 ▲ 및 ▼ 버튼을 이용해 슬라이드(페이지) 순서를 정리합니다.',
-    '일반 문서는 균형, 공유용은 작은 용량, 작은 글자는 고화질, 이미지 데이터 유지는 원본을 선택합니다.',
-    '[PDF로 변환하기] 단추를 누릅니다.',
-    '진행 상황을 확인한 뒤 images-to-pdf.pdf를 다운로드합니다. 변환 후 실제 PDF 용량이 표시됩니다.'
+    'JPG, JPEG, PNG 이미지를 위 상자에 끌어다 놓거나 기기에서 선택합니다.',
+    '▲, ▼ 버튼으로 페이지 순서를 정합니다. 맨 위 이미지가 1페이지가 됩니다.',
+    '품질을 고릅니다. 일반 문서는 균형, 메일 첨부는 작은 용량, 작은 글씨나 이후 OCR은 고화질, 이미지를 그대로 두려면 원본을 선택하세요.',
+    '[PDF로 변환하기] 버튼을 누릅니다.',
+    '진행 표시가 끝나면 images-to-pdf.pdf가 저장되고 최종 용량이 표시됩니다.'
   ];
 
   const caveats = isEn ? [
-    'Compression reduces image detail. Page proportions and size are preserved; transparent PNG areas become white in compressed modes. Original keeps image bytes and transparency.',
-    'Up to 50 images, 150 MB total, and 40 megapixels per image. Large batches can still exceed your device memory; try fewer images if conversion fails.',
-    'This creates image-only pages, not searchable text. For later OCR, choose High quality and use sharp, evenly lit photos. Upscaling cannot restore missing detail.',
-    'Leaving or reloading the page resets the current image queue, so wait for the download to start.'
+    'The compressed settings shrink large images and turn transparent PNG areas white. Original keeps both the image data and the transparency.',
+    'You can add up to 50 images, 150 MB in total and 40 megapixels per image. If conversion fails on a phone, try fewer images at a time.',
+    'The PDF pages are pictures, not searchable text. If you plan to run OCR later, choose High quality and use sharp, evenly lit photos.'
   ] : [
-    '압축하면 이미지 세부 표현이 줄어들 수 있습니다. 페이지 크기와 비율은 유지하며, 압축 모드에서는 PNG의 투명 영역이 흰색으로 바뀝니다. 원본 모드는 이미지 데이터와 투명도를 유지합니다.',
-    '최대 50장, 합계 150MB, 이미지당 40메가픽셀까지 지원합니다. 기기 메모리가 부족하면 이미지 수를 줄여 주세요.',
-    '사진형 PDF를 만드는 기능으로 글자 검색 기능은 포함하지 않습니다. 이후 OCR을 사용할 문서는 고화질을 선택하고 밝고 선명한 사진을 사용하세요.',
-    '변환 중 브라우저 새로고침이나 뒤로가기 버튼을 누르면 업로드한 사진 큐가 초기화됩니다.'
+    '압축 설정은 큰 이미지를 줄이고 PNG의 투명한 부분을 흰색으로 바꿉니다. 원본 설정은 이미지 데이터와 투명도를 그대로 둡니다.',
+    '최대 50장, 합계 150MB, 이미지당 40메가픽셀까지 넣을 수 있습니다. 휴대폰에서 실패하면 장수를 줄여 다시 시도하세요.',
+    'PDF 페이지는 검색 가능한 글자가 아니라 사진입니다. 나중에 OCR을 할 계획이면 고화질을 고르고 선명하고 고르게 밝은 사진을 쓰세요.'
   ];
 
   const faqs = isEn ? [
@@ -216,11 +214,11 @@ const JpgToPdf: React.FC = () => {
   ];
 
   const relatedTools = isEn ? [
-    { name: 'PDF to JPG', path: '/en/pdf-to-jpg', desc: 'Convert each page of a PDF document into JPG images.' },
-    { name: 'Merge PDF', path: '/en/pdf-merge', desc: 'Combine multiple PDF files into one.' }
+    { name: 'PDF to JPG', path: '/en/pdf-to-jpg/', desc: 'Convert each page of a PDF document into JPG images.' },
+    { name: 'Merge PDF', path: '/en/pdf-merge/', desc: 'Combine multiple PDF files into one.' }
   ] : [
-    { name: 'PDF JPG 변환', path: '/pdf-to-jpg', desc: 'PDF의 개별 페이지를 다시 이미지 파일로 만듭니다.' },
-    { name: 'PDF 합치기', path: '/pdf-merge', desc: '여러 개별 PDF 문서들을 하나로 묶습니다.' }
+    { name: 'PDF JPG 변환', path: '/pdf-to-jpg/', desc: 'PDF의 개별 페이지를 다시 이미지 파일로 만듭니다.' },
+    { name: 'PDF 합치기', path: '/pdf-merge/', desc: '여러 개별 PDF 문서들을 하나로 묶습니다.' }
   ];
 
   return (

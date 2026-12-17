@@ -76,7 +76,7 @@ const EditorialPolicy: React.FC = () => {
       <div className="mt-10 rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-600">
         <p>{isEn ? 'Last updated: September 15, 2026' : '최종 수정일: 2026년 9월 15일'}</p>
         <p className="mt-2">
-          <Link to={isEn ? '/en/contact' : '/contact'} className="font-semibold text-violet-600 hover:underline">
+          <Link to={isEn ? '/en/contact/' : '/contact/'} className="font-semibold text-violet-600 hover:underline">
             {isEn ? 'Send a correction or question' : '수정 요청 또는 문의하기'}
           </Link>
         </p>

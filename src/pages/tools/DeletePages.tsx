@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import DocLayout from '../../components/DocLayout';
+import DoneNotice, { type DoneInfo } from '../../components/DoneNotice';
 import { copyPdfArrayBuffer, loadPdfForEditing, inspectPdf, ProtectedPdfError } from '../../lib/pdf';
 
 interface DeleteFile {
@@ -17,6 +18,7 @@ const DeletePages: React.FC = () => {
 
   const [file, setFile] = useState<DeleteFile | null>(null);
   const [processing, setProcessing] = useState(false);
+  const [done, setDone] = useState<DoneInfo | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
   const [deleteInput, setDeleteInput] = useState('');
 
@@ -33,6 +35,7 @@ const DeletePages: React.FC = () => {
     }
 
     setProcessing(true);
+    setDone(null);
     try {
       const buffer = await selectedFile.arrayBuffer();
       const inspected = await inspectPdf(buffer);
@@ -90,6 +93,7 @@ const DeletePages: React.FC = () => {
     }
 
     setProcessing(true);
+    setDone(null);
     try {
       const pdfDoc = await loadPdfForEditing(file.buffer);
       
@@ -157,6 +161,7 @@ const DeletePages: React.FC = () => {
       const link = document.createElement('a');
       link.href = url;
       link.download = 'deleted-pages.pdf';
+      setDone({ fileName: 'deleted-pages.pdf', bytes: blob.size, pages: pdfDoc.getPageCount() });
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -178,29 +183,27 @@ const DeletePages: React.FC = () => {
   };
 
   const instructions = isEn ? [
-    'Drag and drop the single PDF file from which you want to delete pages, or click to select.',
-    'Enter the unwanted page index numbers or ranges separated by commas. (e.g. 2, 4, 7-9)',
-    'Verify that your specified page numbers fall within the total page count of the document.',
-    'Click the [Delete PDF Pages] button.',
-    'The edited PDF with the specified pages removed will download automatically as deleted-pages.pdf.'
+    'Open the PDF you want to trim by dropping it on the box above or selecting it.',
+    'Type the pages to remove, separated by commas, for example 2, 4, 7-9.',
+    'Compare your numbers with the total page count shown under the file name.',
+    'Press Delete PDF Pages.',
+    'The trimmed copy downloads as deleted-pages.pdf.'
   ] : [
-    '페이지를 지우고자 하는 단일 PDF 파일을 드래그 앤 드롭 영역에 놓거나 클릭하여 로드합니다.',
-    '지우기를 원하는 불필요한 페이지 번호를 쉼표와 하이픈 조합으로 지정합니다. (예: 2, 4, 7-9)',
-    '페이지 번호 입력이 전체 페이지 수 범위 내에 잘 해당하는지 최종 대조합니다.',
-    '[PDF 페이지 삭제] 단추를 클릭합니다.',
-    '지정한 페이지들이 제거된 새로운 PDF 파일이 deleted-pages.pdf 이름으로 자동 다운로드됩니다.'
+    '정리할 PDF를 위 상자에 끌어다 놓거나 선택해 엽니다.',
+    '지울 페이지를 쉼표로 구분해 입력합니다. 예: 2, 4, 7-9',
+    '파일 이름 아래에 표시되는 전체 페이지 수와 입력한 번호를 비교합니다.',
+    '[PDF 페이지 삭제하기] 버튼을 누릅니다.',
+    '페이지를 뺀 사본이 deleted-pages.pdf로 저장됩니다.'
   ];
 
   const caveats = isEn ? [
-    'You cannot delete all pages in the PDF. At least 1 page must remain in the output document.',
-    'Before starting, it is highly recommended to keep a secure backup copy of the original PDF document.',
-    'This process creates a new file without changing the original.',
-    'Deleting a page is not redaction of text on remaining pages. Review visible content, annotations, metadata and attachments before sharing confidential documents.'
+    'At least one page has to remain, so the tool will not remove every page.',
+    'The file you opened is left as it is. The result is a separate copy.',
+    'Removing a page does not hide anything on the pages that stay. Before sharing a confidential file, also review the visible text, comments, document properties and attachments.'
   ] : [
-    '모든 페이지를 한 번에 전부 삭제하는 명령은 유효하지 않으므로 실행이 불가능합니다. 최소 1페이지 이상은 반드시 남겨두어야 합니다.',
-    '삭제가 완료된 사본을 다운로드하기 전에 미리 안전용 원본 백업본 파일이 로컬 드라이브에 준비되어 있는지 확인해 주십시오.',
-    '원본 파일을 변경하지 않고 새 파일을 만듭니다.',
-    '페이지 삭제는 남은 페이지의 글자를 가리는 기능이 아닙니다. 기밀 문서를 공유하기 전에 본문, 주석, 메타데이터와 첨부파일을 확인하세요.'
+    '최소 한 페이지는 남아야 하므로 모든 페이지를 지울 수는 없습니다.',
+    '처음 연 파일은 그대로 두고 결과를 별도 사본으로 만듭니다.',
+    '페이지를 지워도 남은 페이지의 내용은 가려지지 않습니다. 기밀 문서를 공유하기 전에 본문, 메모, 문서 속성, 첨부파일도 확인하세요.'
   ];
 
   const faqs = isEn ? [
@@ -232,11 +235,11 @@ const DeletePages: React.FC = () => {
   ];
 
   const relatedTools = isEn ? [
-    { name: 'Extract PDF Pages', path: '/en/pdf-extract-pages', desc: 'Isolate specific pages and compile them into a new file.' },
-    { name: 'Split PDF', path: '/en/pdf-split', desc: 'Split a PDF document into multiple separate page ranges.' }
+    { name: 'Extract PDF Pages', path: '/en/pdf-extract-pages/', desc: 'Isolate specific pages and compile them into a new file.' },
+    { name: 'Split PDF', path: '/en/pdf-split/', desc: 'Split a PDF document into multiple separate page ranges.' }
   ] : [
-    { name: 'PDF 페이지 추출', path: '/pdf-extract-pages', desc: '필요한 부분만 쏙 골라 새 파일로 조립합니다.' },
-    { name: 'PDF 분할', path: '/pdf-split', desc: '전체 페이지를 여러 슬라이스로 분산 저장합니다.' }
+    { name: 'PDF 페이지 추출', path: '/pdf-extract-pages/', desc: '필요한 부분만 쏙 골라 새 파일로 조립합니다.' },
+    { name: 'PDF 분할', path: '/pdf-split/', desc: '전체 페이지를 여러 슬라이스로 분산 저장합니다.' }
   ];
 
   return (
@@ -333,6 +336,7 @@ const DeletePages: React.FC = () => {
               )}
             </button>
           </div>
+          <DoneNotice info={done} isEn={isEn} />
         </div>
       )}
     </DocLayout>

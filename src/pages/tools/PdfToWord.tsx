@@ -239,27 +239,25 @@ const PdfToWord: React.FC = () => {
   };
 
   const instructions = isEn ? [
-    'Choose a text PDF or scanned PDF under 100 MB.',
-    'Choose English or English + Korean for OCR, then click Convert to Word. Pages without usable text are recognized automatically.',
-    'For pages containing both selectable text and text inside pictures, select OCR every page. OCR supports up to 30 pages per conversion.',
-    'The generated DOCX file downloads automatically to your device.'
+    'Choose a text-based or scanned PDF of up to 100 MB.',
+    'Pick the OCR language (English, or English + Korean), then press Convert to Word. Pages without usable text go through OCR automatically.',
+    'If a page mixes selectable text with pictures of text, tick OCR every page. OCR handles up to 30 pages per conversion.',
+    'The DOCX file, named after your PDF, downloads to your device.'
   ] : [
-    '100MB 이하의 텍스트 또는 스캔 PDF를 선택합니다.',
-    'OCR 언어를 선택하고 [Word로 변환]을 누릅니다. 글자가 없는 페이지는 자동으로 OCR 인식합니다.',
-    '선택 가능한 글자와 사진 속 글자가 함께 있으면 [모든 페이지 OCR]을 선택하세요. 한 번에 OCR 30페이지까지 지원합니다.',
-    '생성된 DOCX 파일이 자동으로 기기에 다운로드됩니다.'
+    '100MB 이하의 텍스트 PDF나 스캔 PDF를 선택합니다.',
+    'OCR 언어(영어 또는 영어+한국어)를 고른 뒤 [Word로 변환]을 누릅니다. 쓸 만한 글자가 없는 페이지는 자동으로 OCR을 거칩니다.',
+    '선택 가능한 글자와 사진 속 글자가 한 페이지에 섞여 있으면 "모든 페이지 OCR"을 체크합니다. OCR은 한 번에 30페이지까지 처리합니다.',
+    'PDF 이름을 딴 DOCX 파일이 기기에 저장됩니다.'
   ];
 
   const caveats = isEn ? [
-    'OCR (beta) recovers printed English and Korean text. Accuracy depends on scan quality; handwriting, equations and small text may not be recognized correctly.',
-    'Tables, columns, images, and multi-column layouts are simplified into sequential paragraphs, so complex layouts need manual touch-up in Word.',
-    'Complex layout conversion is experimental: table cells and original columns are not preserved. Fonts, colors and spacing may differ. Review the Word document before use.',
-    'OCR downloads its engine and language data from jsDelivr on first use. Internet access is required for these downloads; your document stays in your browser.'
+    'OCR is in beta and reads printed English and Korean. Blurry scans, handwriting, equations and very small text are often misread.',
+    'Tables, columns and images become plain paragraphs in reading order, so complex layouts need tidying in Word.',
+    'Fonts, colors and spacing will usually differ from the PDF. Proofread the Word file before you rely on it.'
   ] : [
-    'OCR(베타)은 영어·한글 인쇄 문자를 인식합니다. 손글씨, 수식, 작은 글자와 흐린 사진은 정확히 인식되지 않을 수 있습니다.',
-    '표, 다단, 이미지, 복잡한 레이아웃은 순차적 문단으로 단순화되므로 Word에서 수동 정리가 필요할 수 있습니다.',
-    '복잡한 배치 변환은 테스트 단계입니다. 표의 셀과 원래 다단 구성이 유지되지 않으며 글꼴·색상·간격도 달라질 수 있습니다. 결과를 확인해 주세요.',
-    '처음 OCR을 사용할 때 jsDelivr에서 엔진과 언어 데이터를 내려받으므로 인터넷 연결이 필요합니다. 문서 파일은 브라우저 안에서 처리됩니다.'
+    'OCR은 베타 기능이며 인쇄된 영어와 한글을 읽습니다. 흐린 스캔, 손글씨, 수식, 아주 작은 글씨는 잘못 읽는 경우가 많습니다.',
+    '표, 다단, 이미지는 읽는 순서대로 일반 문단이 되므로 복잡한 레이아웃은 Word에서 손봐야 합니다.',
+    '글꼴, 색, 간격은 대개 PDF와 달라집니다. 사용하기 전에 Word 파일을 교정하세요.'
   ];
 
   const faqs = isEn ? [
@@ -291,11 +289,11 @@ const PdfToWord: React.FC = () => {
   ];
 
   const relatedTools = isEn ? [
-    { name: 'PDF to JPG', path: '/en/pdf-to-jpg', desc: 'Render PDF pages into high-resolution JPG images.' },
-    { name: 'PDF Metadata Viewer', path: '/en/pdf-metadata-viewer', desc: 'Check the properties recorded in the source PDF.' }
+    { name: 'PDF to JPG', path: '/en/pdf-to-jpg/', desc: 'Render PDF pages into high-resolution JPG images.' },
+    { name: 'PDF Metadata Viewer', path: '/en/pdf-metadata-viewer/', desc: 'Check the properties recorded in the source PDF.' }
   ] : [
-    { name: 'PDF JPG 변환', path: '/pdf-to-jpg', desc: 'PDF 페이지를 고화질 JPG 이미지로 렌더링합니다.' },
-    { name: 'PDF 메타데이터 확인', path: '/pdf-metadata-viewer', desc: '원본 PDF에 기록된 문서 정보를 먼저 확인합니다.' }
+    { name: 'PDF JPG 변환', path: '/pdf-to-jpg/', desc: 'PDF 페이지를 고화질 JPG 이미지로 렌더링합니다.' },
+    { name: 'PDF 메타데이터 확인', path: '/pdf-metadata-viewer/', desc: '원본 PDF에 기록된 문서 정보를 먼저 확인합니다.' }
   ];
 
   return (

@@ -3,7 +3,8 @@ import { useParams, Link, Navigate, useLocation } from 'react-router-dom';
 import { blogPosts } from '../../data/blogData';
 import { blogPostsEn } from '../../data/blogDataEn';
 import SEO from '../../components/SEO';
-import { normalizePathname } from '../../lib/pathname';
+import { withTrailingSlash } from '../../lib/pathname';
+import { readingTimeLabel } from '../../lib/readingTime';
 
 const BlogPost: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -29,11 +30,11 @@ const BlogPost: React.FC = () => {
           datePublished: post.date,
           dateModified: post.updatedDate ?? post.date,
           inLanguage: isEn ? 'en' : 'ko',
-          mainEntityOfPage: `https://www.pdfflow.xyz${normalizePathname(location.pathname)}`,
+          mainEntityOfPage: `https://www.pdfflow.xyz${withTrailingSlash(location.pathname)}`,
           author: {
             '@type': 'Organization',
             name: isEn ? 'PDFFlow Editorial Team' : 'PDFFlow 편집팀',
-            url: `https://www.pdfflow.xyz${isEn ? '/en/editorial-policy' : '/editorial-policy'}`
+            url: `https://www.pdfflow.xyz${isEn ? '/en/editorial-policy/' : '/editorial-policy/'}`
           },
           publisher: {
             '@type': 'Organization',
@@ -44,18 +45,24 @@ const BlogPost: React.FC = () => {
       />
 
       <nav aria-label={isEn ? 'Breadcrumb' : '현재 위치'} className="mb-6 text-xs text-slate-500">
-        <Link to={isEn ? '/en' : '/'} className="hover:text-violet-600">{isEn ? 'Home' : '홈'}</Link>
+        <Link to={isEn ? '/en/' : '/'} className="hover:text-violet-600">{isEn ? 'Home' : '홈'}</Link>
         <span className="mx-2">/</span>
-        <Link to={isEn ? '/en/blog' : '/blog'} className="hover:text-violet-600">{isEn ? 'Guides' : '가이드'}</Link>
+        <Link to={isEn ? '/en/blog/' : '/blog/'} className="hover:text-violet-600">{isEn ? 'Guides' : '가이드'}</Link>
       </nav>
 
       {/* Meta Info */}
       <div className="mb-6 flex flex-wrap items-center gap-3 text-xs text-slate-500 justify-center sm:justify-start">
         <span className="font-semibold text-violet-600 bg-violet-50 px-2.5 py-1 rounded-full">{post.category}</span>
         <span>•</span>
-        <span>{isEn ? `${post.readTime} read` : `${post.readTime} 읽기 분량`}</span>
+        <span>{isEn ? `${readingTimeLabel(post, true)} read` : `${readingTimeLabel(post, false)} 분량`}</span>
         <span>•</span>
-        <time dateTime={post.date}>{post.date}</time>
+        <span>{isEn ? 'Published ' : '작성 '}<time dateTime={post.date}>{post.date}</time></span>
+        {post.updatedDate && post.updatedDate !== post.date && (
+          <>
+            <span>•</span>
+            <span>{isEn ? 'Updated ' : '수정 '}<time dateTime={post.updatedDate}>{post.updatedDate}</time></span>
+          </>
+        )}
       </div>
 
       {/* H1 Title */}
@@ -65,7 +72,7 @@ const BlogPost: React.FC = () => {
 
       <div className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-slate-200 py-3 text-xs text-slate-500">
         <span>{isEn ? 'Written and reviewed by' : '작성·검토'}</span>
-        <Link to={isEn ? '/en/editorial-policy' : '/editorial-policy'} className="font-semibold text-slate-800 hover:text-violet-600">
+        <Link to={isEn ? '/en/editorial-policy/' : '/editorial-policy/'} className="font-semibold text-slate-800 hover:text-violet-600">
           {isEn ? 'PDFFlow Editorial Team' : 'PDFFlow 편집팀'}
         </Link>
         <span aria-hidden="true">•</span>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { PDFDocument } from 'pdf-lib';
 import DocLayout from '../../components/DocLayout';
+import DoneNotice, { type DoneInfo } from '../../components/DoneNotice';
 import { copyPdfArrayBuffer, loadPdfForEditing, inspectPdf, ProtectedPdfError } from '../../lib/pdf';
 
 interface ExtractFile {
@@ -18,6 +19,7 @@ const ExtractPages: React.FC = () => {
 
   const [file, setFile] = useState<ExtractFile | null>(null);
   const [processing, setProcessing] = useState(false);
+  const [done, setDone] = useState<DoneInfo | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
   const [pageInput, setPageInput] = useState('');
 
@@ -34,6 +36,7 @@ const ExtractPages: React.FC = () => {
     }
 
     setProcessing(true);
+    setDone(null);
     try {
       const buffer = await selectedFile.arrayBuffer();
       const inspected = await inspectPdf(buffer);
@@ -91,6 +94,7 @@ const ExtractPages: React.FC = () => {
     }
 
     setProcessing(true);
+    setDone(null);
     try {
       const srcDoc = await loadPdfForEditing(file.buffer);
       const destDoc = await PDFDocument.create();
@@ -155,6 +159,7 @@ const ExtractPages: React.FC = () => {
       const link = document.createElement('a');
       link.href = url;
       link.download = 'extracted-pages.pdf';
+      setDone({ fileName: 'extracted-pages.pdf', bytes: blob.size, pages: destDoc.getPageCount() });
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -176,27 +181,27 @@ const ExtractPages: React.FC = () => {
   };
 
   const instructions = isEn ? [
-    'Drag and drop the single PDF file from which you want to extract pages, or click to browse.',
-    'Enter the desired page index numbers or ranges separated by commas. (e.g. 1, 3, 5-8)',
-    'Verify that your specified page numbers fall within the document\'s total page count.',
-    'Click the [Extract PDF Pages] button.',
-    'The extracted copy will download automatically as extracted-pages.pdf.'
+    'Open one PDF by dropping it on the box above or selecting it.',
+    'List the pages to keep, separated by commas. Single pages and ranges can be mixed: 1, 3, 5-8.',
+    'Use the numbers from your PDF viewer’s page counter, not the page numbers printed on the paper.',
+    'Press Extract PDF Pages.',
+    'The new document downloads as extracted-pages.pdf.'
   ] : [
-    '페이지를 추출하고 싶은 단일 PDF 파일을 드래그 앤 드롭 영역에 놓거나 클릭하여 로드합니다.',
-    '입력 폼에 추출을 원하는 페이지의 인덱스 번호를 쉼표와 하이픈을 섞어 기재합니다. (예: 1, 3, 5-8)',
-    '페이지 일련번호가 전체 문서 범위 내에 잘 들어맞는지 다시 한 번 점검합니다.',
-    '[PDF 페이지 추출] 단추를 누릅니다.',
-    '완성된 파일 사본이 extracted-pages.pdf 이름으로 자동 저장됩니다.'
+    'PDF 하나를 위 상자에 끌어다 놓거나 선택해 엽니다.',
+    '남길 페이지를 쉼표로 구분해 적습니다. 1, 3, 5-8처럼 낱장과 범위를 섞어도 됩니다.',
+    '종이에 인쇄된 쪽 번호가 아니라 PDF 뷰어의 페이지 카운터 번호를 기준으로 입력합니다.',
+    '[PDF 페이지 추출하기] 버튼을 누릅니다.',
+    '새 문서가 extracted-pages.pdf로 저장됩니다.'
   ];
 
   const caveats = isEn ? [
-    'Spaces in the page entry input are automatically trimmed and ignored.',
-    'Extraction does not alter the original PDF. It creates a brand-new PDF containing only the chosen pages.',
-    'Selecting pages is not secure redaction. Shared resources, annotations or hidden content may remain; use a dedicated redaction workflow for confidential information.'
+    'Spaces in the page list are ignored, so “1,3” and “1, 3” give the same result.',
+    'The original PDF is not changed. You get a separate file containing only the pages you listed.',
+    'Extracting pages is not a way to redact a document. Comments and resources attached to the pages you keep come along with them.'
   ] : [
-    '추출할 페이지 번호 입력 시 띄어쓰기가 섞여 있어도 자동으로 필터링 및 병합 처리됩니다.',
-    '추출 처리는 원본을 훼손하지 않고 새로운 단일 문서를 만드는 아카이빙 작업입니다.',
-    '페이지 추출은 기밀정보를 완전히 지우는 작업이 아닙니다. 공용 리소스, 주석, 숨겨진 내용이 남을 수 있으므로 민감정보 삭제에는 전용 가림·삭제 절차를 사용하세요.'
+    '입력란의 공백은 무시되므로 “1,3”과 “1, 3”은 같은 결과를 냅니다.',
+    '원본 PDF는 그대로 두고, 입력한 페이지만 담은 별도 파일을 만듭니다.',
+    '페이지 추출은 가림 처리가 아닙니다. 남긴 페이지에 붙어 있는 메모와 리소스는 함께 복사됩니다.'
   ];
 
   const faqs = isEn ? [
@@ -228,11 +233,11 @@ const ExtractPages: React.FC = () => {
   ];
 
   const relatedTools = isEn ? [
-    { name: 'Split PDF', path: '/en/pdf-split', desc: 'Split a PDF document into multiple files by ranges.' },
-    { name: 'Delete PDF Pages', path: '/en/pdf-delete-pages', desc: 'Remove chosen pages and rebuild the rest.' }
+    { name: 'Split PDF', path: '/en/pdf-split/', desc: 'Split a PDF document into multiple files by ranges.' },
+    { name: 'Delete PDF Pages', path: '/en/pdf-delete-pages/', desc: 'Remove chosen pages and rebuild the rest.' }
   ] : [
-    { name: 'PDF 분할', path: '/pdf-split', desc: '전체 문서를 구간별로 잘라 다수 파일로 만듭니다.' },
-    { name: 'PDF 페이지 삭제', path: '/pdf-delete-pages', desc: '선택한 페이지를 제외하고 문서를 조립합니다.' }
+    { name: 'PDF 분할', path: '/pdf-split/', desc: '전체 문서를 구간별로 잘라 다수 파일로 만듭니다.' },
+    { name: 'PDF 페이지 삭제', path: '/pdf-delete-pages/', desc: '선택한 페이지를 제외하고 문서를 조립합니다.' }
   ];
 
   return (
@@ -329,6 +334,7 @@ const ExtractPages: React.FC = () => {
               )}
             </button>
           </div>
+          <DoneNotice info={done} isEn={isEn} />
         </div>
       )}
     </DocLayout>
