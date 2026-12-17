@@ -13,6 +13,16 @@ export interface ToolNotes {
 type LocalizedNotes = { ko: ToolNotes; en: ToolNotes };
 
 export const toolNotes: Record<string, LocalizedNotes> = {
+  '/compress-pdf': {
+    en: {
+      privacy: 'Compression runs in this browser tab: images are decoded and re-encoded with your browser’s own canvas. The PDF is not uploaded, and the smaller copy is saved straight to your device.',
+      work: 'Each image is held in memory while it is re-encoded, so a scan of hundreds of pages can be slow or too large for a phone. A digitally signed PDF will show its signature as invalid after compression.'
+    },
+    ko: {
+      privacy: '압축은 이 브라우저 탭 안에서, 브라우저의 캔버스 기능으로 이미지를 다시 저장하는 방식으로 진행됩니다. PDF는 업로드되지 않고 작아진 사본은 기기에 바로 저장됩니다.',
+      work: '이미지를 하나씩 메모리에 올려 다시 저장하므로 수백 쪽 스캔은 느리거나 휴대폰에서 버거울 수 있습니다. 전자서명된 PDF는 압축 후 서명이 유효하지 않다고 표시됩니다.'
+    }
+  },
   '/pdf-merge': {
     en: {
       privacy: 'The PDFs you add are read and joined inside this browser tab. They are not sent to a PDFFlow server, and the merged file is saved straight to your device.',

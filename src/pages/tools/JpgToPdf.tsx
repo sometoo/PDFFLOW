@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { PDFDocument, concatTransformationMatrix, pushGraphicsState, popGraphicsState } from 'pdf-lib';
 import DocLayout from '../../components/DocLayout';
-import { copyPdfArrayBuffer } from '../../lib/pdf';
+import { copyPdfArrayBuffer, loadPdfLib } from '../../lib/pdf';
 import { IMAGE_LIMITS, prepareImage, imageOrientationMatrix } from '../../lib/imageCompression';
 import type { ImageQuality } from '../../lib/imageCompression';
 
@@ -111,6 +110,7 @@ const JpgToPdf: React.FC = () => {
     setResultSize(null);
     setNotice('');
     try {
+      const { PDFDocument, concatTransformationMatrix, pushGraphicsState, popGraphicsState } = await loadPdfLib();
       const pdfDoc = await PDFDocument.create();
 
       for (const imgObj of images) {

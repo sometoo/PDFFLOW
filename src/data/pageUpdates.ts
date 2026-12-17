@@ -3,7 +3,7 @@
 // for link, styling or build-only edits, so search engines can trust lastmod.
 // Blog posts use their own date / updatedDate fields instead.
 export const pageLastModified: Record<string, string> = {
-  '/': '2026-09-15',
+  '/': '2026-12-17',
   '/pdf-merge': '2026-12-17',
   '/pdf-split': '2026-12-17',
   '/pdf-extract-pages': '2026-12-17',
@@ -14,6 +14,11 @@ export const pageLastModified: Record<string, string> = {
   '/pdf-metadata-viewer': '2026-12-17',
   '/pdf-remove-metadata': '2026-12-17',
   '/pdf-to-word': '2026-12-17',
+  '/compress-pdf': '2026-12-17',
+  '/compress-pdf-to-100kb': '2026-12-17',
+  '/compress-pdf-to-200kb': '2026-12-17',
+  '/compress-pdf-to-500kb': '2026-12-17',
+  '/compress-pdf-to-1mb': '2026-12-17',
   '/about': '2026-09-15',
   '/privacy': '2026-09-15',
   '/terms': '2026-09-15',

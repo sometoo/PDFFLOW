@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { PDFDocument } from 'pdf-lib';
 import DocLayout from '../../components/DocLayout';
 import DoneNotice, { type DoneInfo } from '../../components/DoneNotice';
-import { copyPdfArrayBuffer, loadPdfForEditing, inspectPdf, ProtectedPdfError } from '../../lib/pdf';
+import { copyPdfArrayBuffer, loadPdfForEditing, loadPdfLib, inspectPdf, ProtectedPdfError } from '../../lib/pdf';
 
 interface ExtractFile {
   file: File;
@@ -96,6 +95,7 @@ const ExtractPages: React.FC = () => {
     setProcessing(true);
     setDone(null);
     try {
+      const { PDFDocument } = await loadPdfLib();
       const srcDoc = await loadPdfForEditing(file.buffer);
       const destDoc = await PDFDocument.create();
 

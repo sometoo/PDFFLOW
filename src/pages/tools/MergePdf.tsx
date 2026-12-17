@@ -1,9 +1,8 @@
 import React, { useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { PDFDocument } from 'pdf-lib';
 import DocLayout from '../../components/DocLayout';
 import DoneNotice, { type DoneInfo } from '../../components/DoneNotice';
-import { copyPdfArrayBuffer, loadPdfForEditing, ProtectedPdfError } from '../../lib/pdf';
+import { copyPdfArrayBuffer, loadPdfForEditing, loadPdfLib, ProtectedPdfError } from '../../lib/pdf';
 import { createMergeFileEntries, isMergeQueueLocked, prepareMergeDrop, type MergeFileEntry, validateMergeFiles } from '../../lib/mergeFiles';
 
 const MergePdf: React.FC = () => {
@@ -105,6 +104,7 @@ const MergePdf: React.FC = () => {
     setProcessing(true);
     setDone(null);
     try {
+      const { PDFDocument } = await loadPdfLib();
       const mergedPdf = await PDFDocument.create();
 
       for (const fileObj of files) {

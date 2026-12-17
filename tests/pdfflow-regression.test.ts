@@ -49,7 +49,7 @@ test('buildDocument preserves one JSON-LD script and SEO metadata in the root co
 
   try {
     const { prerenderRoutes, render } = await vite.ssrLoadModule('/src/entry-server.tsx');
-    assert.equal(prerenderRoutes.length, 48);
+    assert.equal(prerenderRoutes.length, 54);
     assert.ok(prerenderRoutes.includes('/en/blog/scanned-pdf-to-word-ocr'));
     assert.ok(prerenderRoutes.includes('/blog/scanned-pdf-to-word-ocr'));
 
@@ -87,8 +87,11 @@ test('buildDocument preserves one JSON-LD script and SEO metadata in the root co
       assert.ok(document.includes(expected.guide));
       assert.ok(document.includes(`href="${expected.englishLink}"`));
 
-      const structuredData = JSON.parse(jsonLdMatches[0][1]) as { url?: string };
-      assert.equal(structuredData.url, `https://www.pdfflow.xyz${expected.path}`);
+      const structuredData = JSON.parse(jsonLdMatches[0][1]) as { '@graph': { '@type': string; url?: string; mainEntity?: unknown[] }[] };
+      const app = structuredData['@graph'].find((node) => node['@type'] === 'WebApplication');
+      assert.equal(app?.url, `https://www.pdfflow.xyz${expected.path}`);
+      const faq = structuredData['@graph'].find((node) => node['@type'] === 'FAQPage');
+      assert.ok(faq?.mainEntity && faq.mainEntity.length > 0);
     }
   } finally {
     await vite.close();

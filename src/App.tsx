@@ -20,6 +20,8 @@ import PdfToJpg from './pages/tools/PdfToJpg';
 import PdfMetadataViewer from './pages/tools/PdfMetadataViewer';
 import RemovePdfMetadata from './pages/tools/RemovePdfMetadata';
 import PdfToWord from './pages/tools/PdfToWord';
+import CompressPdf from './pages/tools/CompressPdf';
+import { compressTargetRoutes } from './data/compressTargets';
 
 export function AppRoutes() {
   return (
@@ -42,6 +44,7 @@ export function AppRoutes() {
             <Route path="/pdf-metadata-viewer" element={<PdfMetadataViewer />} />
             <Route path="/pdf-remove-metadata" element={<RemovePdfMetadata />} />
             <Route path="/pdf-to-word" element={<PdfToWord />} />
+            <Route path="/compress-pdf" element={<CompressPdf />} />
             <Route path="/about" element={<About />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
@@ -62,6 +65,8 @@ export function AppRoutes() {
             <Route path="/en/pdf-metadata-viewer" element={<PdfMetadataViewer />} />
             <Route path="/en/pdf-remove-metadata" element={<RemovePdfMetadata />} />
             <Route path="/en/pdf-to-word" element={<PdfToWord />} />
+            <Route path="/en/compress-pdf" element={<CompressPdf />} />
+            {compressTargetRoutes.map((route) => <Route key={route} path={route} element={<CompressPdf />} />)}
             <Route path="/en/about" element={<About />} />
             <Route path="/en/privacy" element={<Privacy />} />
             <Route path="/en/terms" element={<Terms />} />

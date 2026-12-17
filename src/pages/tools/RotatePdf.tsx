@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { degrees } from 'pdf-lib';
 import DocLayout from '../../components/DocLayout';
 import DoneNotice, { type DoneInfo } from '../../components/DoneNotice';
-import { copyPdfArrayBuffer, loadPdfForEditing, inspectPdf, ProtectedPdfError } from '../../lib/pdf';
+import { copyPdfArrayBuffer, loadPdfForEditing, loadPdfLib, inspectPdf, ProtectedPdfError } from '../../lib/pdf';
 
 interface RotateFile {
   file: File;
@@ -89,6 +88,7 @@ const RotatePdf: React.FC = () => {
     setProcessing(true);
     setDone(null);
     try {
+      const { degrees } = await loadPdfLib();
       const pdfDoc = await loadPdfForEditing(file.buffer);
       const pages = pdfDoc.getPages();
 
@@ -306,10 +306,10 @@ const RotatePdf: React.FC = () => {
               {processing ? (
                 <>
                   <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"></div>
-                  회전 중...
+                  {isEn ? 'Rotating...' : '회전 중...'}
                 </>
               ) : (
-                'PDF 회전하기'
+                isEn ? 'Rotate PDF' : 'PDF 회전하기'
               )}
             </button>
           </div>

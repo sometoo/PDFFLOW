@@ -9,12 +9,14 @@ interface SEOProps {
   canonical?: string;
   noindex?: boolean;
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  /** The page exists only in English, so no Korean alternate is announced. */
+  englishOnly?: boolean;
 }
 
 // Easily configure the actual target domain here (or via .env VITE_SITE_URL variable)
 const SITE_ORIGIN = import.meta.env.VITE_SITE_URL || 'https://www.pdfflow.xyz';
 
-const SEO: React.FC<SEOProps> = ({ title, description, canonical, noindex, structuredData }) => {
+const SEO: React.FC<SEOProps> = ({ title, description, canonical, noindex, structuredData, englishOnly }) => {
   const location = useLocation();
   const origin = SITE_ORIGIN;
   const pathname = normalizePathname(location.pathname);
@@ -70,7 +72,7 @@ const SEO: React.FC<SEOProps> = ({ title, description, canonical, noindex, struc
       <meta name="twitter:image" content={`${origin}/og.png`} />
       
       {/* Alternate hreflang tags for SEO indexation mapping */}
-      {!noindex && <link rel="alternate" hrefLang="ko" href={koUrl} />}
+      {!noindex && !englishOnly && <link rel="alternate" hrefLang="ko" href={koUrl} />}
       {!noindex && <link rel="alternate" hrefLang="en" href={enUrl} />}
       {!noindex && <link rel="alternate" hrefLang="x-default" href={enUrl} />}
       </Helmet>

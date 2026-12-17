@@ -6,6 +6,7 @@ import { AppRoutes } from './App';
 import { blogPosts } from './data/blogData';
 import { blogPostsEn } from './data/blogDataEn';
 import { pageLastModified } from './data/pageUpdates';
+import { compressTargetRoutes } from './data/compressTargets';
 
 const sharedRoutes = [
   '/',
@@ -19,6 +20,7 @@ const sharedRoutes = [
   '/pdf-metadata-viewer',
   '/pdf-remove-metadata',
   '/pdf-to-word',
+  '/compress-pdf',
   '/about',
   '/privacy',
   '/terms',
@@ -33,6 +35,7 @@ export const prerenderRoutes = [
   ...sharedRoutes,
   ...blogPosts.map((post) => `/blog/${post.slug}`),
   ...englishRoutes,
+  ...compressTargetRoutes,
   ...blogPostsEn.map((post) => `/en/blog/${post.slug}`)
 ];
 
