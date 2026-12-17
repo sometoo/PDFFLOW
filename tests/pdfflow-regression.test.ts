@@ -30,7 +30,7 @@ test('SSR keeps the detailed guide and localized link on a trailing-slash route'
     const rendered = render('/pdf-split/');
 
     assert.match(rendered.html, /도구 상세 가이드/);
-    assert.match(rendered.html, /href="\/en\/pdf-split"/);
+    assert.match(rendered.html, /href="\/en\/pdf-split\/"/);
     assert.match(rendered.html, /https:\/\/www\.pdfflow\.xyz\/pdf-split/);
   } finally {
     await vite.close();
@@ -56,17 +56,17 @@ test('buildDocument preserves one JSON-LD script and SEO metadata in the root co
     for (const [route, expected] of [
       ['/pdf-split/', {
         guide: '도구 상세 가이드',
-        englishLink: '/en/pdf-split',
+        englishLink: '/en/pdf-split/',
         title: 'PDF 분할 - 원하는 페이지 범위로 PDF 나누기 | PDFFlow',
         description: 'PDF 파일을 원하는 페이지 범위로 나누고 필요한 부분만 새 파일로 저장하세요. 모든 작업은 브라우저 내부에서 처리됩니다.',
-        path: '/pdf-split'
+        path: '/pdf-split/'
       }],
       ['/pdf-to-jpg/', {
         guide: '도구 상세 가이드',
-        englishLink: '/en/pdf-to-jpg',
+        englishLink: '/en/pdf-to-jpg/',
         title: 'PDF JPG 변환 - PDF 페이지를 이미지로 저장 | PDFFlow',
         description: 'PDF 페이지를 브라우저에서 JPG 이미지로 변환하세요. 여러 페이지는 ZIP 파일로 내려받을 수 있습니다.',
-        path: '/pdf-to-jpg'
+        path: '/pdf-to-jpg/'
       }]
     ] as const) {
       const rendered = render(route);

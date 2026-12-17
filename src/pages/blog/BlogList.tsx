@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { blogPosts } from '../../data/blogData';
 import { blogPostsEn } from '../../data/blogDataEn';
 import SEO from '../../components/SEO';
+import { readingTimeLabel } from '../../lib/readingTime';
 
 const BlogList: React.FC = () => {
   const location = useLocation();
@@ -37,13 +38,13 @@ const BlogList: React.FC = () => {
             <div className="flex items-center gap-3 text-xs text-slate-500 mb-3">
               <span className="font-semibold text-violet-600 bg-violet-50 px-2.5 py-1 rounded-full">{post.category}</span>
               <span>•</span>
-              <span>{post.readTime}</span>
+              <span>{isEn ? `${readingTimeLabel(post, true)} read` : `${readingTimeLabel(post, false)} 분량`}</span>
               <span>•</span>
               <time dateTime={post.date}>{post.date}</time>
             </div>
             
             <h2 className="text-xl font-bold text-slate-950 mb-2 hover:text-violet-600 transition">
-              <Link to={isEn ? `/en/blog/${post.slug}` : `/blog/${post.slug}`}>{post.title}</Link>
+              <Link to={isEn ? `/en/blog/${post.slug}/` : `/blog/${post.slug}/`}>{post.title}</Link>
             </h2>
             
             <p className="text-sm text-slate-600 line-clamp-3 mb-6 flex-grow leading-relaxed">
@@ -52,7 +53,7 @@ const BlogList: React.FC = () => {
 
             <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
               <Link 
-                to={isEn ? `/en/blog/${post.slug}` : `/blog/${post.slug}`} 
+                to={isEn ? `/en/blog/${post.slug}/` : `/blog/${post.slug}/`} 
                 className="text-sm font-semibold text-violet-600 hover:text-violet-850 flex items-center gap-1 group"
               >
                 {isEn ? 'Read Article' : '자세히 읽기'}

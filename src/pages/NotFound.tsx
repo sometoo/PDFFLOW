@@ -25,7 +25,7 @@ const NotFound: React.FC = () => {
 
           <div className="mt-8">
             <Link 
-              to="/en" 
+              to="/en/" 
               className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-5 py-3 text-sm font-semibold text-white shadow-md hover:bg-violet-700 transition"
             >
               <span>🏠</span>

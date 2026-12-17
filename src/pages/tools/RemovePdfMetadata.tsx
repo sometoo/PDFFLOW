@@ -115,27 +115,23 @@ const RemovePdfMetadata: React.FC = () => {
   };
 
   const instructions = isEn ? [
-    'Drag and drop the PDF you want to clean into the upload zone or click to select.',
-    'The tool rebuilds the document from its pages in browser memory, so recorded document properties are not carried over.',
-    'Click the [Remove Metadata] button.',
-    'Download the copy and use PDF Metadata Viewer to check its document properties. New technical dates may be present.'
+    'Add the PDF whose properties you want removed, by dropping it on the box above or choosing it.',
+    'Press Remove Metadata. The pages are copied into a fresh document, so the old document properties are left behind.',
+    'Save the cleaned copy, then open it in PDF Metadata Viewer to confirm what remains. New technical dates may appear.'
   ] : [
-    '정리하려는 PDF 파일을 드래그 앤 드롭 영역에 놓거나 클릭하여 선택합니다.',
-    '도구는 페이지 내용을 브라우저 메모리에서 새 문서로 다시 구성하므로 기록된 문서 정보가 함께 담기지 않습니다.',
-    '[메타데이터 제거] 버튼을 누릅니다.',
-    '사본을 내려받은 뒤 PDF 메타데이터 확인 도구로 문서 정보를 점검합니다. 새 기술 날짜가 남을 수 있습니다.'
+    '문서 정보를 지울 PDF를 위 상자에 끌어다 놓거나 선택합니다.',
+    '[메타데이터 제거] 버튼을 누릅니다. 페이지를 새 문서로 복사하므로 기존 문서 정보는 따라오지 않습니다.',
+    '정리된 사본을 저장한 뒤 PDF 메타데이터 확인 도구로 열어 남은 항목을 확인합니다. 새 기술 날짜가 생길 수 있습니다.'
   ];
 
   const caveats = isEn ? [
-    'The result is a rebuilt document. Document-level extras such as bookmarks, digital signatures, and some form field definitions may not survive the rebuild.',
-    'The new file carries only minimal technical values, so viewers will show an empty title and author.',
-    'Ordinary page graphics are copied without intentional re-compression. Check the output and retain the original.',
-    'This is not redaction or complete anonymization. Visible text, annotations, and information inside embedded images or page resources may remain.'
+    'Because the file is rebuilt, bookmarks, digital signatures and some form fields may not carry over.',
+    'Viewers will show the title and author of the new file as empty.',
+    'Page images and text are copied without deliberate re-compression, but compare the result with the original before you delete anything.'
   ] : [
-    '결과 파일은 문서를 새로 구성한 사본입니다. 목차, 전자서명, 일부 양식 필드 같은 문서 수준 기능은 재구성 과정에서 유지되지 않을 수 있습니다.',
-    '새 파일에는 최소한의 기술 정보만 남으므로 뷰어에서 제목과 작성자가 비어 있게 표시됩니다.',
-    '일반적인 페이지 그래픽은 의도적인 재압축 없이 복사합니다. 원본을 보관하고 결과를 확인하세요.',
-    '이 기능은 가림 처리나 완전한 익명화가 아닙니다. 본문, 주석, 포함된 이미지·페이지 리소스 안의 정보는 남을 수 있습니다.'
+    '파일을 새로 구성하므로 책갈피, 전자서명, 일부 양식 필드는 옮겨지지 않을 수 있습니다.',
+    '뷰어에서는 새 파일의 제목과 작성자가 비어 있게 표시됩니다.',
+    '페이지 이미지와 글자는 일부러 다시 압축하지 않고 복사하지만, 원본을 지우기 전에 결과를 비교하세요.'
   ];
 
   const faqs = isEn ? [
@@ -167,11 +163,11 @@ const RemovePdfMetadata: React.FC = () => {
   ];
 
   const relatedTools = isEn ? [
-    { name: 'PDF Metadata Viewer', path: '/en/pdf-metadata-viewer', desc: 'Inspect what a PDF records before and after cleaning.' },
-    { name: 'Merge PDF', path: '/en/pdf-merge', desc: 'Combine cleaned documents into a single file.' }
+    { name: 'PDF Metadata Viewer', path: '/en/pdf-metadata-viewer/', desc: 'Inspect what a PDF records before and after cleaning.' },
+    { name: 'Merge PDF', path: '/en/pdf-merge/', desc: 'Combine cleaned documents into a single file.' }
   ] : [
-    { name: 'PDF 메타데이터 확인', path: '/pdf-metadata-viewer', desc: '정리 전후에 어떤 정보가 기록됐는지 확인합니다.' },
-    { name: 'PDF 합치기', path: '/pdf-merge', desc: '정리한 문서 여러 개를 하나로 병합합니다.' }
+    { name: 'PDF 메타데이터 확인', path: '/pdf-metadata-viewer/', desc: '정리 전후에 어떤 정보가 기록됐는지 확인합니다.' },
+    { name: 'PDF 합치기', path: '/pdf-merge/', desc: '정리한 문서 여러 개를 하나로 병합합니다.' }
   ];
 
   return (

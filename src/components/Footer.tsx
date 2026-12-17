@@ -21,22 +21,22 @@ const Footer: React.FC = () => {
 
           {/* Footer Links */}
           <nav className="flex flex-wrap gap-x-8 gap-y-2 text-sm">
-            <Link to={isEn ? "/en/about" : "/about"} className="hover:text-violet-600 transition">
+            <Link to={isEn ? "/en/about/" : "/about/"} className="hover:text-violet-600 transition">
               {isEn ? 'About Us' : '사이트 소개'}
             </Link>
-            <Link to={isEn ? "/en/privacy" : "/privacy"} className="hover:text-violet-600 transition">
+            <Link to={isEn ? "/en/privacy/" : "/privacy/"} className="hover:text-violet-600 transition">
               {isEn ? 'Privacy Policy' : '개인정보처리방침'}
             </Link>
-            <Link to={isEn ? "/en/terms" : "/terms"} className="hover:text-violet-600 transition">
+            <Link to={isEn ? "/en/terms/" : "/terms/"} className="hover:text-violet-600 transition">
               {isEn ? 'Terms of Service' : '이용약관'}
             </Link>
-            <Link to={isEn ? "/en/contact" : "/contact"} className="hover:text-violet-600 transition">
+            <Link to={isEn ? "/en/contact/" : "/contact/"} className="hover:text-violet-600 transition">
               {isEn ? 'Contact Us' : '문의하기'}
             </Link>
-            <Link to={isEn ? "/en/editorial-policy" : "/editorial-policy"} className="hover:text-violet-600 transition">
+            <Link to={isEn ? "/en/editorial-policy/" : "/editorial-policy/"} className="hover:text-violet-600 transition">
               {isEn ? 'Editorial Policy' : '콘텐츠 운영 원칙'}
             </Link>
-            <Link to={isEn ? "/en/blog" : "/blog"} className="hover:text-violet-600 transition">
+            <Link to={isEn ? "/en/blog/" : "/blog/"} className="hover:text-violet-600 transition">
               {isEn ? 'Blog' : '블로그'}
             </Link>
           </nav>

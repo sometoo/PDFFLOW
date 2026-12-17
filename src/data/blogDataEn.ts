@@ -6,7 +6,6 @@ export const blogPostsEn: BlogPostData[] = [
     "title": "Scanned PDF to Word: OCR, Languages, and Layout Limits",
     "description": "Convert image-only PDFs into editable Word text with English or Korean OCR. Learn what happens to tables and columns and what to check before using the result.",
     "date": "2026-09-14",
-    "readTime": "6 min",
     "category": "Conversion Guide",
     "introduction": "If dragging across a sentence selects a whole page instead of individual words, your PDF may contain photographs rather than text. Renaming it to .docx cannot make those words editable. OCR must recognize the characters before they can become Word paragraphs. PDFFlow reads existing PDF text first and uses OCR for pages without usable text.",
     "sections": [
@@ -50,15 +49,15 @@ export const blogPostsEn: BlogPostData[] = [
     "relatedTools": [
       {
         "name": "PDF to Word with OCR",
-        "path": "/en/pdf-to-word"
+        "path": "/en/pdf-to-word/"
       },
       {
         "name": "JPG to PDF",
-        "path": "/en/jpg-to-pdf"
+        "path": "/en/jpg-to-pdf/"
       },
       {
         "name": "Extract selected pages",
-        "path": "/en/pdf-extract-pages"
+        "path": "/en/pdf-extract-pages/"
       }
     ],
     "updatedDate": "2026-09-15"
@@ -68,7 +67,6 @@ export const blogPostsEn: BlogPostData[] = [
     "title": "When Should You Merge or Split PDF Files?",
     "description": "Choose merge, split, or extraction by the files you need at the end. Includes page-range examples, ZIP outputs, and checks before sharing.",
     "date": "2026-06-01",
-    "readTime": "6 min",
     "category": "PDF Tips",
     "introduction": "Start with the output you need. Merge joins several PDFs into one. Split produces a separate PDF for each page or range. Extraction collects selected pages from one source into one new PDF. Choosing by output avoids splitting a file into dozens of pieces when you only need one attachment.",
     "sections": [
@@ -108,15 +106,15 @@ export const blogPostsEn: BlogPostData[] = [
     "relatedTools": [
       {
         "name": "Merge PDF",
-        "path": "/en/pdf-merge"
+        "path": "/en/pdf-merge/"
       },
       {
         "name": "Split PDF",
-        "path": "/en/pdf-split"
+        "path": "/en/pdf-split/"
       },
       {
         "name": "Extract PDF Pages",
-        "path": "/en/pdf-extract-pages"
+        "path": "/en/pdf-extract-pages/"
       }
     ],
     "updatedDate": "2026-09-15"
@@ -126,7 +124,6 @@ export const blogPostsEn: BlogPostData[] = [
     "title": "How to Save Only Selected Pages from a PDF",
     "description": "Select PDF pages by viewer number, control their order, and check the new file before sharing.",
     "date": "2026-06-03",
-    "readTime": "5 min",
     "category": "PDF Tips",
     "introduction": "Extraction copies selected pages into one new PDF. It is useful when an attachment needs a certificate plus selected supporting pages, without the rest of a portfolio. Prepare a list of viewer page numbers first, then compare the resulting file with that list.",
     "sections": [
@@ -162,11 +159,11 @@ export const blogPostsEn: BlogPostData[] = [
     "relatedTools": [
       {
         "name": "Extract PDF Pages Tool",
-        "path": "/en/pdf-extract-pages"
+        "path": "/en/pdf-extract-pages/"
       },
       {
         "name": "Delete PDF Pages Tool",
-        "path": "/en/pdf-delete-pages"
+        "path": "/en/pdf-delete-pages/"
       }
     ],
     "updatedDate": "2026-09-15"
@@ -176,7 +173,6 @@ export const blogPostsEn: BlogPostData[] = [
     "title": "Local PDF Processing: What Stays on Your Device?",
     "description": "Compare server uploads with local browser processing and learn what else to check before working with a sensitive document.",
     "date": "2026-06-05",
-    "readTime": "7 min",
     "category": "PDF Tips",
     "introduction": "Online PDF tools can look similar while processing documents in different places. Some send files to a remote server; others download code that works on the file in browser memory. For contracts, identity records, and financial evidence, this distinction matters—but local processing does not solve every security risk. This guide explains what it changes and what you should still verify.",
     "sections": [
@@ -216,11 +212,11 @@ export const blogPostsEn: BlogPostData[] = [
     "relatedTools": [
       {
         "name": "PDFFlow Home",
-        "path": "/en"
+        "path": "/en/"
       },
       {
         "name": "Privacy Policy",
-        "path": "/en/privacy"
+        "path": "/en/privacy/"
       }
     ],
     "updatedDate": "2026-09-15"
@@ -230,7 +226,6 @@ export const blogPostsEn: BlogPostData[] = [
     "title": "What to Check Before Deleting PDF Pages",
     "description": "Remove unwanted PDF pages, count what should remain, and check references and sensitive content in the saved copy.",
     "date": "2026-06-07",
-    "readTime": "5 min",
     "category": "PDF Tips",
     "introduction": "Delete pages when a PDF contains unwanted whole pages, such as draft notes or duplicates. This does not crop margins or erase selected words on a retained page. Decide which pages to remove using the viewer counter, then verify both the remaining count and the content around each gap.",
     "sections": [
@@ -266,11 +261,11 @@ export const blogPostsEn: BlogPostData[] = [
     "relatedTools": [
       {
         "name": "Delete PDF Pages Tool",
-        "path": "/en/pdf-delete-pages"
+        "path": "/en/pdf-delete-pages/"
       },
       {
         "name": "Extract PDF Pages Tool",
-        "path": "/en/pdf-extract-pages"
+        "path": "/en/pdf-extract-pages/"
       }
     ],
     "updatedDate": "2026-09-15"
@@ -281,7 +276,6 @@ export const blogPostsEn: BlogPostData[] = [
     "description": "Choose image compression for smaller PDFs, understand why photos make large files, and check small text before sharing or OCR.",
     "date": "2026-06-08",
     "updatedDate": "2026-09-15",
-    "readTime": "6 min",
     "category": "PDF Tips",
     "introduction": "A PDF is a container, not an automatic photo compressor. Several large phone photos can remain large when placed on PDF pages. Making the displayed page smaller does not necessarily remove image pixels. PDFFlow offers image quality settings during JPG-to-PDF conversion so you can balance attachment size against the detail you need.",
     "sections": [
@@ -329,11 +323,11 @@ export const blogPostsEn: BlogPostData[] = [
     "relatedTools": [
       {
         "name": "JPG to PDF with compression",
-        "path": "/en/jpg-to-pdf"
+        "path": "/en/jpg-to-pdf/"
       },
       {
         "name": "PDF to Word with OCR",
-        "path": "/en/pdf-to-word"
+        "path": "/en/pdf-to-word/"
       }
     ]
   },
@@ -343,7 +337,6 @@ export const blogPostsEn: BlogPostData[] = [
     "description": "Understand fixed-resolution JPG output, select the pages you need, and check small text, filenames, and image size after conversion.",
     "date": "2026-06-09",
     "updatedDate": "2026-09-15",
-    "readTime": "6 min",
     "category": "PDF Tips",
     "introduction": "Use PDF to JPG when the destination needs an image, such as a page preview or an image attachment. Keep the PDF when searchable text or scalable diagrams matter. A JPG records the page as pixels; it cannot retain all the behavior of the source PDF.",
     "sections": [
@@ -383,15 +376,15 @@ export const blogPostsEn: BlogPostData[] = [
     "relatedTools": [
       {
         "name": "PDF to JPG Converter",
-        "path": "/en/pdf-to-jpg"
+        "path": "/en/pdf-to-jpg/"
       },
       {
         "name": "JPG to PDF Converter",
-        "path": "/en/jpg-to-pdf"
+        "path": "/en/jpg-to-pdf/"
       },
       {
         "name": "PDF to Word",
-        "path": "/en/pdf-to-word"
+        "path": "/en/pdf-to-word/"
       }
     ]
   }

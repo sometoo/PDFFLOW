@@ -64,3 +64,11 @@ export const getLanguageSwitchPath = (pathname: string): string => {
   if (isEn) return languageNeutralPath;
   return `/en${normalizedPath === '/' ? '' : normalizedPath}`;
 };
+
+// Cloudflare Pages serves each prerendered route from /route/index.html and
+// answers /route with a 308 to /route/. Canonical, hreflang, sitemap and
+// internal links therefore use the trailing-slash form that returns 200.
+export const withTrailingSlash = (pathname: string): string => {
+  const normalized = normalizePathname(pathname);
+  return normalized === '/' ? '/' : `${normalized}/`;
+};

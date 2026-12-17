@@ -2,7 +2,8 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import SEO from './SEO';
 import { getToolGuide } from '../data/toolGuides';
-import { isEnglishPath, normalizePathname } from '../lib/pathname';
+import { getToolNotes } from '../data/toolNotes';
+import { isEnglishPath, normalizePathname, withTrailingSlash } from '../lib/pathname';
 
 export interface FAQItem {
   question: string;
@@ -42,6 +43,7 @@ const DocLayout: React.FC<DocLayoutProps> = ({
   const pathname = normalizePathname(location.pathname);
   const isEn = isEnglishPath(pathname);
   const guide = getToolGuide(pathname, isEn);
+  const notes = getToolNotes(pathname, isEn);
 
   return (
     <article className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
@@ -54,7 +56,7 @@ const DocLayout: React.FC<DocLayoutProps> = ({
           name: title,
           applicationCategory: 'UtilitiesApplication',
           operatingSystem: 'Any modern web browser',
-          url: `https://www.pdfflow.xyz${pathname}`,
+          url: `https://www.pdfflow.xyz${withTrailingSlash(pathname)}`,
           description: seoDesc,
           inLanguage: isEn ? 'en' : 'ko',
           offers: {
@@ -80,13 +82,13 @@ const DocLayout: React.FC<DocLayoutProps> = ({
           <div className="flex gap-2">
             <span className="text-base">🛡️</span>
             <p className="font-medium text-left">
-              {isEn
-                ? "Your files are not uploaded to our server. All processing is done locally inside your web browser, and files are only saved to your device."
-                : "선택한 파일은 서버로 업로드되지 않습니다. 모든 작업은 사용자의 브라우저 안에서 처리되며, 작업이 끝난 파일은 사용자의 기기에만 저장됩니다."}
+              {notes?.privacy ?? (isEn
+                ? 'Files are processed in this browser tab and saved to your device.'
+                : '파일은 이 브라우저 탭에서 처리되고 기기에 저장됩니다.')}
             </p>
           </div>
-          <Link to={isEn ? '/en/privacy' : '/privacy'} className="mt-2 inline-block text-xs underline">
-            {isEn ? 'Website requests, OCR downloads and privacy' : '웹 접속·OCR 다운로드와 개인정보 안내'}
+          <Link to={isEn ? '/en/privacy/' : '/privacy/'} className="mt-2 inline-block text-xs underline">
+            {isEn ? 'Privacy policy' : '개인정보처리방침'}
           </Link>
         </div>
       </div>
@@ -95,15 +97,15 @@ const DocLayout: React.FC<DocLayoutProps> = ({
       <section className="mb-12 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         {children}
 
-        {/* File size warning inside the tool card */}
-        <div className="mt-6 border-t border-slate-100 pt-4 text-xs text-slate-500">
-          <p className="flex items-center gap-1.5 justify-center sm:justify-start">
-            <span>⚠️</span>
-            {isEn
-              ? "Large PDF files may take longer to process depending on your browser's performance. We recommend keeping a backup of the original files before starting."
-              : "큰 PDF 파일은 브라우저 성능에 따라 처리 시간이 길어질 수 있습니다. 작업 전 원본 파일을 백업해 두는 것을 권장합니다."}
-          </p>
-        </div>
+        {/* Tool-specific practical note inside the tool card */}
+        {notes?.work && (
+          <div className="mt-6 border-t border-slate-100 pt-4 text-xs text-slate-500">
+            <p className="flex items-start gap-1.5 text-left">
+              <span>⚠️</span>
+              <span>{notes.work}</span>
+            </p>
+          </div>
+        )}
       </section>
 
       {guide && (

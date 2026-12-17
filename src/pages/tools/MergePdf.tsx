@@ -151,27 +151,27 @@ const MergePdf: React.FC = () => {
 
   // Static strings for DocLayout
   const instructions = isEn ? [
-    'Drag and drop multiple PDF files into the upload zone or click to select them.',
-    'Arrange the merging order in the file queue list by clicking ▲ or ▼ buttons.',
-    'Remove incorrectly added files individually by clicking the ✕ button.',
-    'When the sequence is ready, click the [Merge PDF] button.',
-    'Once combined locally in your browser, the merged.pdf file will download automatically.'
+    'Add two or more PDFs by dropping them on the box above or choosing them from your device.',
+    'Use ▲ and ▼ to put the files in the order they should appear in the final document.',
+    'Remove a file you added by mistake with its ✕ button.',
+    'Press Merge PDF.',
+    'Your browser saves the combined document as merged.pdf.'
   ] : [
-    '병합하려는 다중 PDF 파일을 드래그 앤 드롭 영역에 놓거나 클릭하여 로드합니다.',
-    '파일 대기 리스트에서 ▲ 또는 ▼ 버튼을 클릭하여 합쳐질 순서를 조정합니다.',
-    '잘못 추가된 파일은 ✕ 단추를 눌러 개별 삭제할 수 있습니다.',
-    '모든 정렬이 끝났다면 [PDF 병합하기] 단추를 누릅니다.',
-    '브라우저가 병합본을 즉각 완성하면 자동으로 merged.pdf 파일이 다운로드됩니다.'
+    '합칠 PDF를 두 개 이상 위 상자에 끌어다 놓거나 기기에서 선택합니다.',
+    '▲, ▼ 버튼으로 최종 문서에 들어갈 순서대로 파일을 정렬합니다.',
+    '잘못 넣은 파일은 ✕ 버튼으로 뺍니다.',
+    '[PDF 병합하기] 버튼을 누릅니다.',
+    '합쳐진 문서가 merged.pdf 이름으로 저장됩니다.'
   ];
 
   const caveats = isEn ? [
-    'Protected or encrypted PDF documents cannot be merged using this tool.',
-    'Since processing uses browser session memory, combining huge PDF files exceeding hundreds of MBs may cause the browser tab to restart depending on device RAM.',
-    'Always keep a backup copy of your original files before processing.'
+    'Password-protected or encrypted PDFs are rejected. If you are allowed to, save an unprotected copy in your PDF reader first.',
+    'The whole batch is held in memory while it is joined, so several files of a few hundred MB each can crash the tab on a phone or an older laptop.',
+    'Each file keeps its own page size. Merging an A4 file with a Letter-size file gives a document with both page sizes.'
   ] : [
-    '암호로 보호되거나 잠겨진 PDF 문서의 경우 병합 처리가 불가할 수 있습니다.',
-    '브라우저 내 로컬 가상 메모리를 사용하므로 용량이 수백 MB가 넘는 파일 여러 개를 합칠 때 기기 성능에 따라 작동이 멈출 수 있습니다.',
-    '중요 문서의 경우 합치기 작업 전에 꼭 원본 파일의 백업본을 보관해 두시기 바랍니다.'
+    '암호가 걸리거나 암호화된 PDF는 추가되지 않습니다. 권한이 있다면 PDF 뷰어에서 암호를 풀어 사본을 저장한 뒤 사용하세요.',
+    '합치는 동안 모든 파일을 메모리에 올리므로 수백 MB짜리 파일 여러 개는 휴대폰이나 오래된 노트북에서 탭을 멈추게 할 수 있습니다.',
+    '각 파일의 페이지 크기는 그대로 유지됩니다. A4 문서와 레터 크기 문서를 합치면 크기가 다른 페이지가 섞입니다.'
   ];
 
   const faqs = isEn ? [
@@ -203,11 +203,11 @@ const MergePdf: React.FC = () => {
   ];
 
   const relatedTools = isEn ? [
-    { name: 'Split PDF', path: '/en/pdf-split', desc: 'Split a PDF document into separate page ranges.' },
-    { name: 'Extract PDF Pages', path: '/en/pdf-extract-pages', desc: 'Save only selected pages as a new PDF document.' }
+    { name: 'Split PDF', path: '/en/pdf-split/', desc: 'Split a PDF document into separate page ranges.' },
+    { name: 'Extract PDF Pages', path: '/en/pdf-extract-pages/', desc: 'Save only selected pages as a new PDF document.' }
   ] : [
-    { name: 'PDF 분할', path: '/pdf-split', desc: '하나의 PDF 문서를 원하는 범위로 쪼갭니다.' },
-    { name: 'PDF 페이지 추출', path: '/pdf-extract-pages', desc: '필요한 페이지만 골라 새 문서로 저장합니다.' }
+    { name: 'PDF 분할', path: '/pdf-split/', desc: '하나의 PDF 문서를 원하는 범위로 쪼갭니다.' },
+    { name: 'PDF 페이지 추출', path: '/pdf-extract-pages/', desc: '필요한 페이지만 골라 새 문서로 저장합니다.' }
   ];
 
   return (

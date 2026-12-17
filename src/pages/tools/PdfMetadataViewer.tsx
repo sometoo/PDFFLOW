@@ -111,25 +111,25 @@ const PdfMetadataViewer: React.FC = () => {
   ] : undefined;
 
   const instructions = isEn ? [
-    'Drag and drop the PDF file you want to inspect into the upload zone or click to select.',
-    'The document properties are read immediately after the file is loaded.',
-    'Review the title, author, dates, producer, and other recorded information.',
-    'Use the "Change File" button to inspect another document.'
+    'Open the PDF you want to check by dropping it on the box above or selecting it.',
+    'The properties appear as soon as the file has been read.',
+    'Look through the title, author, dates, producer and the other fields.',
+    'Use Change File to check another document.'
   ] : [
-    '확인하려는 PDF 파일을 드래그 앤 드롭 영역에 놓거나 클릭하여 선택합니다.',
-    '파일이 로드되는 즉시 문서 정보가 화면에 표시됩니다.',
-    '제목, 작성자, 생성·수정 날짜, 생성 프로그램 등 기록된 정보를 확인합니다.',
-    '"파일 변경" 버튼으로 다른 문서를 다시 확인할 수 있습니다.'
+    '확인할 PDF를 위 상자에 끌어다 놓거나 선택해 엽니다.',
+    '파일을 읽는 즉시 문서 정보가 표시됩니다.',
+    '제목, 작성자, 날짜, PDF 생성기 등 각 항목을 살펴봅니다.',
+    '다른 문서를 보려면 [파일 변경]을 누릅니다.'
   ];
 
   const caveats = isEn ? [
-    'This viewer reads the standard document information fields. It does not inspect all XMP records, annotations, attachments or embedded image metadata.',
-    'An empty field means no value was returned for that field, not that the entire document is free of identifying information. Dates and author names are editable and do not prove authenticity.',
-    'Inspection runs locally. This tool does not support opening encrypted PDFs; use an authorized unencrypted copy.'
+    'A field shown as Not set has no value stored in the document information record.',
+    'The page count and file size are read from the file itself, which makes them a quick way to confirm you opened the right version.',
+    'Encrypted PDFs cannot be opened here. Use an unprotected copy you are allowed to inspect.'
   ] : [
-    '이 도구는 표준 문서 정보 항목을 읽습니다. 모든 XMP 기록, 주석, 첨부파일, 내장 이미지 메타데이터를 검사하지는 않습니다.',
-    '빈칸은 해당 항목에서 값을 읽지 못했다는 뜻이며 문서 전체에 식별 정보가 없다는 증거가 아닙니다. 날짜와 작성자 값은 수정할 수 있으므로 진위를 보증하지 않습니다.',
-    '문서는 브라우저 메모리에서만 읽고 서버로 전송되지 않지만, 암호로 보호된 PDF는 이 도구에서 열 수 없습니다.'
+    '"설정되지 않음"으로 표시된 항목은 문서 정보 레코드에 저장된 값이 없다는 뜻입니다.',
+    '페이지 수와 파일 크기는 파일 자체에서 읽으므로 올바른 버전을 열었는지 빠르게 확인할 수 있습니다.',
+    '암호화된 PDF는 열 수 없습니다. 확인 권한이 있는 보호 해제 사본을 사용하세요.'
   ];
 
   const faqs = isEn ? [
@@ -161,11 +161,11 @@ const PdfMetadataViewer: React.FC = () => {
   ];
 
   const relatedTools = isEn ? [
-    { name: 'Remove PDF Metadata', path: '/en/pdf-remove-metadata', desc: 'Strip recorded properties and download a cleaned copy.' },
-    { name: 'PDF to Word', path: '/en/pdf-to-word', desc: 'Turn a text-based PDF into an editable DOCX document.' }
+    { name: 'Remove PDF Metadata', path: '/en/pdf-remove-metadata/', desc: 'Strip recorded properties and download a cleaned copy.' },
+    { name: 'PDF to Word', path: '/en/pdf-to-word/', desc: 'Turn a text-based PDF into an editable DOCX document.' }
   ] : [
-    { name: 'PDF 메타데이터 제거', path: '/pdf-remove-metadata', desc: '기록된 문서 정보를 지우고 정리된 사본을 저장합니다.' },
-    { name: 'PDF Word 변환', path: '/pdf-to-word', desc: '텍스트 기반 PDF를 편집 가능한 DOCX로 바꿉니다.' }
+    { name: 'PDF 메타데이터 제거', path: '/pdf-remove-metadata/', desc: '기록된 문서 정보를 지우고 정리된 사본을 저장합니다.' },
+    { name: 'PDF Word 변환', path: '/pdf-to-word/', desc: '텍스트 기반 PDF를 편집 가능한 DOCX로 바꿉니다.' }
   ];
 
   return (

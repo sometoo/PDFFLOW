@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { getLanguageSwitchPath, isEnglishPath, normalizePathname } from '../lib/pathname';
+import { getLanguageSwitchPath, isEnglishPath, normalizePathname, withTrailingSlash } from '../lib/pathname';
 
 const Header: React.FC = () => {
   const location = useLocation();
@@ -21,14 +21,14 @@ const Header: React.FC = () => {
     setPrivacyOpen(false);
   };
 
-  const switchRoute = getLanguageSwitchPath(pathname);
+  const switchRoute = withTrailingSlash(getLanguageSwitchPath(pathname));
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl h-16 items-center justify-between px-4 sm:px-6">
         
         {/* Logo */}
-        <Link to={isEn ? "/en" : "/"} className="flex items-center gap-2 text-xl font-bold tracking-tight text-slate-900" onClick={closeMenu}>
+        <Link to={isEn ? "/en/" : "/"} className="flex items-center gap-2 text-xl font-bold tracking-tight text-slate-900" onClick={closeMenu}>
           <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6 text-violet-600">
             <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM19 19H5V5H19V19Z" fill="currentColor"/>
             <path d="M11 7H7V17H9V13H11C12.1 13 13 12.1 13 11V9C13 7.9 12.1 7 11 7ZM11 11H9V9H11V11ZM17 9V7H14V17H16V13H17C18.1 13 19 12.1 19 11V9C19 7.9 18.1 7 17 7H14V9H17ZM17 11H16V9H17V11Z" fill="currentColor"/>
@@ -54,19 +54,19 @@ const Header: React.FC = () => {
             
             {toolsOpen && (
               <div id="desktop-tools" onKeyDown={(event) => { if (event.key === 'Escape') { event.currentTarget.parentElement?.querySelector('button')?.focus(); closeMenu(); } }} className="absolute left-0 mt-0 w-48 rounded-md border border-slate-100 bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5">
-                <Link to={isEn ? "/en/pdf-merge" : "/pdf-merge"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
+                <Link to={isEn ? "/en/pdf-merge/" : "/pdf-merge/"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'Merge PDF' : 'PDF 합치기'}
                 </Link>
-                <Link to={isEn ? "/en/pdf-split" : "/pdf-split"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
+                <Link to={isEn ? "/en/pdf-split/" : "/pdf-split/"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'Split PDF' : 'PDF 분할'}
                 </Link>
-                <Link to={isEn ? "/en/pdf-extract-pages" : "/pdf-extract-pages"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
+                <Link to={isEn ? "/en/pdf-extract-pages/" : "/pdf-extract-pages/"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'Extract PDF Pages' : 'PDF 페이지 추출'}
                 </Link>
-                <Link to={isEn ? "/en/pdf-delete-pages" : "/pdf-delete-pages"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
+                <Link to={isEn ? "/en/pdf-delete-pages/" : "/pdf-delete-pages/"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'Delete PDF Pages' : 'PDF 페이지 삭제'}
                 </Link>
-                <Link to={isEn ? "/en/pdf-rotate" : "/pdf-rotate"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
+                <Link to={isEn ? "/en/pdf-rotate/" : "/pdf-rotate/"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'Rotate PDF' : 'PDF 회전'}
                 </Link>
               </div>
@@ -88,13 +88,13 @@ const Header: React.FC = () => {
             
             {convertOpen && (
               <div id="desktop-convert" onKeyDown={(event) => { if (event.key === 'Escape') { event.currentTarget.parentElement?.querySelector('button')?.focus(); closeMenu(); } }} className="absolute left-0 mt-0 w-48 rounded-md border border-slate-100 bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5">
-                <Link to={isEn ? "/en/jpg-to-pdf" : "/jpg-to-pdf"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
+                <Link to={isEn ? "/en/jpg-to-pdf/" : "/jpg-to-pdf/"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'JPG to PDF' : 'JPG PDF 변환'}
                 </Link>
-                <Link to={isEn ? "/en/pdf-to-jpg" : "/pdf-to-jpg"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
+                <Link to={isEn ? "/en/pdf-to-jpg/" : "/pdf-to-jpg/"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'PDF to JPG' : 'PDF JPG 변환'}
                 </Link>
-                <Link to={isEn ? "/en/pdf-to-word" : "/pdf-to-word"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
+                <Link to={isEn ? "/en/pdf-to-word/" : "/pdf-to-word/"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'PDF to Word' : 'PDF Word 변환'}
                 </Link>
               </div>
@@ -116,10 +116,10 @@ const Header: React.FC = () => {
 
             {privacyOpen && (
               <div id="desktop-privacy" onKeyDown={(event) => { if (event.key === 'Escape') { event.currentTarget.parentElement?.querySelector('button')?.focus(); closeMenu(); } }} className="absolute left-0 mt-0 w-48 rounded-md border border-slate-100 bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5">
-                <Link to={isEn ? "/en/pdf-metadata-viewer" : "/pdf-metadata-viewer"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
+                <Link to={isEn ? "/en/pdf-metadata-viewer/" : "/pdf-metadata-viewer/"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'PDF Metadata Viewer' : 'PDF 메타데이터 확인'}
                 </Link>
-                <Link to={isEn ? "/en/pdf-remove-metadata" : "/pdf-remove-metadata"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
+                <Link to={isEn ? "/en/pdf-remove-metadata/" : "/pdf-remove-metadata/"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'Remove PDF Metadata' : 'PDF 메타데이터 제거'}
                 </Link>
               </div>
@@ -127,7 +127,7 @@ const Header: React.FC = () => {
           </div>
 
           {/* Blog link */}
-          <NavLink to={isEn ? "/en/blog" : "/blog"} className={({isActive}) => `text-sm font-medium transition ${isActive ? 'text-violet-600' : 'text-slate-700 hover:text-violet-600'}`}>
+          <NavLink to={isEn ? "/en/blog/" : "/blog/"} className={({isActive}) => `text-sm font-medium transition ${isActive ? 'text-violet-600' : 'text-slate-700 hover:text-violet-600'}`}>
             {isEn ? 'Blog' : '블로그'}
           </NavLink>
 
@@ -175,19 +175,19 @@ const Header: React.FC = () => {
                 {isEn ? 'Tools' : '도구'}
               </div>
               <div className="mt-1 flex flex-col gap-1 pl-2">
-                <Link to={isEn ? "/en/pdf-merge" : "/pdf-merge"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
+                <Link to={isEn ? "/en/pdf-merge/" : "/pdf-merge/"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'Merge PDF' : 'PDF 합치기'}
                 </Link>
-                <Link to={isEn ? "/en/pdf-split" : "/pdf-split"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
+                <Link to={isEn ? "/en/pdf-split/" : "/pdf-split/"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'Split PDF' : 'PDF 분할'}
                 </Link>
-                <Link to={isEn ? "/en/pdf-extract-pages" : "/pdf-extract-pages"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
+                <Link to={isEn ? "/en/pdf-extract-pages/" : "/pdf-extract-pages/"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'Extract PDF Pages' : 'PDF 페이지 추출'}
                 </Link>
-                <Link to={isEn ? "/en/pdf-delete-pages" : "/pdf-delete-pages"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
+                <Link to={isEn ? "/en/pdf-delete-pages/" : "/pdf-delete-pages/"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'Delete PDF Pages' : 'PDF 페이지 삭제'}
                 </Link>
-                <Link to={isEn ? "/en/pdf-rotate" : "/pdf-rotate"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
+                <Link to={isEn ? "/en/pdf-rotate/" : "/pdf-rotate/"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'Rotate PDF' : 'PDF 회전'}
                 </Link>
               </div>
@@ -199,13 +199,13 @@ const Header: React.FC = () => {
                 {isEn ? 'Convert' : '변환'}
               </div>
               <div className="mt-1 flex flex-col gap-1 pl-2">
-                <Link to={isEn ? "/en/jpg-to-pdf" : "/jpg-to-pdf"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
+                <Link to={isEn ? "/en/jpg-to-pdf/" : "/jpg-to-pdf/"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'JPG to PDF' : 'JPG PDF 변환'}
                 </Link>
-                <Link to={isEn ? "/en/pdf-to-jpg" : "/pdf-to-jpg"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
+                <Link to={isEn ? "/en/pdf-to-jpg/" : "/pdf-to-jpg/"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'PDF to JPG' : 'PDF JPG 변환'}
                 </Link>
-                <Link to={isEn ? "/en/pdf-to-word" : "/pdf-to-word"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
+                <Link to={isEn ? "/en/pdf-to-word/" : "/pdf-to-word/"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'PDF to Word' : 'PDF Word 변환'}
                 </Link>
               </div>
@@ -217,10 +217,10 @@ const Header: React.FC = () => {
                 {isEn ? 'Privacy' : '개인정보'}
               </div>
               <div className="mt-1 flex flex-col gap-1 pl-2">
-                <Link to={isEn ? "/en/pdf-metadata-viewer" : "/pdf-metadata-viewer"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
+                <Link to={isEn ? "/en/pdf-metadata-viewer/" : "/pdf-metadata-viewer/"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'PDF Metadata Viewer' : 'PDF 메타데이터 확인'}
                 </Link>
-                <Link to={isEn ? "/en/pdf-remove-metadata" : "/pdf-remove-metadata"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
+                <Link to={isEn ? "/en/pdf-remove-metadata/" : "/pdf-remove-metadata/"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'Remove PDF Metadata' : 'PDF 메타데이터 제거'}
                 </Link>
               </div>
@@ -228,7 +228,7 @@ const Header: React.FC = () => {
 
             {/* Blog */}
             <div className="border-t border-slate-50 pt-2">
-              <Link to={isEn ? "/en/blog" : "/blog"} className="block px-2 py-2 text-sm font-semibold text-slate-700 hover:text-violet-600" onClick={closeMenu}>
+              <Link to={isEn ? "/en/blog/" : "/blog/"} className="block px-2 py-2 text-sm font-semibold text-slate-700 hover:text-violet-600" onClick={closeMenu}>
                 {isEn ? 'Blog' : '블로그'}
               </Link>
             </div>

@@ -3,8 +3,8 @@ export interface BlogPostData {
   title: string;
   description: string;
   date: string;
+  /** Set only when the article text itself changes (not for layout or code changes). Drives dateModified and the sitemap lastmod. */
   updatedDate?: string;
-  readTime: string;
   category: string;
   introduction: string;
   sections: {
@@ -29,7 +29,6 @@ export const blogPosts: BlogPostData[] = [
     "title": "사진·스캔 PDF를 Word로 변환하기: OCR 언어와 표 복원 한계",
     "description": "선택할 수 없는 PDF 글자를 영어·한글 OCR로 읽어 Word로 만드는 방법과 표, 다단, 숫자 검수 방법을 안내합니다.",
     "date": "2026-09-14",
-    "readTime": "6분",
     "category": "변환 가이드",
     "introduction": "PDF에서 글자를 드래그해도 문장 대신 페이지 전체가 선택된다면 사진으로 만든 문서일 수 있습니다. 이런 PDF는 파일 확장자만 바꿔서는 편집할 수 없습니다. OCR로 이미지 속 글자를 인식한 뒤 Word 문단으로 만들어야 합니다. PDFFlow의 PDF Word 변환은 기존 텍스트를 먼저 읽고, 텍스트가 없는 페이지에는 OCR을 적용합니다.",
     "sections": [
@@ -73,15 +72,15 @@ export const blogPosts: BlogPostData[] = [
     "relatedTools": [
       {
         "name": "PDF Word 변환",
-        "path": "/pdf-to-word"
+        "path": "/pdf-to-word/"
       },
       {
         "name": "JPG PDF 변환",
-        "path": "/jpg-to-pdf"
+        "path": "/jpg-to-pdf/"
       },
       {
         "name": "필요한 페이지 추출",
-        "path": "/pdf-extract-pages"
+        "path": "/pdf-extract-pages/"
       }
     ],
     "updatedDate": "2026-09-15"
@@ -91,7 +90,6 @@ export const blogPosts: BlogPostData[] = [
     "title": "PDF 합치기와 PDF 분할은 언제 사용하면 좋을까?",
     "description": "필요한 결과 파일에 따라 합치기·분할·추출을 고르는 방법과 페이지 범위, ZIP 출력, 제출 전 확인 항목을 안내합니다.",
     "date": "2026-06-01",
-    "readTime": "6분",
     "category": "PDF 활용 팁",
     "introduction": "결과를 몇 개의 파일로 받을지부터 정하면 도구를 고르기 쉽습니다. 합치기는 여러 PDF를 하나로 묶고, 분할은 페이지나 구간마다 별도 PDF를 만듭니다. 추출은 한 원본에서 고른 페이지를 하나의 새 PDF에 모읍니다. 첨부파일 하나가 필요한데 분할을 선택해 여러 조각을 만드는 일을 줄일 수 있습니다.",
     "sections": [
@@ -131,15 +129,15 @@ export const blogPosts: BlogPostData[] = [
     "relatedTools": [
       {
         "name": "PDF 합치기",
-        "path": "/pdf-merge"
+        "path": "/pdf-merge/"
       },
       {
         "name": "PDF 분할",
-        "path": "/pdf-split"
+        "path": "/pdf-split/"
       },
       {
         "name": "페이지 추출",
-        "path": "/pdf-extract-pages"
+        "path": "/pdf-extract-pages/"
       }
     ],
     "updatedDate": "2026-09-15"
@@ -149,7 +147,6 @@ export const blogPosts: BlogPostData[] = [
     "title": "PDF에서 특정 페이지만 저장하는 방법",
     "description": "뷰어 페이지 번호로 필요한 페이지를 고르고 순서·중복·결과 파일을 확인하는 방법입니다.",
     "date": "2026-06-03",
-    "readTime": "5분",
     "category": "PDF 활용 팁",
     "introduction": "페이지 추출은 고른 페이지를 하나의 새 PDF로 복사합니다. 포트폴리오 전체 대신 증명서와 관련 자료만 한 첨부파일로 보낼 때 사용할 수 있습니다. 먼저 뷰어 페이지 번호를 적고 결과가 그 목록과 맞는지 확인하세요.",
     "sections": [
@@ -185,11 +182,11 @@ export const blogPosts: BlogPostData[] = [
     "relatedTools": [
       {
         "name": "PDF 페이지 추출 도구 바로가기",
-        "path": "/pdf-extract-pages"
+        "path": "/pdf-extract-pages/"
       },
       {
         "name": "PDF 페이지 삭제 도구 바로가기",
-        "path": "/pdf-delete-pages"
+        "path": "/pdf-delete-pages/"
       }
     ],
     "updatedDate": "2026-09-15"
@@ -199,7 +196,6 @@ export const blogPosts: BlogPostData[] = [
     "title": "브라우저 PDF 처리: 기기에 남는 정보와 외부 요청",
     "description": "서버 업로드 방식과 브라우저 로컬 처리 방식의 차이, 확인 방법, 민감한 문서를 다룰 때 함께 점검해야 할 항목을 정리합니다.",
     "date": "2026-06-05",
-    "readTime": "7분",
     "category": "PDF 활용 팁",
     "introduction": "온라인 PDF 도구는 화면이 비슷해 보여도 문서를 처리하는 위치가 다릅니다. 어떤 서비스는 파일을 서버로 전송해 변환하고, 어떤 서비스는 브라우저에 내려받은 코드가 기기 안에서 파일을 처리합니다. 계약서, 이력서, 증빙처럼 민감한 문서라면 이 차이를 이해하고 조직의 보안 규정에 맞는 도구를 선택해야 합니다. 로컬 처리가 위험을 줄이는 이유와 그것만으로 모든 보안 문제가 해결되는 것은 아닌 이유를 함께 살펴봅니다.",
     "sections": [
@@ -243,7 +239,7 @@ export const blogPosts: BlogPostData[] = [
       },
       {
         "name": "사이트 개인정보처리방침 확인",
-        "path": "/privacy"
+        "path": "/privacy/"
       }
     ],
     "updatedDate": "2026-09-15"
@@ -254,7 +250,6 @@ export const blogPosts: BlogPostData[] = [
     "description": "PDF에서 특정 페이지를 제거할 때 원본을 보관하고 문서 흐름, 목차, 링크, 개인정보 노출 여부를 확인하는 방법을 안내합니다.",
     "date": "2026-06-07",
     "updatedDate": "2026-09-15",
-    "readTime": "5분",
     "category": "PDF 활용 팁",
     "introduction": "초안 메모나 중복처럼 페이지 전체가 불필요할 때 삭제를 사용합니다. 남길 페이지의 여백을 자르거나 특정 단어만 지우는 기능은 아닙니다. 뷰어 번호로 삭제 대상을 정하고 결과의 페이지 수와 삭제 지점 앞뒤 내용을 확인하세요.",
     "sections": [
@@ -290,11 +285,11 @@ export const blogPosts: BlogPostData[] = [
     "relatedTools": [
       {
         "name": "PDF 페이지 삭제 도구 바로가기",
-        "path": "/pdf-delete-pages"
+        "path": "/pdf-delete-pages/"
       },
       {
         "name": "PDF 페이지 추출 도구 바로가기",
-        "path": "/pdf-extract-pages"
+        "path": "/pdf-extract-pages/"
       }
     ]
   },
@@ -304,7 +299,6 @@ export const blogPosts: BlogPostData[] = [
     "description": "사진 PDF가 커지는 이유, 용량·화질 설정 선택법, 제출 전 확인과 OCR용 작은 글자 보존 방법을 안내합니다.",
     "date": "2026-06-08",
     "updatedDate": "2026-09-15",
-    "readTime": "6분",
     "category": "PDF 활용 팁",
     "introduction": "PDF는 사진을 담는 문서 형식이지 자동 압축 기능은 아닙니다. 큰 스마트폰 사진을 여러 장 넣으면 PDF도 커질 수 있습니다. 화면에 표시되는 종이 크기를 줄이는 것만으로 사진 픽셀까지 줄어들지는 않습니다. PDFFlow의 JPG PDF 변환에서는 압축 품질을 골라 용량과 필요한 선명도를 조절할 수 있습니다.",
     "sections": [
@@ -352,11 +346,11 @@ export const blogPosts: BlogPostData[] = [
     "relatedTools": [
       {
         "name": "압축 품질을 고르는 JPG PDF 변환",
-        "path": "/jpg-to-pdf"
+        "path": "/jpg-to-pdf/"
       },
       {
         "name": "OCR로 PDF Word 변환",
-        "path": "/pdf-to-word"
+        "path": "/pdf-to-word/"
       }
     ]
   },
@@ -365,7 +359,6 @@ export const blogPosts: BlogPostData[] = [
     "title": "PDF를 JPG로 변환하면 화질이 떨어질까?",
     "description": "JPG 변환 시 해상도 한계를 이해하고 필요한 페이지만 골라 작은 글자, 파일 이름, 결과 크기를 확인하는 방법입니다.",
     "date": "2026-06-09",
-    "readTime": "6분",
     "category": "PDF 활용 팁",
     "introduction": "페이지 미리보기나 이미지 첨부처럼 받는 곳에서 그림 파일을 요구할 때 PDF JPG 변환을 사용합니다. 검색 가능한 글자나 확대해 보는 도면이 중요하면 PDF도 보관하세요. JPG는 페이지를 픽셀로 저장하므로 원본 PDF의 기능을 모두 유지하지는 못합니다.",
     "sections": [
@@ -405,15 +398,15 @@ export const blogPosts: BlogPostData[] = [
     "relatedTools": [
       {
         "name": "PDF JPG 변환 도구 바로가기",
-        "path": "/pdf-to-jpg"
+        "path": "/pdf-to-jpg/"
       },
       {
         "name": "JPG PDF 변환 도구 바로가기",
-        "path": "/jpg-to-pdf"
+        "path": "/jpg-to-pdf/"
       },
       {
         "name": "PDF Word 변환",
-        "path": "/pdf-to-word"
+        "path": "/pdf-to-word/"
       }
     ],
     "updatedDate": "2026-09-15"
