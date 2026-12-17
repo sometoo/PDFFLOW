@@ -273,7 +273,7 @@ const CompressPdf: React.FC = () => {
   const faqs = preset ? preset.faqs : isEn ? [
     {
       question: 'How much smaller will my PDF get?',
-      answer: 'It depends on what the PDF is made of. With this tool, a 10.9 MB PDF of three phone photos came to 337 KB at the Recommended level, and a 2.06 MB scanned page to 56 KB. In a separate test, bringing a 39.3 MB 12-page phone scan down to 150 dpi (what Recommended does) gave 1.50 MB. A text-only PDF from a word processor may shrink by only a few percent, because the tool does not touch text or fonts.'
+      answer: 'It depends on what the PDF is made of. With this tool, a 10.9 MB PDF of three phone photos came to 301 KB at the Recommended level in Chrome, and a 2.06 MB scanned page to 39 KB. In a separate test, bringing a 39.3 MB 12-page phone scan down to 150 dpi (what Recommended does) gave 1.50 MB. A text-only PDF from a word processor may shrink by only a few percent, because the tool does not touch text or fonts.'
     },
     {
       question: 'Does compression lower the quality?',
@@ -290,7 +290,7 @@ const CompressPdf: React.FC = () => {
   ] : [
     {
       question: '얼마나 줄어드나요?',
-      answer: 'PDF가 무엇으로 이루어졌는지에 따라 다릅니다. 이 도구로 휴대폰 사진 3장이 든 10.9MB PDF는 권장 단계에서 337KB, 2.06MB 스캔 1쪽은 56KB가 됐습니다. 따로 한 시험에서 39.3MB 12쪽 휴대폰 스캔을 150dpi(권장 단계와 같은 해상도)로 낮추면 1.50MB였습니다. 워드에서 만든 글자 위주 PDF는 글자와 글꼴을 건드리지 않기 때문에 몇 퍼센트만 줄 수 있습니다.'
+      answer: 'PDF가 무엇으로 이루어졌는지에 따라 다릅니다. 이 도구로 휴대폰 사진 3장이 든 10.9MB PDF는 크롬에서 권장 단계로 301KB, 2.06MB 스캔 1쪽은 39KB가 됐습니다. 따로 한 시험에서 39.3MB 12쪽 휴대폰 스캔을 150dpi(권장 단계와 같은 해상도)로 낮추면 1.50MB였습니다. 워드에서 만든 글자 위주 PDF는 글자와 글꼴을 건드리지 않기 때문에 몇 퍼센트만 줄 수 있습니다.'
     },
     {
       question: '압축하면 화질이 떨어지나요?',
