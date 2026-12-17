@@ -26,6 +26,67 @@ export const buildDocument = (cleanTemplate, route, rendered) => {
 // a 200 (the slashless form answers 308), matching canonical and hreflang.
 export const sitemapLoc = (siteOrigin, route) => `${siteOrigin}${route === '/' ? '/' : `${route.replace(/\/+$/, '')}/`}`;
 
+const decodeEntities = (text) => text
+  .replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+
+/** Reads the <title> and meta description that a rendered route put in its head. */
+export const pageSummary = (head) => ({
+  title: decodeEntities((head.match(/<title[^>]*>([\s\S]*?)<\/title>/i) ?? [])[1] ?? '').trim(),
+  description: decodeEntities((head.match(/<meta[^>]*name="description"[^>]*content="([^"]*)"/i) ?? [])[1] ?? '').trim()
+});
+
+/** Lists routes that share a title or a description with another route. */
+export const findDuplicateSummaries = (pages) => {
+  const problems = [];
+  for (const field of ['title', 'description']) {
+    const seen = new Map();
+    for (const page of pages) {
+      const value = page[field];
+      if (!value) { problems.push(`${page.route} has no ${field}`); continue; }
+      if (seen.has(value)) problems.push(`${page.route} repeats the ${field} of ${seen.get(value)}`);
+      else seen.set(value, page.route);
+    }
+  }
+  return problems;
+};
+
+const sectionOf = (route) => {
+  const neutral = route.replace(/^\/en(?=\/|$)/, '') || '/';
+  if (neutral.startsWith('/blog/')) return 'guides';
+  if (/^\/(about|privacy|terms|contact|editorial-policy|blog)$/.test(neutral) || neutral === '/') return 'site';
+  return 'tools';
+};
+
+/** A plain-text map of the site for language-model crawlers (llmstxt.org format). */
+export const buildLlmsTxt = (siteOrigin, pages) => {
+  const english = pages.filter((page) => page.route === '/en' || page.route.startsWith('/en/'));
+  const korean = pages.filter((page) => !(page.route === '/en' || page.route.startsWith('/en/')));
+  const list = (items) => items.map((page) => `- [${page.title.replace(/\s*[|-]\s*PDFFlow$/, '')}](${sitemapLoc(siteOrigin, page.route)}): ${page.description}`).join('\n');
+  const pick = (items, section) => items.filter((page) => sectionOf(page.route) === section);
+  return [
+    '# PDFFlow',
+    '',
+    '> Free PDF tools that run in the browser: compress, merge, split, extract, delete and rotate pages, convert JPG and PDF, PDF to Word with OCR, and view or remove metadata. Files are processed on the user\'s device and are not uploaded to a PDFFlow server. Each tool page lists measured results and known limits.',
+    '',
+    'Pages exist in English (under /en/) and Korean. Size-limit pages such as "Compress PDF to 100 KB" are English only.',
+    '',
+    '## Tools',
+    list(pick(english, 'tools')),
+    '',
+    '## Guides',
+    list(pick(english, 'guides')),
+    '',
+    '## About this site',
+    list(pick(english, 'site')),
+    '',
+    '## Optional',
+    '',
+    'Korean pages (한국어):',
+    list(korean),
+    ''
+  ].join('\n');
+};
+
 export const buildSitemap = (siteOrigin, routes, lastModifiedFor = () => undefined) => [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -63,18 +124,25 @@ const prerender = async () => {
       .replace(/<title>[\s\S]*?<\/title>/i, '')
       .replace(/\s*<meta\s+(?:name|property)="(?:description|robots|og:[^"]+|twitter:[^"]+)"[^>]*>/gi, '');
 
+    const pages = [];
     for (const route of prerenderRoutes) {
+      const rendered = render(route);
+      pages.push({ route, ...pageSummary(rendered.head.trim() || rendered.html) });
       const outputPath = route === '/'
         ? join(distDir, 'index.html')
         : join(distDir, route.slice(1), 'index.html');
       await mkdir(dirname(outputPath), { recursive: true });
-      await writeFile(outputPath, buildDocument(cleanTemplate, route, render(route)), 'utf8');
+      await writeFile(outputPath, buildDocument(cleanTemplate, route, rendered), 'utf8');
     }
 
     await writeFile(join(distDir, '404.html'), buildDocument(cleanTemplate, '/404', render('/404')), 'utf8');
 
     const sitemap = buildSitemap(siteOrigin, prerenderRoutes, lastModifiedFor);
     await writeFile(join(distDir, 'sitemap.xml'), sitemap, 'utf8');
+
+    const duplicates = findDuplicateSummaries(pages);
+    if (duplicates.length > 0) throw new Error(`Every page needs its own title and description:\n${duplicates.join('\n')}`);
+    await writeFile(join(distDir, 'llms.txt'), buildLlmsTxt(siteOrigin, pages), 'utf8');
 
     console.log(`Prerendered ${prerenderRoutes.length} indexable routes plus 404.html.`);
   } finally {

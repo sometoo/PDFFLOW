@@ -1,4 +1,3 @@
-import JSZip from 'jszip';
 
 export interface PdfTextItem {
   str: string;
@@ -123,6 +122,7 @@ const ROOT_RELS_XML = [
 const PAGE_BREAK_XML = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
 
 export const buildDocx = async (pages: string[][], section: DocxPageSection): Promise<Uint8Array> => {
+  const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
 
   const bodyParts: string[] = [];

@@ -50,7 +50,7 @@ const EditorialPolicy: React.FC = () => {
             ? 'In desktop Microsoft Edge on the live site, a generated 3000 × 2000 JPEG containing invoice-style text was converted with Balanced quality: 756,447 input bytes became a 285,636-byte PDF. This is one synthetic example, not an average reduction or a promise for your photos.'
             : '운영 사이트의 데스크톱 Microsoft Edge에서 청구서 형식의 글자를 넣은 3000 × 2000 JPEG를 균형 품질로 변환했습니다. 756,447바이트 이미지가 285,636바이트 PDF로 만들어졌습니다. 합성 샘플 한 건의 결과이며 평균 감소율이나 모든 사진에 대한 보장은 아닙니다.'}</p>
           <p className="mt-2">{isEn
-            ? 'Image-only PDFs containing “Invoice number 12345. Payment received.” and “한글 문서 변환 테스트 12345” produced DOCX files containing those strings. We also checked a two-page PDF-to-JPG ZIP and a four-page merged PDF. These checks do not measure OCR accuracy across a document collection, handwriting, tables, or exact Word layout. Safari and physical mobile devices were not included.'
+            ? 'Image-only PDFs containing “Invoice number 12345. Payment received.” and the Korean test sentence “한글 문서 변환 테스트 12345” produced DOCX files containing those strings. We also checked a two-page PDF-to-JPG ZIP and a four-page merged PDF. These checks do not measure OCR accuracy across a document collection, handwriting, tables, or exact Word layout. Safari and physical mobile devices were not included.'
             : '“Invoice number 12345. Payment received.”와 “한글 문서 변환 테스트 12345”가 적힌 이미지 전용 PDF에서 해당 글자가 포함된 DOCX를 확인했습니다. 두 페이지 PDF의 JPG ZIP 변환과 네 페이지 병합 결과도 확인했습니다. 이 검사는 여러 문서에 걸친 OCR 정확도, 손글씨·표 인식, Word 원본 배치 복원을 검증한 것이 아닙니다. Safari와 실제 모바일 기기는 포함하지 않았습니다.'}</p>
         </section>
 

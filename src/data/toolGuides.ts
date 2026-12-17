@@ -16,6 +16,40 @@ type LocalizedGuide = {
 };
 
 export const toolGuides: Record<string, LocalizedGuide> = {
+  '/compress-pdf': {
+    ko: {
+      heading: 'PDF 압축은 무엇을 줄이고 무엇을 남기나',
+      overview: [
+        '큰 PDF의 용량은 대부분 스캔한 페이지와 사진에서 나옵니다. 이 도구는 PDF 안의 사진·스캔 이미지를 찾아 페이지 크기에 맞는 해상도(dpi)로 줄이고 JPEG로 다시 저장합니다. 글자, 글꼴, 표, 선 같은 벡터 요소는 손대지 않으므로 글자는 계속 검색·복사할 수 있습니다.',
+        '저희가 휴대폰으로 찍은 12쪽 스캔(39.3MB)을 시험했을 때 150dpi에서 1.50MB, 100dpi에서 0.72MB가 됐고, 두 경우 모두 OCR이 글자를 거의 틀리지 않고 읽었습니다. 반대로 워드나 웹에서 바로 만든 글자 위주 PDF는 이미 작아서 거의 줄지 않습니다. 이때는 줄어든 척하지 않고 그렇다고 알려 드립니다.'
+      ],
+      facts: [
+        { label: '줄이는 것', value: '사진·스캔 이미지' },
+        { label: '그대로 두는 것', value: '글자·글꼴·벡터·양식 칸' },
+        { label: '처리 위치', value: '현재 브라우저 탭' }
+      ],
+      bestForTitle: '효과가 큰 파일',
+      bestFor: ['휴대폰이나 스캐너로 만든 여러 쪽 스캔', '사진이 많은 보고서·발표 자료', '메일·제출 사이트 용량 제한에 걸린 첨부 파일'],
+      verifyTitle: '저장 후 확인할 항목',
+      verify: ['100% 확대에서 가장 작은 글자(날짜·번호)가 읽히는지', '도장·서명·사진이 알아볼 만한지', '쪽수가 원본과 같은지']
+    },
+    en: {
+      heading: 'What PDF compression reduces, and what it leaves alone',
+      overview: [
+        'Most of a large PDF is usually scanned pages and photos. This tool finds those images, lowers their resolution to what the page size needs at the level you choose, and stores them again as JPEG. Text, fonts, tables and line drawings are not touched, so the text stays searchable and selectable.',
+        'On a 12-page phone scan of 39.3 MB, our measurements gave 1.50 MB at 150 dpi and 0.72 MB at 100 dpi, and OCR still read the text almost without error in both. A text PDF exported from Word or a browser is already compact and barely shrinks; when that happens the tool tells you instead of claiming a saving.'
+      ],
+      facts: [
+        { label: 'Reduces', value: 'Photos and scanned pages' },
+        { label: 'Keeps as is', value: 'Text, fonts, vectors, form fields' },
+        { label: 'Processing', value: 'In this browser tab' }
+      ],
+      bestForTitle: 'Files that shrink the most',
+      bestFor: ['Multi-page scans from a phone or scanner', 'Reports and slide decks full of photos', 'Attachments rejected by an email or upload size limit'],
+      verifyTitle: 'Checks after download',
+      verify: ['Read the smallest print, such as dates and numbers, at 100% zoom', 'Check that stamps, signatures and photos are still clear', 'Confirm the page count matches the original']
+    }
+  },
   '/pdf-merge': {
     ko: {
       heading: 'PDF 병합 방식과 결과 확인',

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import JSZip from 'jszip';
 import DocLayout from '../../components/DocLayout';
 import DoneNotice, { type DoneInfo } from '../../components/DoneNotice';
 import type { PDFDocumentProxy } from 'pdfjs-dist/types/src/display/api';
@@ -181,6 +180,7 @@ const PdfToJpg: React.FC = () => {
           downloadFile(imgBlob, `${baseName}_page-${pageNum}.jpg`);
         }
       } else {
+        const { default: JSZip } = await import('jszip');
         const zip = new JSZip();
 
         for (let idx = 0; idx < pagesToRender.length; idx++) {

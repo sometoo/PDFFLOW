@@ -3,12 +3,13 @@ import { Link, useLocation } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { blogPosts } from '../data/blogData';
 import { blogPostsEn } from '../data/blogDataEn';
+import { compressTargets } from '../data/compressTargets';
 
 const Home: React.FC = () => {
   const location = useLocation();
   const isEn = location.pathname.startsWith('/en');
   
-  const [activeTab, setActiveTab] = useState<'merge' | 'split' | 'extract'>('merge');
+  const [activeTab, setActiveTab] = useState<'compress' | 'merge' | 'split' | 'extract'>('compress');
 
   // Select blog posts based on language
   const posts = isEn ? blogPostsEn : blogPosts;
@@ -21,11 +22,11 @@ const Home: React.FC = () => {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <SEO 
-        title={isEn ? "Free PDF Tools - PDFFlow" : "무료 PDF 도구 모음 - PDFFlow"} 
+        title={isEn ? "Free PDF Tools That Don't Upload Your Files | PDFFlow" : "무료 PDF 도구 모음 - 업로드 없이 브라우저에서 | PDFFlow"} 
         description={
           isEn
-            ? "Merge and edit PDF pages, convert photos, or recover text from scans. Documents are processed in your browser; each tool explains its output and limitations."
-            : "PDF 페이지 편집, 사진 변환, 스캔 문서의 글자 인식을 브라우저에서 처리하세요. 도구별 결과 형식과 주의사항을 함께 안내합니다."
+            ? "Compress, merge, split and convert PDFs in your browser. The file is processed on your device, not uploaded to our server. Free, no sign-up, no watermark."
+            : "PDF 압축, 페이지 편집, 사진 변환, 스캔 문서의 글자 인식을 브라우저에서 처리하세요. 파일은 서버로 올라가지 않으며 도구별 실측 결과와 한계를 함께 안내합니다."
         }
         structuredData={{
           '@context': 'https://schema.org',
@@ -47,14 +48,14 @@ const Home: React.FC = () => {
       {/* Hero Section */}
       <section className="text-center py-12 md:py-20 max-w-3xl mx-auto">
         <h1 className="text-4xl font-extrabold text-slate-900 tracking-tight sm:text-5xl md:text-6xl">
-          {isEn ? "Free PDF Tools" : "무료 PDF 도구 모음"}
+          {isEn ? "PDF tools that never upload your file" : "무료 PDF 도구 모음"}
         </h1>
         <p className="mt-6 text-lg text-slate-600 leading-relaxed">
           {isEn ? (
-            "Choose a tool to organize pages, convert photos, or recover text from a scan. Your document is processed in your browser. Keep the original and check the result before sharing."
+            "Compress, merge, split and convert PDFs right in this page. The file you choose is read and processed on your own device and is not sent to a PDFFlow server. Free, no account, no watermark."
           ) : (
             <>
-              페이지를 정리하거나 사진을 변환하고 스캔 문서의 글자를 인식하세요. <br className="hidden sm:inline" />
+              PDF를 압축하거나 페이지를 정리하고, 사진 변환과 스캔 문서의 글자 인식을 하세요. <br className="hidden sm:inline" />
               문서는 브라우저에서 처리됩니다. 원본을 보관하고 공유 전에 결과를 확인하세요.
             </>
           )}
@@ -88,6 +89,15 @@ const Home: React.FC = () => {
         <div className="flex justify-center mb-4">
           <div className="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200">
             <button
+              onClick={() => setActiveTab('compress')}
+              aria-pressed={activeTab === 'compress'}
+              className={`rounded-md px-4 py-2 text-sm font-semibold transition ${
+                activeTab === 'compress' ? 'bg-white text-violet-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              {isEn ? "Compress PDF" : "PDF 압축"}
+            </button>
+            <button
               onClick={() => setActiveTab('merge')}
               aria-pressed={activeTab === 'merge'}
               className={`rounded-md px-4 py-2 text-sm font-semibold transition ${
@@ -119,6 +129,24 @@ const Home: React.FC = () => {
 
         {/* Tab Content Boxes */}
         <div className="max-w-xl mx-auto">
+          {activeTab === 'compress' && (
+            <Link
+              to={isEn ? '/en/compress-pdf/' : '/compress-pdf/'}
+              className="group block border-2 border-slate-300 bg-white rounded-2xl p-10 text-center hover:border-violet-500 hover:bg-slate-50 transition"
+            >
+              <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">🗜️</div>
+              <h3 className="text-lg font-bold text-slate-900 mb-1">
+                {isEn ? "Compress a PDF" : "PDF 용량 줄이기"}
+              </h3>
+              <p className="text-sm text-slate-500 mb-4">
+                {isEn ? "Shrink scanned and photo-heavy PDFs, or aim for a size limit such as 200 KB. You see the new size before you download." : "스캔·사진이 많은 PDF를 줄이거나 200KB 같은 제한에 맞춥니다. 내려받기 전에 줄어든 크기를 보여 줍니다."}
+              </p>
+              <span className="inline-flex rounded-lg bg-violet-600 px-4 py-2 text-xs font-semibold text-white shadow-sm group-hover:bg-violet-700 transition">
+                {isEn ? "Open Compress Tool" : "압축 도구 열기"}
+              </span>
+            </Link>
+          )}
+
           {activeTab === 'merge' && (
             <Link
               to={isEn ? '/en/pdf-merge/' : '/pdf-merge/'}
@@ -182,6 +210,18 @@ const Home: React.FC = () => {
         </h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           
+          <Link to={isEn ? "/en/compress-pdf/" : "/compress-pdf/"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
+            <div className="text-3xl mb-4">🗜️</div>
+            <h3 className="text-lg font-bold text-slate-900 group-hover:text-violet-600 transition">
+              {isEn ? "Compress PDF" : "PDF 압축"}
+            </h3>
+            <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+              {isEn
+                ? "Lower the resolution of scans and photos inside a PDF, and say honestly when a file will not get smaller."
+                : "PDF 안의 스캔·사진 해상도를 낮춰 용량을 줄이고, 줄지 않는 파일은 줄지 않는다고 알려 줍니다."}
+            </p>
+          </Link>
+
           <Link to={isEn ? "/en/pdf-merge/" : "/pdf-merge/"} className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-violet-500 hover:shadow-md transition">
             <div className="text-3xl mb-4">📂</div>
             <h3 className="text-lg font-bold text-slate-900 group-hover:text-violet-600 transition">
@@ -303,6 +343,17 @@ const Home: React.FC = () => {
           </Link>
 
         </div>
+        {isEn && (
+          <p className="mt-8 text-center text-sm text-slate-600">
+            Uploading to a form with a size limit?{' '}
+            {compressTargets.map((target, index) => (
+              <React.Fragment key={target.slug}>
+                {index > 0 && ' · '}
+                <Link to={`/en/${target.slug}/`} className="font-semibold text-violet-700 hover:underline">Compress PDF to {target.label}</Link>
+              </React.Fragment>
+            ))}
+          </p>
+        )}
       </section>
 
       {/* Privacy Notice Section */}

@@ -1,4 +1,7 @@
-import { EncryptedPDFError, PDFDocument } from 'pdf-lib';
+import type { PDFDocument } from 'pdf-lib';
+
+/** pdf-lib is loaded on first use so it stays out of the first page load. */
+export const loadPdfLib = () => import('pdf-lib');
 
 export class ProtectedPdfError extends Error {
   constructor() {
@@ -7,7 +10,10 @@ export class ProtectedPdfError extends Error {
   }
 }
 
-const isEncryptedPdfError = (error: unknown): boolean => error instanceof EncryptedPDFError
+const isEncryptedPdfError = (
+  error: unknown,
+  EncryptedPDFError: typeof import('pdf-lib').EncryptedPDFError
+): boolean => error instanceof EncryptedPDFError
   || error instanceof Error && error.message.includes('Input document to `PDFDocument.load` is encrypted.');
 
 export type PdfData = ArrayBuffer | Uint8Array;
@@ -31,6 +37,7 @@ export interface PdfInspection {
 
 export const inspectPdf = async (data: PdfData): Promise<PdfInspection> => {
   const bytes = copyPdfData(data);
+  const { PDFDocument } = await loadPdfLib();
   const pdfDocument = await PDFDocument.load(bytes, { ignoreEncryption: true });
 
   if (pdfDocument.isEncrypted) throw new ProtectedPdfError();
@@ -45,10 +52,11 @@ export const loadPdfForEditing = async (
   data: PdfData,
   options: { updateMetadata?: boolean } = {}
 ): Promise<PDFDocument> => {
+  const { PDFDocument, EncryptedPDFError } = await loadPdfLib();
   try {
     return await PDFDocument.load(data, { updateMetadata: options.updateMetadata ?? true });
   } catch (error) {
-    if (error instanceof ProtectedPdfError || isEncryptedPdfError(error)) {
+    if (error instanceof ProtectedPdfError || isEncryptedPdfError(error, EncryptedPDFError)) {
       throw new ProtectedPdfError();
     }
     throw error;
@@ -89,6 +97,7 @@ export const readPdfMetadata = async (data: PdfData): Promise<PdfMetadataView> =
 
 export const stripPdfMetadata = async (data: PdfData): Promise<Uint8Array> => {
   const source = await loadPdfForEditing(data);
+  const { PDFDocument } = await loadPdfLib();
   const clean = await PDFDocument.create();
   clean.setProducer('');
   clean.setCreator('');

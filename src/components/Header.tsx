@@ -69,6 +69,9 @@ const Header: React.FC = () => {
                 <Link to={isEn ? "/en/pdf-rotate/" : "/pdf-rotate/"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'Rotate PDF' : 'PDF 회전'}
                 </Link>
+                <Link to={isEn ? "/en/compress-pdf/" : "/compress-pdf/"} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-violet-600" onClick={closeMenu}>
+                  {isEn ? 'Compress PDF' : 'PDF 압축'}
+                </Link>
               </div>
             )}
           </div>
@@ -189,6 +192,9 @@ const Header: React.FC = () => {
                 </Link>
                 <Link to={isEn ? "/en/pdf-rotate/" : "/pdf-rotate/"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
                   {isEn ? 'Rotate PDF' : 'PDF 회전'}
+                </Link>
+                <Link to={isEn ? "/en/compress-pdf/" : "/compress-pdf/"} className="block py-2 text-sm text-slate-700 hover:text-violet-600" onClick={closeMenu}>
+                  {isEn ? 'Compress PDF' : 'PDF 압축'}
                 </Link>
               </div>
             </div>

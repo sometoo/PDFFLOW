@@ -12,8 +12,20 @@ export const slugMap: Record<string, string> = {
   'delete-pdf-pages-tips': 'delete-pdf-pages'
 };
 
+/**
+ * English-only pages with no Korean counterpart, mapped to the closest
+ * Korean page for the language switch.
+ */
+export const englishOnlyPaths: Record<string, string> = {
+  '/en/compress-pdf-to-100kb': '/compress-pdf',
+  '/en/compress-pdf-to-200kb': '/compress-pdf',
+  '/en/compress-pdf-to-500kb': '/compress-pdf',
+  '/en/compress-pdf-to-1mb': '/compress-pdf'
+};
+
 const knownStaticPaths = new Set([
   '/',
+  '/compress-pdf',
   '/pdf-merge',
   '/pdf-split',
   '/pdf-extract-pages',
@@ -44,6 +56,7 @@ export const isEnglishPath = (pathname: string): boolean => {
 
 export const getLanguageSwitchPath = (pathname: string): string => {
   const normalizedPath = normalizePathname(pathname);
+  if (englishOnlyPaths[normalizedPath]) return englishOnlyPaths[normalizedPath];
   const isEn = isEnglishPath(normalizedPath);
   const languageNeutralPath = isEn ? normalizePathname(normalizedPath.slice(3) || '/') : normalizedPath;
   const blogSlug = languageNeutralPath.startsWith('/blog/') ? languageNeutralPath.slice(6) : '';

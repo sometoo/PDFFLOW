@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { PDFDocument } from 'pdf-lib';
-import JSZip from 'jszip';
 import DocLayout from '../../components/DocLayout';
 import DoneNotice, { type DoneInfo } from '../../components/DoneNotice';
-import { copyPdfArrayBuffer, loadPdfForEditing, inspectPdf, ProtectedPdfError } from '../../lib/pdf';
+import { copyPdfArrayBuffer, loadPdfForEditing, loadPdfLib, inspectPdf, ProtectedPdfError } from '../../lib/pdf';
 
 interface SplitFile {
   file: File;
@@ -92,6 +90,7 @@ const SplitPdf: React.FC = () => {
     setProcessing(true);
     setDone(null);
     try {
+      const [{ PDFDocument }, { default: JSZip }] = await Promise.all([loadPdfLib(), import('jszip')]);
       const srcDoc = await loadPdfForEditing(file.buffer);
       const baseName = file.name.replace(/\.[^/.]+$/, "");
 
