@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { degrees } from 'pdf-lib';
 import DocLayout from '../../components/DocLayout';
+import DoneNotice, { type DoneInfo } from '../../components/DoneNotice';
 import { copyPdfArrayBuffer, loadPdfForEditing, inspectPdf, ProtectedPdfError } from '../../lib/pdf';
 
 interface RotateFile {
@@ -18,6 +19,7 @@ const RotatePdf: React.FC = () => {
 
   const [file, setFile] = useState<RotateFile | null>(null);
   const [processing, setProcessing] = useState(false);
+  const [done, setDone] = useState<DoneInfo | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
   const [rotationAngle, setRotationAngle] = useState<90 | 180 | 270>(90);
 
@@ -34,6 +36,7 @@ const RotatePdf: React.FC = () => {
     }
 
     setProcessing(true);
+    setDone(null);
     try {
       const buffer = await selectedFile.arrayBuffer();
       const inspected = await inspectPdf(buffer);
@@ -84,6 +87,7 @@ const RotatePdf: React.FC = () => {
     if (!file) return;
 
     setProcessing(true);
+    setDone(null);
     try {
       const pdfDoc = await loadPdfForEditing(file.buffer);
       const pages = pdfDoc.getPages();
@@ -100,6 +104,7 @@ const RotatePdf: React.FC = () => {
       const link = document.createElement('a');
       link.href = url;
       link.download = 'rotated.pdf';
+      setDone({ fileName: 'rotated.pdf', bytes: blob.size, pages: pdfDoc.getPageCount() });
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -308,6 +313,7 @@ const RotatePdf: React.FC = () => {
               )}
             </button>
           </div>
+          <DoneNotice info={done} isEn={isEn} />
         </div>
       )}
     </DocLayout>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { PDFDocument } from 'pdf-lib';
 import DocLayout from '../../components/DocLayout';
+import DoneNotice, { type DoneInfo } from '../../components/DoneNotice';
 import { copyPdfArrayBuffer, loadPdfForEditing, inspectPdf, ProtectedPdfError } from '../../lib/pdf';
 
 interface ExtractFile {
@@ -18,6 +19,7 @@ const ExtractPages: React.FC = () => {
 
   const [file, setFile] = useState<ExtractFile | null>(null);
   const [processing, setProcessing] = useState(false);
+  const [done, setDone] = useState<DoneInfo | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
   const [pageInput, setPageInput] = useState('');
 
@@ -34,6 +36,7 @@ const ExtractPages: React.FC = () => {
     }
 
     setProcessing(true);
+    setDone(null);
     try {
       const buffer = await selectedFile.arrayBuffer();
       const inspected = await inspectPdf(buffer);
@@ -91,6 +94,7 @@ const ExtractPages: React.FC = () => {
     }
 
     setProcessing(true);
+    setDone(null);
     try {
       const srcDoc = await loadPdfForEditing(file.buffer);
       const destDoc = await PDFDocument.create();
@@ -155,6 +159,7 @@ const ExtractPages: React.FC = () => {
       const link = document.createElement('a');
       link.href = url;
       link.download = 'extracted-pages.pdf';
+      setDone({ fileName: 'extracted-pages.pdf', bytes: blob.size, pages: destDoc.getPageCount() });
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -329,6 +334,7 @@ const ExtractPages: React.FC = () => {
               )}
             </button>
           </div>
+          <DoneNotice info={done} isEn={isEn} />
         </div>
       )}
     </DocLayout>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import DocLayout from '../../components/DocLayout';
+import DoneNotice, { type DoneInfo } from '../../components/DoneNotice';
 import { copyPdfArrayBuffer, loadPdfForEditing, inspectPdf, ProtectedPdfError } from '../../lib/pdf';
 
 interface DeleteFile {
@@ -17,6 +18,7 @@ const DeletePages: React.FC = () => {
 
   const [file, setFile] = useState<DeleteFile | null>(null);
   const [processing, setProcessing] = useState(false);
+  const [done, setDone] = useState<DoneInfo | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
   const [deleteInput, setDeleteInput] = useState('');
 
@@ -33,6 +35,7 @@ const DeletePages: React.FC = () => {
     }
 
     setProcessing(true);
+    setDone(null);
     try {
       const buffer = await selectedFile.arrayBuffer();
       const inspected = await inspectPdf(buffer);
@@ -90,6 +93,7 @@ const DeletePages: React.FC = () => {
     }
 
     setProcessing(true);
+    setDone(null);
     try {
       const pdfDoc = await loadPdfForEditing(file.buffer);
       
@@ -157,6 +161,7 @@ const DeletePages: React.FC = () => {
       const link = document.createElement('a');
       link.href = url;
       link.download = 'deleted-pages.pdf';
+      setDone({ fileName: 'deleted-pages.pdf', bytes: blob.size, pages: pdfDoc.getPageCount() });
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -331,6 +336,7 @@ const DeletePages: React.FC = () => {
               )}
             </button>
           </div>
+          <DoneNotice info={done} isEn={isEn} />
         </div>
       )}
     </DocLayout>

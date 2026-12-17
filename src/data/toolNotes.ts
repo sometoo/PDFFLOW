@@ -16,11 +16,11 @@ export const toolNotes: Record<string, LocalizedNotes> = {
   '/pdf-merge': {
     en: {
       privacy: 'The PDFs you add are read and joined inside this browser tab. They are not sent to a PDFFlow server, and the merged file is saved straight to your device.',
-      work: 'Merging holds every page in memory at once, so a batch of very large scans can slow the tab or make it reload on a phone. Keep the original files until you have checked the merged PDF.'
+      work: 'Merging holds every page in memory at once, so a batch of very large scans can slow the tab or make it reload on a phone. Bookmarks and form fields are dropped, so keep the original files until you have checked the merged PDF.'
     },
     ko: {
       privacy: '추가한 PDF는 이 브라우저 탭 안에서 읽고 합칩니다. PDFFlow 서버로 보내지 않으며, 합친 파일은 기기에 바로 저장됩니다.',
-      work: '병합하는 동안 모든 페이지를 한꺼번에 메모리에 올리므로 큰 스캔 파일이 많으면 탭이 느려지거나 휴대폰에서 새로고침될 수 있습니다. 합친 PDF를 확인할 때까지 원본은 지우지 마세요.'
+      work: '병합하는 동안 모든 페이지를 한꺼번에 메모리에 올리므로 큰 스캔 파일이 많으면 탭이 느려지거나 휴대폰에서 새로고침될 수 있습니다. 책갈피와 양식 칸은 빠지므로 합친 PDF를 확인할 때까지 원본은 지우지 마세요.'
     }
   },
   '/pdf-split': {
@@ -96,11 +96,11 @@ export const toolNotes: Record<string, LocalizedNotes> = {
   '/pdf-remove-metadata': {
     en: {
       privacy: 'The cleaned copy is built in this tab, so the PDF and its properties are never sent to a server.',
-      work: 'Rebuilding the file can drop bookmarks, signatures and some form fields. Keep the original until you have compared the two.'
+      work: 'Metadata attached to single pages, and EXIF inside images, is copied unchanged. Rebuilding the file can also drop bookmarks, signatures and some form fields, so keep the original until you have compared the two.'
     },
     ko: {
       privacy: '정리된 사본은 이 탭에서 만들어지므로 PDF와 문서 정보가 서버로 가지 않습니다.',
-      work: '파일을 새로 만들면서 책갈피, 서명, 일부 양식 필드가 빠질 수 있습니다. 두 파일을 비교할 때까지 원본을 남겨 두세요.'
+      work: '개별 페이지에 붙은 메타데이터와 이미지 속 EXIF는 그대로 복사됩니다. 파일을 새로 만들면서 책갈피, 서명, 일부 양식 필드가 빠질 수도 있으니 두 파일을 비교할 때까지 원본을 남겨 두세요.'
     }
   },
   '/pdf-to-word': {

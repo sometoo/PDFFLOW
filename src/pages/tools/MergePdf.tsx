@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { PDFDocument } from 'pdf-lib';
 import DocLayout from '../../components/DocLayout';
+import DoneNotice, { type DoneInfo } from '../../components/DoneNotice';
 import { copyPdfArrayBuffer, loadPdfForEditing, ProtectedPdfError } from '../../lib/pdf';
 import { createMergeFileEntries, isMergeQueueLocked, prepareMergeDrop, type MergeFileEntry, validateMergeFiles } from '../../lib/mergeFiles';
 
@@ -11,6 +12,7 @@ const MergePdf: React.FC = () => {
 
   const [files, setFiles] = useState<MergeFileEntry[]>([]);
   const [processing, setProcessing] = useState(false);
+  const [done, setDone] = useState<DoneInfo | null>(null);
   const [addingFiles, setAddingFiles] = useState(false);
   const [isDragOver, setIsDragOver] = useState(false);
   const addingFilesRef = useRef(false);
@@ -101,6 +103,7 @@ const MergePdf: React.FC = () => {
 
     processingRef.current = true;
     setProcessing(true);
+    setDone(null);
     try {
       const mergedPdf = await PDFDocument.create();
 
@@ -128,6 +131,7 @@ const MergePdf: React.FC = () => {
       const link = document.createElement('a');
       link.href = url;
       link.download = 'merged.pdf';
+      setDone({ fileName: 'merged.pdf', bytes: blob.size, pages: mergedPdf.getPageCount() });
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -167,11 +171,13 @@ const MergePdf: React.FC = () => {
   const caveats = isEn ? [
     'Password-protected or encrypted PDFs are rejected. If you are allowed to, save an unprotected copy in your PDF reader first.',
     'The whole batch is held in memory while it is joined, so several files of a few hundred MB each can crash the tab on a phone or an older laptop.',
-    'Each file keeps its own page size. Merging an A4 file with a Letter-size file gives a document with both page sizes.'
+    'Each file keeps its own page size. Merging an A4 file with a Letter-size file gives a document with both page sizes.',
+    'Only the pages are copied. Fillable form fields stop working (what was typed stays visible but can no longer be edited), and bookmarks are not carried over. Finish filling forms before you merge, or keep the original for that.'
   ] : [
     '암호가 걸리거나 암호화된 PDF는 추가되지 않습니다. 권한이 있다면 PDF 뷰어에서 암호를 풀어 사본을 저장한 뒤 사용하세요.',
     '합치는 동안 모든 파일을 메모리에 올리므로 수백 MB짜리 파일 여러 개는 휴대폰이나 오래된 노트북에서 탭을 멈추게 할 수 있습니다.',
-    '각 파일의 페이지 크기는 그대로 유지됩니다. A4 문서와 레터 크기 문서를 합치면 크기가 다른 페이지가 섞입니다.'
+    '각 파일의 페이지 크기는 그대로 유지됩니다. A4 문서와 레터 크기 문서를 합치면 크기가 다른 페이지가 섞입니다.',
+    '페이지만 복사합니다. 입력할 수 있던 양식 칸은 더 이상 작동하지 않고(이미 입력한 글자는 보이지만 고칠 수 없음), 책갈피(목차)는 옮겨지지 않습니다. 양식은 합치기 전에 모두 작성하거나 원본을 따로 보관하세요.'
   ];
 
   const faqs = isEn ? [
@@ -181,7 +187,7 @@ const MergePdf: React.FC = () => {
     },
     {
       question: 'Will text search or links still work after merging?',
-      answer: 'Ordinary text and vector pages are copied without rasterizing them, so text usually remains searchable. Document-level outlines, forms, signatures, attachments, and some links may not survive; inspect the result before submitting it.'
+      answer: 'Ordinary text and vector pages are copied without rasterizing them, so text usually remains searchable. Bookmarks and fillable form fields do not carry over: in our test, a form and a bookmarked file both came out with neither. Digital signatures, attachments and some internal links can also be lost, so check the result before you submit it.'
     },
     {
       question: 'Can I use this tool offline?',
@@ -194,7 +200,7 @@ const MergePdf: React.FC = () => {
     },
     {
       question: '병합한 후에 텍스트 검색이나 하이퍼링크가 그대로 작동하나요?',
-      answer: '일반적인 텍스트와 벡터 페이지를 이미지로 변환하지 않고 복사하므로 텍스트 검색은 대체로 유지됩니다. 다만 목차, 양식, 전자서명, 첨부파일과 일부 내부 링크는 유지되지 않을 수 있으니 결과를 확인하세요.'
+      answer: '일반 텍스트와 벡터 페이지는 이미지로 바꾸지 않고 복사하므로 텍스트 검색은 대체로 유지됩니다. 책갈피(목차)와 입력 가능한 양식 칸은 옮겨지지 않습니다. 직접 시험해 보니 양식 파일과 책갈피가 있는 파일 모두 결과에서 둘 다 사라졌습니다. 전자서명, 첨부파일, 일부 내부 링크도 사라질 수 있으니 제출 전에 결과를 확인하세요.'
     },
     {
       question: '오프라인 상황에서도 병합이 가능한가요?',
@@ -338,6 +344,7 @@ const MergePdf: React.FC = () => {
               )}
             </button>
           </div>
+          <DoneNotice info={done} isEn={isEn} />
         </div>
       )}
     </DocLayout>

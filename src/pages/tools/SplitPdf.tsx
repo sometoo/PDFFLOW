@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { PDFDocument } from 'pdf-lib';
 import JSZip from 'jszip';
 import DocLayout from '../../components/DocLayout';
+import DoneNotice, { type DoneInfo } from '../../components/DoneNotice';
 import { copyPdfArrayBuffer, loadPdfForEditing, inspectPdf, ProtectedPdfError } from '../../lib/pdf';
 
 interface SplitFile {
@@ -19,6 +20,7 @@ const SplitPdf: React.FC = () => {
 
   const [file, setFile] = useState<SplitFile | null>(null);
   const [processing, setProcessing] = useState(false);
+  const [done, setDone] = useState<DoneInfo | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
   const [splitMode, setSplitMode] = useState<'all' | 'range'>('all');
   const [rangeInput, setRangeInput] = useState('');
@@ -36,6 +38,7 @@ const SplitPdf: React.FC = () => {
     }
 
     setProcessing(true);
+    setDone(null);
     try {
       const buffer = await selectedFile.arrayBuffer();
       const inspected = await inspectPdf(buffer);
@@ -87,6 +90,7 @@ const SplitPdf: React.FC = () => {
     if (!file) return;
 
     setProcessing(true);
+    setDone(null);
     try {
       const srcDoc = await loadPdfForEditing(file.buffer);
       const baseName = file.name.replace(/\.[^/.]+$/, "");
@@ -105,6 +109,7 @@ const SplitPdf: React.FC = () => {
 
         const zipBlobBytes = await zip.generateAsync({ type: 'blob' });
         downloadFile(zipBlobBytes, `${baseName}_split_pages.zip`, 'application/zip');
+        setDone((prev) => prev && { ...prev, files: file.pageCount });
       } else {
         // Range mode parsing
         const rangeStr = rangeInput.trim();
@@ -196,6 +201,7 @@ const SplitPdf: React.FC = () => {
 
           const zipBlobBytes = await zip.generateAsync({ type: 'blob' });
           downloadFile(zipBlobBytes, `${baseName}_ranges.zip`, 'application/zip');
+          setDone((prev) => prev && { ...prev, files: parsedRanges.length });
         }
       }
     } catch (err) {
@@ -208,6 +214,7 @@ const SplitPdf: React.FC = () => {
 
   const downloadFile = (data: Blob | Uint8Array, filename: string, contentType: string) => {
     const blob = data instanceof Blob ? data : new Blob([copyPdfArrayBuffer(data)], { type: contentType });
+    setDone({ fileName: filename, bytes: blob.size });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -427,6 +434,7 @@ const SplitPdf: React.FC = () => {
               )}
             </button>
           </div>
+          <DoneNotice info={done} isEn={isEn} />
         </div>
       )}
     </DocLayout>

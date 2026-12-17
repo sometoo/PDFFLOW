@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import JSZip from 'jszip';
 import DocLayout from '../../components/DocLayout';
+import DoneNotice, { type DoneInfo } from '../../components/DoneNotice';
 import type { PDFDocumentProxy } from 'pdfjs-dist/types/src/display/api';
 import { loadPdfJs } from '../../lib/pdfjs';
 import { copyPdfArrayBuffer, copyPdfData } from '../../lib/pdf';
@@ -20,6 +21,7 @@ const PdfToJpg: React.FC = () => {
 
   const [file, setFile] = useState<PdfFile | null>(null);
   const [processing, setProcessing] = useState(false);
+  const [done, setDone] = useState<DoneInfo | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
   const [convertMode, setConvertMode] = useState<'all' | 'range'>('all');
   const [rangeInput, setRangeInput] = useState('');
@@ -38,6 +40,7 @@ const PdfToJpg: React.FC = () => {
     }
 
     setProcessing(true);
+    setDone(null);
     setProgressText(isEn ? 'Analyzing file...' : '파일 분석 중...');
     try {
       const buffer = await selectedFile.arrayBuffer();
@@ -95,6 +98,7 @@ const PdfToJpg: React.FC = () => {
     if (!file) return;
 
     setProcessing(true);
+    setDone(null);
     try {
       const pdfjsLib = await loadPdfJs();
       const loadingTask = pdfjsLib.getDocument({ data: copyPdfData(file.buffer) });
@@ -194,9 +198,9 @@ const PdfToJpg: React.FC = () => {
         setProgressText(isEn ? 'Creating ZIP archive...' : '압축 파일 생성 중...');
         const zipBlob = await zip.generateAsync({ type: 'blob' });
         downloadFile(zipBlob, `${baseName}_images.zip`);
+        setDone((prev) => prev && { ...prev, files: pagesToRender.length });
       }
 
-      alert(isEn ? 'Successfully converted!' : '성공적으로 변환되었습니다!');
     } catch (err) {
       console.error(err);
       alert(isEn ? 'An error occurred during PDF conversion.' : 'PDF 변환 도중 에러가 발생했습니다.');
@@ -237,6 +241,7 @@ const PdfToJpg: React.FC = () => {
   };
 
   const downloadFile = (data: Blob, filename: string) => {
+    setDone({ fileName: filename, bytes: data.size });
     const url = URL.createObjectURL(data);
     const link = document.createElement('a');
     link.href = url;
@@ -457,6 +462,7 @@ const PdfToJpg: React.FC = () => {
               )}
             </button>
           </div>
+          <DoneNotice info={done} isEn={isEn} />
         </div>
       )}
     </DocLayout>
